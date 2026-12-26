@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2FP2TWNP2H');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI in the Wild: What Small Companies Are Actually Doing | ModelTweaking</title>
+  <meta name="description" content="Launching ModelTweaking’s AI in the Wild series: honest reporting on real workflows, trade-offs, human checkpoints &amp; software decisions inside lean teams.">
+  <meta name="author" content="Chris Jones / ModelTweaking">
+  <link rel="canonical" href="https://modeltweaking.com/ai-in-the-wild.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ModelTweaking">
+  <meta property="og:url" content="https://modeltweaking.com/ai-in-the-wild.html">
+  <meta property="og:title" content="AI in the Wild: What Small Companies Are Actually Doing | ModelTweaking">
+  <meta property="og:description" content="Launching ModelTweaking’s AI in the Wild series: honest reporting on real workflows, trade-offs, human checkpoints &amp; software decisions inside lean teams.">
+  <meta property="og:image" content="https://modeltweaking.com/share-whitepapers.jpg">
+  <meta property="article:author" content="Chris Jones / ModelTweaking">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:modified_time" content="2026-12-26">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI in the Wild: What Small Companies Are Actually Doing | ModelTweaking">
+  <meta name="twitter:description" content="Launching ModelTweaking’s AI in the Wild series: honest reporting on real workflows, trade-offs, human checkpoints &amp; software decisions inside lean teams.">
+  <meta name="twitter:image" content="https://modeltweaking.com/share-whitepapers.jpg">
+  <link rel="icon" href="https://modeltweaking.com/favicon.ico">
+  <link rel="stylesheet" href="https://modeltweaking.com/styles.css?v=20261224v3">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI in the Wild: What Small Companies Are Actually Doing","description":"Launching ModelTweaking’s AI in the Wild series: honest reporting on real workflows, trade-offs, human checkpoints & software decisions inside lean teams.","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Person","name":"Chris Jones"},"publisher":{"@type":"Organization","name":"ModelTweaking","url":"https://modeltweaking.com/"},"mainEntityOfPage":"https://modeltweaking.com/ai-in-the-wild.html"}</script>
+  <style>
+/* ---------- Article Page Scoped Styles (Cycle 3, Mobile-First) ---------- */
+.art-hero {
+  background: linear-gradient(160deg, var(--ink, #131722) 0%, #1b2133 100%);
+  color: #fff;
+  padding: 40px 0 34px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.art-hero-inner {
+  max-width: 780px;
+}
+.art-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c8baff;
+  background: rgba(108, 75, 244, 0.18);
+  border: 1px solid rgba(108, 75, 244, 0.44);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.art-hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(1.95rem, 4.6vw, 2.75rem);
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.art-lede {
+  margin: 0 0 20px;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: #d7dceb;
+  max-width: 64ch;
+}
+.art-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  font-size: 0.88rem;
+  color: #b7c0d6;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.art-meta strong {
+  color: #eef1f8;
+  font-weight: 600;
+}
+.art-main {
+  background: var(--paper, #ffffff);
+  padding: 36px 0 64px;
+}
+.art-body {
+  max-width: 740px;
+}
+.art-body p {
+  margin: 0 0 18px;
+  font-size: 1.05rem;
+  line-height: 1.72;
+  color: #262d3d;
+}
+.art-body h2 {
+  margin: 38px 0 14px;
+  font-size: 1.52rem;
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  color: var(--ink, #131722);
+}
+.art-body ul,
+.art-body ol {
+  margin: 0 0 20px;
+  padding-left: 22px;
+  color: #262d3d;
+  font-size: 1.03rem;
+  line-height: 1.68;
+}
+.art-body li {
+  margin-bottom: 10px;
+}
+.art-body a {
+  color: var(--accent-dark, #5739d6);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.art-body a:hover {
+  color: var(--accent, #6c4bf4);
+}
+.art-callout {
+  margin: 28px 0;
+  padding: 18px 22px;
+  background: var(--mist, #f3f4f8);
+  border: 1px solid var(--line, #e2e5ee);
+  border-left: 4px solid var(--accent, #6c4bf4);
+  border-radius: 10px;
+}
+.art-callout-title {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-dark, #5739d6);
+}
+.art-callout p:last-child,
+.art-callout ul:last-child {
+  margin-bottom: 0;
+}
+.art-sources {
+  margin: 32px 0 0;
+  padding: 18px 22px;
+  background: #f8f9fc;
+  border: 1px solid var(--line, #e2e5ee);
+  border-radius: 10px;
+  font-size: 0.94rem;
+}
+.art-sources h3 {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink, #131722);
+}
+.art-sources ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.93rem;
+  line-height: 1.58;
+}
+.art-sources li {
+  margin-bottom: 7px;
+}
+.art-cta-card {
+  margin-top: 34px;
+  padding: 24px 26px;
+  background: linear-gradient(145deg, #131722 0%, #1d2336 100%);
+  border: 1px solid rgba(108, 75, 244, 0.42);
+  border-radius: 14px;
+  color: #fff;
+}
+.art-cta-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.32rem;
+  color: #fff;
+}
+.art-cta-card p {
+  margin: 0 0 16px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #d7dceb;
+}
+.art-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.art-cta-card a.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: var(--accent, #6c4bf4);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.art-cta-card a.btn-primary:hover {
+  background: var(--accent-dark, #5739d6);
+  color: #fff;
+}
+.art-cta-card a.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ece8ff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.art-cta-card a.btn-secondary:hover {
+  border-color: #c8baff;
+  background: rgba(108, 75, 244, 0.16);
+  color: #fff;
+}
+.art-back-row {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line, #e2e5ee);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  font-size: 0.95rem;
+}
+.art-back-row a {
+  text-decoration: none;
+  font-weight: 600;
+}
+.art-back-row a:hover {
+  text-decoration: underline;
+}
+.art-query-example {
+  margin: 18px 0 22px;
+  padding: 15px 18px;
+  background: #f8f9fc;
+  border: 1px solid var(--line, #e2e5ee);
+  border-radius: 10px;
+  font-style: italic;
+  color: #1f2533;
+}
+@media (max-width: 600px) {
+  .art-hero { padding: 28px 0 24px; }
+  .art-main { padding: 26px 0 48px; }
+  .art-cta-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TEMPLATE:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="wordmark" href="https://modeltweaking.com/index.html" aria-label="ModelTweaking home">Model<span>Tweaking</span></a>
+
+    <nav class="desk-nav" aria-label="Primary navigation">
+      <a href="https://modeltweaking.com/index.html#enterprise">Enterprise</a>
+      <a href="https://modeltweaking.com/articles.html">Articles</a>
+      <a href="https://modeltweaking.com/developers.html">Developers</a>
+      <a href="https://modeltweaking.com/method.html">Method</a>
+      <details class="desk-more">
+        <summary>More ▾</summary>
+        <div class="desk-more-menu">
+          <a href="https://modeltweaking.com/index.html#large-business">Large Business</a>
+          <a href="https://modeltweaking.com/fake-news.html">Fake News</a>
+          <a href="https://modeltweaking.com/reading.html">Reading</a>
+        </div>
+      </details>
+    </nav>
+
+    <details class="mob-menu">
+      <summary aria-label="Open navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </summary>
+      <nav class="mob-drawer" aria-label="Mobile navigation">
+        <p class="mob-group-label">Primary</p>
+        <a href="https://modeltweaking.com/index.html#enterprise">Enterprise</a>
+        <a href="https://modeltweaking.com/articles.html">Articles</a>
+        <a href="https://modeltweaking.com/developers.html">Developers</a>
+        <a href="https://modeltweaking.com/method.html">Method</a>
+        <p class="mob-group-label">More</p>
+        <a href="https://modeltweaking.com/index.html#large-business">Large Business</a>
+        <a href="https://modeltweaking.com/fake-news.html">Fake News</a>
+        <a href="https://modeltweaking.com/reading.html">Reading</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<!-- TEMPLATE:HEADER:END -->
+
+<main>
+  <section class="art-hero">
+    <div class="wrap art-hero-inner">
+      <p class="art-eyebrow">Spotlights · AI in the Wild</p>
+      <h1>AI in the Wild: What Small Companies Are Actually Doing</h1>
+      <p class="art-lede">The AI story that matters isn’t another product launch. It’s what happens when a 20-person business puts the technology to work.</p>
+      <div class="art-meta">
+        <span>By <strong>Chris Jones / ModelTweaking</strong></span>
+        <span>Published <strong>December 26, 2026</strong></span>
+        <span>Reviewed <strong>December 26, 2026</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <article class="art-main">
+    <div class="wrap art-body">
+      <p>The AI industry has become very good at demonstrations.</p>
+      <p>A new model can write a proposal, summarize a meeting, generate a spreadsheet, analyze a document or operate a browser. Product announcements arrive with polished videos showing work that once took hours completed in seconds.</p>
+      <p>Then Monday morning arrives.</p>
+      <p>The owner of a small manufacturing company still needs to find the latest maintenance procedure. The office manager is still copying information between applications. The sales team still spends time researching prospects &amp; updating the CRM. A customer is still waiting for an answer that should have been easy to find.</p>
+      <p>The distance between an impressive demonstration &amp; a dependable business process is where the real story lives.</p>
+      <p>That’s what ModelTweaking’s <strong>AI in the Wild</strong> series is about. It launches alongside our <a href="https://modeltweaking.com/spotlights.html">Agent Spotlights</a> hub so every real-business breakdown lives under one roof.</p>
+      <p>We want to document how smaller companies are actually using AI: what they changed, what they connected, what they stopped doing &amp; what happened after the novelty wore off.</p>
+      <p>Not vendor demos. Not anonymous claims that a company became “ten times more productive.” Real workflows, real trade-offs &amp; results that can be explained.</p>
+
+      <h2>Small companies have a different AI problem</h2>
+      <p>A large enterprise can assign a team to evaluate AI platforms, build integrations, review security &amp; run a controlled deployment.</p>
+      <p>A 15-person business usually cannot.</p>
+      <p>It has existing software, limited IT support &amp; employees who already have full-time jobs. The person experimenting with AI might also be the person handling customer service, operations or finance.</p>
+      <p>That constraint can be an advantage. Smaller companies often know exactly where the daily friction is. They see the repeated tasks, the duplicate data entry &amp; the workarounds that have become normal.</p>
+      <p>But they cannot afford to automate a process that breaks quietly or exposes sensitive information.</p>
+      <p>The useful question isn’t “How can this company use AI?” It is “Which specific part of this company’s work is worth changing &amp; what would a safe, maintainable improvement look like?”</p>
+
+      <h2>The workflows worth investigating</h2>
+      <p>We are especially interested in ordinary business processes that consume time without requiring a great deal of original judgment.</p>
+      <p>In professional services, that might mean finding information in approved client documents, preparing a first draft of a routine response or organizing incoming requests.</p>
+      <p>In construction &amp; field services, it could mean turning a customer’s description of a problem into a structured service request, preparing an estimate draft or keeping customers informed about scheduling.</p>
+      <p>In manufacturing &amp; distribution, it might involve searching maintenance documentation, summarizing supplier information or helping employees locate inventory &amp; purchasing details.</p>
+      <p>In sales, it could mean researching a prospect, preparing for a call, summarizing notes or drafting follow-up messages.</p>
+      <p>In HR &amp; administration, it might involve answering routine policy questions, organizing onboarding material or routing employee requests.</p>
+      <p>None of these examples is automatically a success story. They are areas worth investigating. The important details are the actual implementation, the data involved, the safeguards &amp; the results.</p>
+
+      <h2>What we want to know</h2>
+      <p>A useful case study starts before the AI was introduced.</p>
+      <p>What did employees do? Which systems did they use? How many steps were involved? Where did work get delayed or duplicated? How much time did the process consume?</p>
+      <p>Then comes the decision to change it.</p>
+      <p>Why this workflow? What did the company try first? Did it use an AI assistant, an agent, built-in automation or a combination? Did it connect to Microsoft 365, Google Workspace, a CRM, an accounting package or an industry-specific system?</p>
+      <p>&amp; what happened when it met real business conditions?</p>
+      <p>Did the system handle incomplete information? Did employees trust it? Did it make mistakes? Did someone have to check every result? Did the company need custom development? Did the monthly software bill actually go down?</p>
+      <p>Those answers matter more than a product’s feature list.</p>
+
+      <h2>The human is still part of the system</h2>
+      <p>There is a tendency to describe AI adoption as a choice between doing the work manually &amp; handing it over to an autonomous agent.</p>
+      <p>Most real businesses need something more measured.</p>
+      <p>An AI assistant might summarize a customer request, but an employee decides how to handle an unusual complaint. An agent might prepare an invoice draft, but an authorized person approves it. A model might search internal documents, but access controls still determine which employee is allowed to see which information.</p>
+      <p>The design of the human checkpoint is part of the technology.</p>
+      <p>A good implementation makes responsibility clear. It knows which actions can happen automatically, which need approval &amp; which should never be delegated to a model. It also has a way to handle uncertainty, errors &amp; exceptions.</p>
+      <p>We want to report on that part of the story, not just the impressive first run.</p>
+
+      <h2>Software reduction is part of the story, too</h2>
+      <p>One of the most interesting questions is whether AI allows a company to simplify its software stack.</p>
+      <p>A business might discover that a workflow tool, meeting assistant or lightweight application is no longer necessary for a particular job. It might reduce the number of licenses, consolidate a process or avoid buying another service.</p>
+      <p>But a subscription disappearing from the expense report does not automatically mean the business is better off.</p>
+      <p>The replacement has to be reliable. Someone has to maintain it. The company needs to understand data access, security, support &amp; what happens when the workflow fails.</p>
+      <p>Sometimes the right answer will be to keep the dedicated application. Sometimes the better move will be to use a feature already included in the company’s existing platform. Sometimes AI will make a process better without replacing any software at all.</p>
+      <p>We are interested in the actual decision, not a predetermined “AI replaces SaaS” conclusion.</p>
+
+      <h2>No made-up productivity numbers</h2>
+      <p>A credible case study needs evidence.</p>
+      <p>If a company says it saves ten hours a week, we want to understand how that number was calculated. If it says response time improved, we want to know what was measured before &amp; after. If the result is based on an employee’s experience rather than a formal measurement, we will say so.</p>
+      <p>We will distinguish measured results from estimates &amp; opinions. We will identify the tools involved &amp; date the reporting, because AI products, licensing &amp; capabilities change quickly.</p>
+      <p>We also want to include what did not work: the pilot that went nowhere, the integration that proved too brittle, the data that wasn’t clean enough or the task that still needed a person.</p>
+      <p>That is not a weakness in the story. It is the part another business can learn from.</p>
+
+      <h2>We’re looking for companies willing to show the work</h2>
+      <p>The best subjects are not necessarily companies with the biggest AI budgets. They are businesses willing to explain one process honestly.</p>
+      <p>A company with 12 employees that has made a modest improvement to customer intake could be more useful to readers than a giant enterprise announcing a sweeping AI transformation.</p>
+      <p>We are looking for owners, operators, department leaders &amp; hands-on technology people who can walk us through:</p>
+      <ul>
+        <li>The process before AI.</li>
+        <li>The problem they wanted to solve.</li>
+        <li>The products &amp; systems they used.</li>
+        <li>What they built or changed.</li>
+        <li>Where employees remain involved.</li>
+        <li>What improved, what failed &amp; what they learned.</li>
+      </ul>
+      <p>We can protect sensitive business information where necessary &amp; agree on what can be named or shown before publication. We will not publish confidential customer or employee information.</p>
+
+      <h2>The point is to help the next business make a better decision</h2>
+      <p>AI adoption does not need another layer of hype. Small companies need examples that are close enough to their own operations to be useful.</p>
+      <p>What did a similar business automate? What did it leave alone? What did it learn about permissions, data quality &amp; human review? Did it reduce software costs, or did it simply move the work somewhere else?</p>
+      <p>Those are the questions worth answering.</p>
+      <p>AI in the Wild is ModelTweaking’s effort to get beyond the demo &amp; into the day-to-day reality of business.</p>
+      <p>If your company has changed a workflow with AI, even in a small way, we want to hear about it. The interesting story isn’t that you used AI. It’s what your people can do differently now.</p>
+
+      <div class="art-cta-card">
+        <h2>Share your workflow</h2>
+        <p>Running an AI workflow inside a small or mid-sized team? Tell us what worked, what broke &amp; where a human still signs off. No vendor pitches required. Browse existing published roundups on <a href="https://modeltweaking.com/spotlights.html" style="color:#c8baff;">Agent Spotlights</a>.</p>
+        <div class="art-cta-actions">
+          <a class="btn-primary" href="https://wa.me/14153357529?text=Hi%20Chris%2C%20I%27d%20like%20to%20share%20an%20AI%20in%20the%20Wild%20workflow">Share on WhatsApp →</a>
+          <a class="btn-secondary" href="mailto:chrisluckey@muse.ai?subject=AI%20in%20the%20Wild%20workflow%20submission">Email chrisluckey@muse.ai</a>
+        </div>
+      </div>
+
+      <div class="art-back-row">
+        <a href="https://modeltweaking.com/spotlights.html">← Back to Agent Spotlights</a>
+        <a href="https://modeltweaking.com/articles.html">All Articles</a>
+        <a href="https://modeltweaking.com/index.html">Home</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<!-- TEMPLATE:FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-newsletter" aria-label="Newsletter signup">
+      <h2 class="footer-nl-title">The ModelTweaking Letter</h2>
+      <p class="footer-nl-body">Your existing platforms + AI agents, actually working together. Built for 5–75 person companies running Microsoft 365 or Google Workspace: practical playbooks, real business spotlights, BS-checked industry news &amp; training so you do more with what you already pay for.</p>
+      <form class="nl-form" action="https://yankee-cs.beehiiv.com/subscribe" method="get" target="_blank">
+        <input type="email" name="email" required placeholder="Your email" aria-label="Email address">
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+      <p class="fine">Prefer a subscribe page? <a href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a></p>
+    </div>
+    <p class="footer-nav"><a href="https://modeltweaking.com/index.html#enterprise">Enterprise</a> · <a href="https://modeltweaking.com/index.html#large-business">Large Business</a> · <a href="https://modeltweaking.com/articles.html">Articles</a> · <a href="https://modeltweaking.com/developers.html">Developers</a> · <a href="https://modeltweaking.com/fake-news.html">Fake News</a> · <a href="https://modeltweaking.com/reading.html">Reading</a> · <a href="https://modeltweaking.com/method.html">Method</a> · <a href="https://modeltweaking.com/methodology.html">Methodology</a> · <a href="https://modeltweaking.com/index.html#contact">Ask Chris</a></p>
+    <p>© 2026 ModelTweaking</p>
+    <p class="fine">Private AI sprint for experienced professionals. Small business AI sprint for owner-led teams. Human directs, AI does the legwork, human verifies.</p>
+    <p class="fine">Reach us at <a href="mailto:chrisluckey@muse.ai">chrisluckey@muse.ai</a> · <a href="tel:+14153357529">(415) 335-7529</a></p>
+  </div>
+</footer>
+<!-- TEMPLATE:FOOTER:END -->
+
+<!-- Floating "Ask Chris" chat widget: compact collapsible electric-violet pill (zero-JS) -->
+<details class="chat-widget">
+  <summary aria-label="Open chat with Chris">
+    <span class="live-dot" aria-hidden="true"></span>
+    Ask Chris
+  </summary>
+  <div class="chat-popover">
+    <strong>Ask Chris a question · chat</strong>
+    <p>Live now. Talk to real person Chris. If Chris does not know, Muse might.</p>
+    <a href="https://wa.me/14153357529?text=Hi%20Chris%2C%20question%20from%20ModelTweaking">Chat on WhatsApp →</a>
+  </div>
+</details>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41d44d6abef64201b4d9bd29026b1710"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

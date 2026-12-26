@@ -1,43 +1,42 @@
-# QA Checklist — ModelTweaking Brand Assets & Positioning Push (2026-12-25)
+# ModelTweaking Articles Batch QA Checklist (2026-12-26)
 
-For **Muse** (`chrisluckey@muse.ai`) · Target repo: `Model-Tweaking/modeltweaking-site` (branch: `main`)
+Staged folder: `modeltweaking/articles-20261226` (raw `.html` files + this checklist, no zip). No live or previously staged files were modified, & no email was sent to `chrisluckey@muse.ai`.
 
-## Workflow Reminder (GitHub-First Flow)
+## 1. Files Ready to Commit & Publish
 
-1. Builds land in GitHub (`https://github.com/Model-Tweaking/modeltweaking-site`) first.
-2. Muse verifies each changed file against this checklist.
-3. Muse FTP-publishes **individual changed files** to `modeltweaking.com` — do **not** overwrite live files blindly.
+- `stop-searching-for-keywords.html` (`Articles · Playbooks`) — Conversational Search Playbook
+- `do-you-still-need-zapier.html` (`Articles · SaaS Replacement`) — links to `https://modeltweaking.com/saas-deprecator.html` & official Microsoft Learn docs
+- `ai-in-the-wild.html` (`Spotlights · AI in the Wild`) — series launch essay, links to `https://modeltweaking.com/spotlights.html` + "Share your workflow" CTA (`wa.me/14153357529` & `mailto:chrisluckey@muse.ai`)
 
-## Individual Changed Files Added / Staged
+## 2. Shell & Tracking Parity (Cycle 3)
 
-| Path | Type | Dimensions / Size | Notes |
-| --- | --- | --- | --- |
-| `assets/modeltweaking-banner.jpg` | JPEG | 2048×512 · 646,520 bytes | Wide `MODELTWEAKING.COM` banner with analog tuning-dial mascot & ethernet cables (source: `im_ef572f6f26ad7100_0a4e5ffa.jpg`) |
-| `assets/mascot-cutout.png` | PNG (RGBA) | 1024×1024 · 2,183,702 bytes | Transparent full-body analog tuning-dial mascot cutout (source: `watermarked_img_8247841927148189027.png`) |
-| `assets/mascot-avatar.jpg` | JPEG | 1024×1024 · 576,842 bytes | 1:1 dark-slate (`#131722`) social avatar with `#6c4bf4` glow (source: `watermarked_img_3307267504410397913.jpg`) |
-| `BRAND-COPY.md` | Markdown | — | Updated Full/About/Beehiiv blurb & Short/X/meta description (5–75 person companies, M365 / Google Workspace + AI agents) |
-| `QA-CHECKLIST.md` | Markdown | — | This verification & publish checklist |
+- Matched `index-staged-20261226.html` & `spotlights-staged-20261225-v3.html`: `#131722` ink slate, `#6c4bf4` electric violet, two-tone `Model`/`Tweaking` wordmark, 4-link desktop nav (`Enterprise`, `Articles`, `Developers`, `Method`) + `More ▾` dropdown, mobile `<details>` drawer.
+- Included GA4 `G-2FP2TWNP2H`, Cloudflare Web Analytics beacon (`41d44d6abef64201b4d9bd29026b1710`), WhatsApp pill (`wa.me/14153357529`) & Beehiiv newsletter form (`https://yankee-cs.beehiiv.com/subscribe`, exact heading `The ModelTweaking Letter`, Cycle 3 body copy).
+- Excluded `christmas-2026.css`.
+- Included author (`Chris Jones / ModelTweaking`), publication date (`December 26, 2026`), reviewed date (`December 26, 2026`), `<link rel="canonical">`, meta description, OG tags, Twitter Card tags & JSON-LD `Article` schema on every page.
+- All `modeltweaking.com` links use full `https://modeltweaking.com/...` URLs (0 relative `.html` hrefs).
 
-## Explicit Exclusion Rule
+## 3. Verified Primary Sources
 
-- **NO Christmas banner.** Do **NOT** include, link, or publish `christmas-2026.css`. Confirm no live HTML template references `christmas-2026.css`.
+- **Article 1 (`stop-searching-for-keywords.html`):**
+  - Google Search Blog (Liz Reid, VP of Google Search, **December 9, 2026**): `https://blog.google/products-and-platforms/products/search/search-ai-transformation-2026/` — confirms AI Mode queries averaged three times longer than traditional Search queries, with queries exceeding 15 words tripling across Search. (Earlier June–August 2025 regional rollout posts framed early tester queries as 2–3× traditional length.)
+- **Article 2 (`do-you-still-need-zapier.html`):**
+  - Types of Power Automate licenses (updated Sep 22, 2026): `https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types`
+  - Power Automate licensing FAQ (updated Dec 15, 2026): `https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/faqs`
+  - Licensing overview for Microsoft Power Platform (updated Oct 16, 2026): `https://learn.microsoft.com/en-us/power-platform/admin/pricing-billing-skus`
+  - Standard tier connectors reference (updated Jul 10, 2026): `https://learn.microsoft.com/en-us/connectors/connector-reference/connector-reference-standard-connectors`
+  - Premium tier connectors reference: `https://learn.microsoft.com/en-us/connectors/connector-reference/connector-reference-premium-connectors`
 
-## Pre-Publish & Live Verification Checks
+## 4. Automated Copy & Style Check Results
 
-- [ ] Confirm `assets/modeltweaking-banner.jpg`, `assets/mascot-cutout.png`, and `assets/mascot-avatar.jpg` render cleanly on dark-slate (`#131722`) backgrounds and that `mascot-cutout.png` preserves alpha transparency.
-- [ ] Confirm zero references to `christmas-2026.css` or any Christmas banner in staged or live files.
-- [ ] Apply `BRAND-COPY.md` blurbs selectively where updated (meta descriptions, About page, Beehiiv footer/profile, X bio) without blindly overwriting unrelated live pages.
-- [ ] Verify `/meta-enterprise-desai.mp4` returns HTTP **404** (removed / not lingering on server).
-- [ ] Verify live **UTM 301 redirects** for both secondary domains:
-  - `musetweaking.com` → `modeltweaking.com` (with UTM parameters preserved)
-  - `claudetweaking.com` → `modeltweaking.com` (with UTM parameters preserved)
-- [ ] Confirm repo baseline: `Model-Tweaking/modeltweaking-site` currently holds only `README.md` (`ac16420`), and `Model-Tweaking/saas-deprecator` holds only `README.md` (`7166861`). Push/sync the existing site source (`_templates/`, `_tools/sync_templates.py`, `styles.css`, root `*.html`) before running full template syncs.
+- `stop-searching-for-keywords.html` (25,327 bytes): `0` stray `and`, `0` `, &`, `0` `— &`, `0` publishing notes, `0` `christmas-2026.css`, `0` relative `.html` hrefs
+- `do-you-still-need-zapier.html` (27,760 bytes): `0` stray `and`, `0` `, &`, `0` `— &`, `0` publishing notes, `0` `christmas-2026.css`, `0` relative `.html` hrefs
+- `ai-in-the-wild.html` (23,993 bytes): `0` stray `and`, `0` `, &`, `0` `— &`, `0` publishing notes, `0` `christmas-2026.css`, `0` relative `.html` hrefs
 
-## Suggested Git Commands (After Unpacking to Repo Root)
+## 5. Post-Approval Publishing Steps (for Muse / GitHub)
 
-```bash
-git checkout -b chore/brand-assets-and-copy-20261225
-git add assets/modeltweaking-banner.jpg assets/mascot-cutout.png assets/mascot-avatar.jpg BRAND-COPY.md QA-CHECKLIST.md
-git commit -m "Add approved brand assets, updated 5-75 company copy, and QA checklist"
-git push -u origin chore/brand-assets-and-copy-20261225
-```
+- Upload all 3 `.html` files to web root (`/`), leaving `QA-CHECKLIST.md` repo-only (skip on FTP).
+- Add links to `stop-searching-for-keywords.html` & `do-you-still-need-zapier.html` in `articles.html` ( & feature on `index.html` if desired).
+- Add a link/callout to `ai-in-the-wild.html` on `spotlights.html`.
+- Add all 3 canonical URLs to `sitemap.xml` with `<lastmod>2026-12-26</lastmod>` & validate XML.
+- Note: Header/footer template blocks use full `https://modeltweaking.com/...` URLs; if running `_tools/sync_templates.py`, preserve absolute links or confirm relative resolution matches live.
