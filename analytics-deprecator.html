@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics Layer Deprecator | ModelTweaking</title>
+  <meta name="description" content="Edition 02: If you skip another analytics license, see what Muse handles out of the box, what you give up & what a custom IT or ModelTweaking project unlocks." />
+  <meta property="og:title" content="Analytics Layer Deprecator | ModelTweaking" />
+  <meta property="og:description" content="Edition 02: If you skip another analytics license, see what Muse handles out of the box, what you give up & what a custom IT or ModelTweaking project unlocks." />
+  <link rel="canonical" href="https://modeltweaking.com/analytics-deprecator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://modeltweaking.com/analytics-deprecator.html" />
+  <meta property="og:image" content="https://modeltweaking.com/assets/hero-analytics-deprecator.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Analytics Layer Deprecator | ModelTweaking" />
+  <meta name="twitter:description" content="Edition 02: If you skip another analytics license, see what Muse handles out of the box, what you give up & what a custom IT or ModelTweaking project unlocks." />
+  <meta name="twitter:image" content="https://modeltweaking.com/assets/hero-analytics-deprecator.jpg" />
+  <style>
+    :root {
+      --bg: #131722;
+      --bg-elevated: #16202b;
+      --bg-card: #151c27;
+      --bg-inset: #0f151e;
+      --bg-tier1: #18222e;
+      --border: #253847;
+      --border-soft: #1d2d3b;
+      --border-tier1: #2c4152;
+      --text: #f1f7f8;
+      --text-secondary: #c4d6dc;
+      --text-muted: #88a0ab;
+      --brand-violet: #6c4bf4;
+      --accent: #0ea5a4;
+      --accent-hover: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.12);
+      --accent-border: rgba(20, 184, 166, 0.42);
+      --accent-text: #5eead4;
+      --green: #38c172;
+      --green-soft: rgba(56, 193, 114, 0.14);
+      --green-border: rgba(56, 193, 114, 0.34);
+      --amber: #f0b429;
+      --amber-soft: rgba(240, 180, 41, 0.14);
+      --amber-border: rgba(240, 180, 41, 0.34);
+      --rose: #f26d7d;
+      --rose-soft: rgba(242, 109, 125, 0.14);
+      --rose-border: rgba(242, 109, 125, 0.34);
+      --radius-lg: 15px;
+      --radius-md: 11px;
+      --shadow: 0 16px 40px rgba(4, 9, 15, 0.46);
+      --max-w: 1120px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(14, 165, 164, 0.17), transparent 42%),
+        radial-gradient(circle at 90% 16%, rgba(20, 184, 166, 0.08), transparent 36%);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border-soft);
+      background: rgba(19, 23, 34, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 10px 0;
+    }
+
+    .wordmark {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .wordmark-model { color: #ffffff; }
+    .wordmark-tweaking { color: var(--brand-violet); }
+
+    .sibling-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .sibling-link {
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.14s ease, background 0.14s ease;
+    }
+
+    .sibling-link:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .sibling-active {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding: 0 0 38px;
+    }
+
+    /* Hero with subtle blueprint / data-grid background */
+    .hero-band {
+      position: relative;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 22px 0 20px;
+      margin-bottom: 18px;
+      background-color: rgba(15, 21, 30, 0.55);
+      background-image:
+        linear-gradient(to right, rgba(20, 184, 166, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 184, 166, 0.065) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+
+    .edition-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      width: fit-content;
+    }
+
+    .edition-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-hover);
+      box-shadow: 0 0 8px rgba(20, 184, 166, 0.8);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.52rem, 3.8vw, 2.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .thesis-line {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      max-width: 780px;
+    }
+
+    .thesis-line strong {
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .strip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .strip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .dot-rose { background: var(--rose); }
+    .dot-amber { background: var(--amber); }
+    .dot-teal { background: var(--accent-hover); }
+
+    /* 3-step Decision Flow diagram */
+    .decision-flow {
+      margin-top: 6px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .flow-node {
+      background: rgba(19, 27, 38, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .flow-node-accent {
+      background: linear-gradient(155deg, rgba(14, 165, 164, 0.17), rgba(19, 27, 38, 0.95));
+      border-color: var(--accent-border);
+    }
+
+    .flow-step-num {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+
+    .flow-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .flow-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .flow-arrow {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-hover);
+      font-weight: 800;
+      font-size: 1.05rem;
+      user-select: none;
+    }
+
+    /* Selector Controls */
+    .selector-wrap {
+      margin: 0 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .cat-tab {
+      appearance: none;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .cat-tab:hover {
+      border-color: var(--accent-border);
+      color: #ffffff;
+      background: #1a2936;
+    }
+
+    .cat-tab[aria-selected="true"] {
+      background: linear-gradient(150deg, rgba(14, 165, 164, 0.24), rgba(22, 32, 43, 0.98));
+      border-color: var(--accent-hover);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(14, 165, 164, 0.22);
+    }
+
+    .cat-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .cat-tab-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: inherit;
+    }
+
+    .cat-tab-tools {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .cat-tab[aria-selected="true"] .cat-tab-tools {
+      color: #99f6e4;
+    }
+
+    .risk-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .risk-very-high {
+      background: var(--rose-soft);
+      color: #ff9eaa;
+      border: 1px solid var(--rose-border);
+    }
+
+    .risk-high {
+      background: var(--amber-soft);
+      color: #ffd37a;
+      border: 1px solid var(--amber-border);
+    }
+
+    /* Main Snapshot Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    .card.is-switching {
+      opacity: 0.45;
+      transform: translateY(3px);
+    }
+
+    .card-top {
+      padding: 16px 16px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: linear-gradient(180deg, rgba(14, 165, 164, 0.08) 0%, rgba(21, 28, 39, 0) 100%);
+    }
+
+    .title-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+
+    .title-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: clamp(1.24rem, 2.8vw, 1.58rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+
+    /* Approach Toggle */
+    .mode-toggle {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      min-height: 34px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(14, 165, 164, 0.3);
+    }
+
+    .tool-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tool-pills-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .tool-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .tool-pill:hover {
+      border-color: var(--accent-border);
+      color: #ffffff;
+    }
+
+    .tool-pill[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .tool-note {
+      margin: 2px 0 0;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      background: rgba(14, 165, 164, 0.05);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 8px 12px;
+    }
+
+    .tool-note strong {
+      color: var(--accent-text);
+    }
+
+    /* Card Body & 3-Column Trade-off Grid */
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mode-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--accent-hover);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .mode-banner strong {
+      color: #ffffff;
+    }
+
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .tier-panel {
+      border-radius: var(--radius-md);
+      padding: 17px 17px 19px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease, background 0.16s ease;
+    }
+
+    .tier-outofbox {
+      background: var(--bg-tier1);
+      border: 1px solid var(--border-tier1);
+    }
+
+    .tier-giveup {
+      background: rgba(242, 109, 125, 0.045);
+      border: 1px solid rgba(242, 109, 125, 0.28);
+    }
+
+    .tier-project {
+      background: var(--bg-tier1);
+      border: 1px solid var(--border-tier1);
+    }
+
+    .tier-panel.is-highlighted {
+      border-color: var(--accent-hover);
+      background: linear-gradient(160deg, rgba(14, 165, 164, 0.14) 0%, rgba(22, 32, 43, 0.98) 72%);
+      box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.22), 0 10px 24px rgba(14, 165, 164, 0.14);
+    }
+
+    .tier-panel.is-dimmed {
+      opacity: 0.8;
+    }
+
+    .tier-top {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .tier-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tier-step {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .tier-panel.is-highlighted .tier-step {
+      color: var(--accent-text);
+    }
+
+    .tier-name {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 750;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .tier-sub {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .tier-tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-oob {
+      background: var(--green-soft);
+      color: #7ee2a8;
+      border: 1px solid var(--green-border);
+    }
+
+    .tag-giveup {
+      background: var(--rose-soft);
+      color: #ff9eaa;
+      border: 1px solid var(--rose-border);
+    }
+
+    .tag-project {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+    }
+
+    .tier-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tier-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      line-height: 1.44;
+    }
+
+    .item-dot {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .dot-oob {
+      background: var(--green-soft);
+      color: #7ee2a8;
+      border: 1px solid var(--green-border);
+    }
+
+    .dot-giveup {
+      background: var(--rose-soft);
+      color: #ff9eaa;
+      border: 1px solid var(--rose-border);
+    }
+
+    .dot-project {
+      background: rgba(20, 184, 166, 0.18);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+    }
+
+    /* Semantic Context Benchmark Callout */
+    .semantic-callout {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 11px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .semantic-callout-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .semantic-callout p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.44;
+    }
+
+    .bench-bars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .bench-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .bench-label {
+      width: 158px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    .bench-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bench-fill-low {
+      width: 24.1%;
+      height: 100%;
+      background: var(--amber);
+      border-radius: 999px;
+    }
+
+    .bench-fill-high {
+      width: 86.3%;
+      height: 100%;
+      background: var(--accent-hover);
+      border-radius: 999px;
+    }
+
+    .bench-val {
+      width: 44px;
+      text-align: right;
+      font-weight: 700;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    /* Sample Prompts */
+    .prompts-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prompts-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+    }
+
+    .prompts-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 750;
+      color: #ffffff;
+    }
+
+    .prompts-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .prompts-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .prompt-card {
+      background: var(--bg-tier1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .prompt-text {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.44;
+    }
+
+    .prompt-copy-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .prompt-copy-btn:hover {
+      border-color: var(--accent-border);
+      color: #ffffff;
+    }
+
+    .prompt-copy-btn.is-copied {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+      color: #7ee2a8;
+    }
+
+    /* Actions Bar & Free 1-Hour Review CTA */
+    .cta-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+      justify-content: space-between;
+      background: linear-gradient(135deg, rgba(14, 165, 164, 0.12), rgba(19, 27, 38, 0.94));
+      border: 1px solid var(--accent-border);
+      border-radius: 11px;
+      padding: 13px 16px;
+    }
+
+    .cta-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cta-title {
+      font-size: 0.92rem;
+      font-weight: 750;
+      color: #ffffff;
+    }
+
+    .cta-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .card-actions {
+      padding: 13px 16px 15px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-inset);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.89rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-border);
+      background: #1b2b39;
+    }
+
+    .btn-primary.is-copied,
+    .btn-secondary.is-copied {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+      color: #7ee2a8;
+    }
+
+    .quiet-edge-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      padding: 4px 2px;
+      text-decoration: underline;
+      text-decoration-color: rgba(136, 160, 171, 0.42);
+      text-underline-offset: 3px;
+      transition: color 0.14s ease;
+    }
+
+    .quiet-edge-link:hover {
+      color: var(--accent-text);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-soft);
+      background: #0d121a;
+      padding: 16px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .footer-brand {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-brand a {
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--accent-border);
+      text-underline-offset: 3px;
+    }
+
+    .footer-newsletter {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .newsletter-heading {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .newsletter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .newsletter-link:hover {
+      border-color: var(--accent-border);
+      color: #ffffff;
+    }
+
+    .footer-note {
+      width: 100%;
+      margin: 8px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.72rem;
+      color: #6d818b;
+      text-align: left;
+    }
+
+    /* Tablet & Desktop */
+    @media (min-width: 720px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .hero-band {
+        padding: 26px 0 22px;
+      }
+
+      .decision-flow {
+        grid-template-columns: 1fr 24px 1fr 24px 1.15fr;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .flow-arrow {
+        display: flex;
+      }
+
+      .cat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .card-top {
+        padding: 20px 24px 16px;
+      }
+
+      .card-body {
+        padding: 20px 24px 22px;
+        gap: 16px;
+      }
+
+      .prompts-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .cta-strip {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .card-actions {
+        padding: 14px 24px 16px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .action-buttons {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .three-col-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+
+    .mini-logo {
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-logo svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .cat-logo-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .cat-tool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      padding: 2px 7px 2px 4px;
+    }
+
+    .cat-tab[aria-selected="true"] .cat-tool-chip {
+      color: #ccfbf1;
+      background: rgba(20, 184, 166, 0.14);
+      border-color: rgba(20, 184, 166, 0.34);
+    }
+
+    .tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tool-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tool-note-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .tool-note-logo svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-logo {
+      width: 15px;
+      height: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .badge-logo svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    .tier-name-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+
+    /* Per-category accent themes (unmistakable tab switching) */
+    body[data-cat="reporting"] {
+      --accent: #0ea5a4;
+      --accent-hover: #14b8a6;
+      --accent-soft: rgba(14, 165, 164, 0.14);
+      --accent-border: rgba(20, 184, 166, 0.5);
+      --accent-text: #5eead4;
+      --accent-glow: rgba(14, 165, 164, 0.28);
+      --grid-line: rgba(20, 184, 166, 0.068);
+      --cat-ink: #072326;
+    }
+
+    body[data-cat="bi"] {
+      --accent: #0ea5e9;
+      --accent-hover: #38bdf8;
+      --accent-soft: rgba(14, 165, 233, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.52);
+      --accent-text: #7dd3fc;
+      --accent-glow: rgba(14, 165, 233, 0.28);
+      --grid-line: rgba(56, 189, 248, 0.068);
+      --cat-ink: #062133;
+    }
+
+    body[data-cat="product"] {
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-border: rgba(251, 191, 36, 0.52);
+      --accent-text: #fcd34d;
+      --accent-glow: rgba(245, 158, 11, 0.26);
+      --grid-line: rgba(251, 191, 36, 0.065);
+      --cat-ink: #291803;
+    }
+
+    body[data-cat="marketing"] {
+      --accent: #f43f5e;
+      --accent-hover: #fb7185;
+      --accent-soft: rgba(244, 63, 94, 0.14);
+      --accent-border: rgba(251, 113, 133, 0.52);
+      --accent-text: #fda4af;
+      --accent-glow: rgba(244, 63, 94, 0.28);
+      --grid-line: rgba(251, 113, 133, 0.065);
+      --cat-ink: #2e0811;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 12% 0%, var(--accent-soft), transparent 44%),
+        radial-gradient(circle at 90% 16%, rgba(124, 92, 255, 0.07), transparent 36%);
+      transition: background-image 0.18s ease;
+    }
+
+    .hero-band {
+      background-image:
+        linear-gradient(to right, var(--grid-line, rgba(20, 184, 166, 0.065)) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line, rgba(20, 184, 166, 0.065)) 1px, transparent 1px);
+      transition: border-color 0.18s ease;
+    }
+
+    /* Solid filled active category tab */
+    .cat-tab {
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .cat-tab[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+
+    body[data-cat="product"] .cat-tab[aria-selected="true"] {
+      color: #131722;
+    }
+
+    .cat-tab[aria-selected="true"] .cat-tool-chip {
+      color: #ffffff;
+      background: rgba(19, 23, 34, 0.26);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    body[data-cat="product"] .cat-tab[aria-selected="true"] .cat-tool-chip {
+      color: #131722;
+      background: rgba(19, 23, 34, 0.14);
+      border-color: rgba(19, 23, 34, 0.26);
+    }
+
+    .cat-tab[aria-selected="true"] .risk-badge {
+      background: rgba(19, 23, 34, 0.34);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Active card border accent strip + tactile 180ms transition */
+    .card {
+      border-color: var(--border);
+      border-top: 3px solid var(--accent-hover);
+      transition: opacity 0.18s ease, transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 16px 40px rgba(4, 9, 15, 0.46), 0 0 0 1px var(--accent-soft);
+    }
+
+    .card.is-switching {
+      opacity: 0.55;
+      transform: translateY(4px);
+    }
+
+    .card-top {
+      background: linear-gradient(180deg, var(--accent-soft) 0%, rgba(21, 28, 39, 0) 100%);
+      transition: background 0.18s ease;
+    }
+
+    .tool-note {
+      border-left: 3px solid var(--accent-hover);
+      background: var(--accent-soft);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tool-pill {
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .tool-pill[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px var(--accent-soft);
+    }
+
+    /* Mode toggle instant visual flip: category accent vs electric violet #7c5cff */
+    .mode-btn {
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mode-btn[data-mode="outofbox"][aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+      box-shadow: 0 3px 12px var(--accent-glow);
+    }
+
+    body[data-cat="product"] .mode-btn[data-mode="outofbox"][aria-pressed="true"] {
+      color: #131722;
+    }
+
+    .mode-btn[data-mode="project"][aria-pressed="true"] {
+      background: #7c5cff;
+      border-color: #967cff;
+      color: #ffffff;
+      box-shadow: 0 3px 14px rgba(124, 92, 255, 0.42);
+    }
+
+    .tier-panel {
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .tier-outofbox.is-highlighted {
+      border-color: var(--accent-hover);
+      background: linear-gradient(160deg, var(--accent-soft) 0%, rgba(22, 32, 43, 0.98) 72%);
+      box-shadow: 0 0 0 1px var(--accent-border), 0 10px 26px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .tier-project.is-highlighted {
+      border-color: #7c5cff;
+      background: linear-gradient(160deg, rgba(124, 92, 255, 0.18) 0%, rgba(22, 24, 43, 0.98) 72%);
+      box-shadow: 0 0 0 1px rgba(124, 92, 255, 0.48), 0 10px 26px rgba(124, 92, 255, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .tier-project.is-highlighted .tier-step {
+      color: #b7a6ff;
+    }
+
+    .tier-project.is-highlighted .tag-project {
+      background: rgba(124, 92, 255, 0.22);
+      color: #d7ceff;
+      border-color: rgba(124, 92, 255, 0.54);
+    }
+
+    .tier-project.is-highlighted .dot-project {
+      background: rgba(124, 92, 255, 0.26);
+      color: #e4ddff;
+      border-color: rgba(124, 92, 255, 0.55);
+    }
+
+    .tier-panel.is-dimmed {
+      opacity: 0.62;
+    }
+
+    .semantic-callout {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .bench-fill-high {
+      background: var(--accent-hover);
+      transition: background 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      transition: background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    body[data-cat="product"] .btn-primary {
+      color: #131722;
+    }
+
+
+    /* v4 Upgrades: Report-type pills, 3-state verdict badges, compact estimator, starter prompt, email capture & print */
+    .report-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-top: 4px;
+    }
+
+    .report-pills-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .report-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .report-pill:hover {
+      border-color: var(--accent-border);
+      color: #ffffff;
+    }
+
+    .report-pill[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    body[data-cat="product"] .report-pill[aria-pressed="true"] {
+      color: #131722;
+    }
+
+    .quick-copy-link {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-inset);
+      color: var(--accent-text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .quick-copy-link:hover {
+      border-color: var(--accent-hover);
+      background: var(--accent-soft);
+      color: #ffffff;
+    }
+
+    .quick-copy-link.is-copied {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+      color: #7ee2a8;
+    }
+
+    /* 3-State Verdict Badges */
+    .tier-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .tier-item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .verdict-badge {
+      font-size: 0.61rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    .verdict-ai {
+      background: rgba(56, 193, 114, 0.14);
+      color: #7ee2a8;
+      border: 1px solid rgba(56, 193, 114, 0.34);
+    }
+
+    .verdict-partly {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.36);
+    }
+
+    .verdict-keep {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.34);
+    }
+
+    /* Compact v4 Utility Row: Estimator + Tailored Starter Prompt */
+    .v4-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .utility-card {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .utility-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .utility-title {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 750;
+      color: #ffffff;
+    }
+
+    .utility-tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .est-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .est-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .est-field label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .est-field input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 10px;
+    }
+
+    .est-field input:focus {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 1px;
+      border-color: var(--accent-hover);
+    }
+
+    .est-output {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .est-main {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .est-meta {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .est-disclaimer {
+      margin: 0;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .starter-box {
+      background: var(--bg-tier1);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-hover);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.44;
+    }
+
+    .readiness-note {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .readiness-note strong {
+      color: var(--text-secondary);
+    }
+
+    /* Lightweight email capture */
+    .email-capture-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+
+    .email-capture-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .email-capture-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: auto;
+    }
+
+    .email-input {
+      flex: 1;
+      min-width: 190px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 7px 11px;
+    }
+
+    .email-input:focus {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 1px;
+    }
+
+    .email-status {
+      font-size: 0.75rem;
+      color: #7ee2a8;
+      margin: 0;
+      min-height: 0;
+    }
+
+    .btn-compact {
+      min-height: 36px;
+      padding: 6px 13px;
+      font-size: 0.8rem;
+    }
+
+    @media (min-width: 820px) {
+      .v4-grid {
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 14px;
+      }
+
+      .email-capture-bar {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    /* Clean Print-to-PDF Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+
+      .site-header,
+      .selector-wrap,
+      .mode-toggle,
+      .report-bar .quick-copy-link,
+      .prompt-copy-btn,
+      .card-actions,
+      .email-capture-bar,
+      .cta-strip .btn,
+      .prompts-panel,
+      .site-footer .footer-newsletter,
+      .sibling-switcher {
+        display: none !important;
+      }
+
+      .hero-band {
+        background: #ffffff !important;
+        background-image: none !important;
+        border-bottom: 2px solid #0f172a !important;
+        padding: 10px 0 !important;
+        margin-bottom: 12px !important;
+      }
+
+      h1, h2, h3, .card-title, .tier-name, .utility-title, .est-main {
+        color: #0f172a !important;
+      }
+
+      .thesis-line, .tier-item, .est-meta, .starter-box, .readiness-note, .flow-sub, .flow-title, .tool-note {
+        color: #1f2937 !important;
+      }
+
+      .card, .tier-panel, .utility-card, .flow-node, .semantic-callout, .cta-strip {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        break-inside: avoid;
+      }
+
+      .three-col-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+
+      .v4-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+      }
+
+      .verdict-badge, .risk-badge, .tier-tag, .utility-tag, .edition-pill {
+        border: 1px solid #64748b !important;
+        color: #0f172a !important;
+        background: #f1f5f9 !important;
+      }
+
+      .bench-track {
+        background: #e2e8f0 !important;
+      }
+
+      .bench-fill-low {
+        background: #d97706 !important;
+      }
+
+      .bench-fill-high {
+        background: #0d9488 !important;
+      }
+
+      .est-field input {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2FP2TWNP2H');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="https://modeltweaking.com/" target="_blank" rel="noopener noreferrer" aria-label="ModelTweaking home">
+        <span class="wordmark-model">Model</span><span class="wordmark-tweaking">Tweaking</span>
+      </a>
+      <nav class="sibling-switcher" aria-label="ModelTweaking deprecator editions">
+        <a class="sibling-link" href="https://modeltweaking.com/saas-deprecator.html">SaaS Apps &rarr;</a>
+        <span class="sibling-active" aria-current="page">Analytics &amp; BI (Active)</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-band" aria-labelledby="page-title">
+      <div class="container hero">
+        <div class="eyebrow-row">
+          <span class="edition-pill"><span class="edition-dot" aria-hidden="true"></span>EDITION 02 &middot; ANALYTICS &amp; BI</span>
+          <div class="strip" aria-label="Analytics risk summary">
+            <span class="strip-item"><span class="strip-dot dot-rose" aria-hidden="true"></span>2 very high risk</span>
+            <span class="strip-item"><span class="strip-dot dot-amber" aria-hidden="true"></span>2 high risk</span>
+            <span class="strip-item"><span class="strip-dot dot-teal" aria-hidden="true"></span>No fake dollar math</span>
+          </div>
+        </div>
+
+        <h1 id="page-title">Analytics Layer Deprecator</h1>
+        <p class="thesis-line"><strong>Skip buying another analytics license?</strong> See honestly what Muse does out of the box today, what you give up if you drop the tool &amp; what a custom IT or ModelTweaking project unlocks.</p>
+
+        <div class="decision-flow" role="img" aria-label="Decision flow: Skip the new license to Start with Muse out of the box to Close remaining gaps with IT or ModelTweaking">
+          <div class="flow-node">
+            <span class="flow-step-num">01 Decide</span>
+            <span class="flow-title">Skip the new license</span>
+            <span class="flow-sub">Audit the seat before renewing</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+          <div class="flow-node flow-node-accent">
+            <span class="flow-step-num">02 Today</span>
+            <span class="flow-title">Start with Muse out of the box</span>
+            <span class="flow-sub">Exports, CSVs &amp; plain-English Q&amp;A</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+          <div class="flow-node flow-node-accent">
+            <span class="flow-step-num">03 Scale</span>
+            <span class="flow-title">Close remaining gaps with IT / ModelTweaking</span>
+            <span class="flow-sub">Governed connectors &amp; human checks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="selector-wrap" aria-label="Select an analytics category">
+        <div class="cat-grid" role="tablist" aria-label="Analytics categories" id="catTabs"></div>
+      </section>
+
+      <article class="card" id="snapshotCard" role="tabpanel" aria-live="polite"></article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          Analytics Layer Deprecator by <a href="https://modeltweaking.com/" target="_blank" rel="noopener noreferrer">ModelTweaking</a>
+        </div>
+        <div class="footer-newsletter">
+          <span class="newsletter-heading">The ModelTweaking Letter</span>
+          <a class="newsletter-link" href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">
+            Subscribe &rarr;
+          </a>
+        </div>
+      </div>
+      <p class="footer-note">Product names belong to their respective owners. Independent assessment; not affiliated. Built to compare realistic trade-offs without invented ROI math.</p>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="liveAnnouncer" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const TOOL_LOGOS = {
+        Domo: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#99CCEE"/><path d="M7 7h5.2a5 5 0 0 1 0 10H7V7zm3 2.7v4.6h2a2.3 2.3 0 0 0 0-4.6h-2z" fill="#131722"/></svg>',
+        Sisense: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="13" width="5" height="7" rx="1.2" fill="#FFCB05"/><rect x="10" y="9" width="5" height="11" rx="1.2" fill="#FFCB05" opacity="0.82"/><rect x="16" y="4" width="5" height="16" rx="1.2" fill="#FFCB05" opacity="0.62"/></svg>',
+        Klipfolio: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#F15A24"/><path d="M7.5 6.5h2.8v4.6l4.4-4.6h3.5l-4.9 5 5.2 6h-3.6l-3.7-4.4-.9.9v3.5H7.5v-11z" fill="#ffffff"/></svg>',
+        Tableau: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v4h4v2h-4v4h-2V9H7V7h4V3z" fill="#E97627"/><path d="M5 12h2v3h3v2H7v3H5v-3H2v-2h3v-3z" fill="#4E79A7"/><path d="M17 12h2v3h3v2h-3v3h-2v-3h-3v-2h3v-3z" fill="#76B7B2"/><path d="M11 16h2v5h-2z" fill="#F28E2B"/></svg>',
+        Qlik: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11.5" cy="11.5" r="7.5" fill="none" stroke="#009845" stroke-width="3.6"/><rect x="14.5" y="14.5" width="4" height="6" rx="1.4" transform="rotate(-45 14.5 14.5)" fill="#009845"/></svg>',
+        Sigma: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#4C6EF5"/><path d="M17 6.8H7.2v2l4.8 3.2-4.8 3.2v2H17v-2.4h-6.1l4.1-2.8-4.1-2.8H17V6.8z" fill="#ffffff"/></svg>',
+        Mixpanel: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.2" cy="12" r="3" fill="#7856FF"/><circle cx="12.5" cy="12" r="2.2" fill="#A78BFA"/><circle cx="19" cy="12" r="3" fill="#7856FF"/></svg>',
+        Amplitude: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1E61F0"/><path d="M7.2 16.5L11.2 6.8h1.7l3.9 9.7h-2.2l-.8-2.2h-3.6l-.8 2.2H7.2zm3.6-4.1h2.4L12 9.1l-1.2 3.3z" fill="#ffffff"/></svg>',
+        Heap: '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 20,7.5 12,12 4,7.5" fill="#FF4F64"/><polygon points="4,11.5 12,16 20,11.5 20,14.2 12,18.7 4,14.2" fill="#FF8594"/><polygon points="4,16 12,20.5 20,16 20,18.2 12,22.2 4,18.2" fill="#FFB3BC"/></svg>',
+        Supermetrics: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#E32636"/><path d="M15.8 7.5H10a2.2 2.2 0 0 0 0 4.4h4a2.2 2.2 0 0 1 0 4.4H8.2" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/></svg>',
+        Whatagraph: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="4.4" height="9" rx="1.6" fill="#0EA5A4"/><rect x="9.8" y="6.5" width="4.4" height="13.5" rx="1.6" fill="#14B8A6"/><rect x="16.6" y="3.5" width="4.4" height="16.5" rx="1.6" fill="#5EEAD4"/></svg>',
+        Funnel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-2.6 4.2H5.6L3 5z" fill="#7B8CFF"/><path d="M6.4 10.6h11.2l-2.3 3.8H8.7l-2.3-3.8z" fill="#5C6AC4"/><path d="M9.6 15.8h4.8L12.9 20h-1.8l-1.5-4.2z" fill="#3F4FB5"/></svg>'
+      };
+
+      const BADGE_LOGOS = {
+        muse: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#0ea5a4"/><path d="M12 5.5l1.6 4.2L18 11.3l-4.4 1.6L12 17.5l-1.6-4.6L6 11.3l4.4-1.6L12 5.5z" fill="#ffffff"/></svg>',
+        mt: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#131722" stroke="#6c4bf4" stroke-width="3"/><line x1="12" y1="12" x2="17" y2="7" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="#ffffff"/></svg>'
+      };
+
+      function getToolLogo(name) {
+        return TOOL_LOGOS[name] || '';
+      }
+
+      const WHATSAPP_NUMBER = "14153357529";
+      const PRICING_URL = "https://modeltweaking.com/pricing.html";
+
+      const REPORT_TYPES = [
+        {
+          id: "board",
+          label: "Board Update",
+          shareAdj: -0.08,
+          readiness: "Export one clean quarterly KPI table with locked metric definitions. Always have finance verify totals before board delivery.",
+          promptTemplate: "Build a 1-page Board Update from this {tool} export. Show top 3 KPIs, quarter-over-quarter deltas, risks & 2 decisions needed. Flag any missing values."
+        },
+        {
+          id: "kpi",
+          label: "KPI Brief",
+          shareAdj: 0.08,
+          readiness: "Use flat weekly CSV exports with clean column headers & no merged cells. Keep date formats identical across files.",
+          promptTemplate: "Turn this {tool} KPI export into a crisp Monday brief. Compare this week vs. the 4-week average, flag 10%+ swings & list 3 bullet takeaways."
+        },
+        {
+          id: "pipeline",
+          label: "Pipeline Review",
+          shareAdj: 0.03,
+          readiness: "Include deal stage, amount, close date & owner columns. Confirm duplicate rows are stripped before running conversion math.",
+          promptTemplate: "Audit this {tool} pipeline export. Show stage conversion, median deal cycle, stalled deals over 30 days & revenue concentration by owner."
+        },
+        {
+          id: "churn",
+          label: "Churn Analysis",
+          shareAdj: 0.0,
+          readiness: "Join account tier, renewal date & last-activity date in one export. Review small sample counts carefully before generalizing.",
+          promptTemplate: "Analyze churned accounts in this {tool} export. Group by tier, onboarding completion & last-used feature. Rank the top 5 shared patterns."
+        }
+      ];
+
+      const VERDICT_META = {
+        ai: { label: "AI handles it", cls: "verdict-ai" },
+        partly: { label: "Partly", cls: "verdict-partly" },
+        keep: { label: "Keep the tool", cls: "verdict-keep" }
+      };
+
+      const CATEGORIES = [
+        {
+          id: "reporting",
+          name: "Scheduled reporting & dashboarding",
+          shortName: "Scheduled reporting & dashboarding",
+          risk: "Very high risk",
+          riskClass: "risk-very-high",
+          estLow: 0.35,
+          estHigh: 0.60,
+          tools: [
+            {
+              name: "Domo",
+              note: "Test exported tables in Muse before renewing scheduled PDF viewer seats."
+            },
+            {
+              name: "Sisense",
+              note: "Keep customer portals; move internal weekly rollups to Muse first."
+            },
+            {
+              name: "Klipfolio",
+              note: "Sheet-backed KPI boards are easiest to replace with Muse first."
+            }
+          ],
+          outOfBox: [
+            { text: "CSV & sheet KPI answers", verdict: "ai" },
+            { text: "Weekly executive summaries", verdict: "ai" },
+            { text: "Period-over-period comparisons", verdict: "ai" },
+            { text: "Quick charts & anomaly flags", verdict: "partly" }
+          ],
+          giveUp: [
+            { text: "Live auto-refreshing wallboards", verdict: "keep" },
+            { text: "Scheduled stakeholder portals", verdict: "keep" },
+            { text: "Drag-&-drop board layouts", verdict: "keep" },
+            { text: "Built-in row-level permissions", verdict: "keep" }
+          ],
+          projectUnlocks: [
+            { text: "Read-only live connectors", verdict: "ai" },
+            { text: "Shared metric definitions", verdict: "partly" },
+            { text: "Automated weekly delivery", verdict: "ai" },
+            { text: "Human check before send", verdict: "partly" }
+          ],
+          showSemanticNote: true,
+          prompts: [
+            "Compare last week's revenue, margin & orders by region vs. the 4-week average.",
+            "Draft our Monday exec brief from this sheet; flag the top 3 variances.",
+            "Compare budget vs. actual expenses by department in a 5-row table.",
+            "List every metric that shifted over 15% between these two CSV exports."
+          ]
+        },
+        {
+          id: "bi",
+          name: "Self-service BI & visualization",
+          shortName: "Self-service BI & visualization",
+          risk: "Very high risk",
+          riskClass: "risk-very-high",
+          estLow: 0.30,
+          estHigh: 0.55,
+          tools: [
+            {
+              name: "Tableau",
+              note: "Keep dense exec workbooks; test routine slices via Muse (Tableau MCP trend)."
+            },
+            {
+              name: "Qlik",
+              note: "Power analysts keep cross-filtering; review view-only seats before renewal."
+            },
+            {
+              name: "Sigma",
+              note: "Test weekly warehouse Q&A in Muse before expanding viewer licenses."
+            }
+          ],
+          outOfBox: [
+            { text: "Natural-language table Q&A", verdict: "ai" },
+            { text: "Fast cross-tabs & summaries", verdict: "ai" },
+            { text: "Plain-English trend explanations", verdict: "ai" },
+            { text: "Draft SQL & sheet formulas", verdict: "partly" }
+          ],
+          giveUp: [
+            { text: "Multi-axis interactive visuals", verdict: "keep" },
+            { text: "Drag-&-drop exploration canvas", verdict: "keep" },
+            { text: "Point-&-click metrics browser", verdict: "keep" },
+            { text: "Sub-second live slicing", verdict: "keep" }
+          ],
+          projectUnlocks: [
+            { text: "Read-only MCP view access", verdict: "partly" },
+            { text: "Certified semantic context", verdict: "keep" },
+            { text: "Auditable SQL output packs", verdict: "ai" },
+            { text: "Automated KPI drift alerts", verdict: "ai" }
+          ],
+          showSemanticNote: true,
+          prompts: [
+            "Break down net revenue retention by tier across the last 4 quarters.",
+            "Compare Q3 vs. Q4 sales cycle length: show median & average days.",
+            "List the top 10 SKUs by month-over-month unit drop with deltas.",
+            "Summarize definitions & date filters in this sheet before calculating."
+          ]
+        },
+        {
+          id: "product",
+          name: "Customer & product analytics",
+          shortName: "Customer & product analytics",
+          risk: "High risk",
+          riskClass: "risk-high",
+          estLow: 0.20,
+          estHigh: 0.40,
+          tools: [
+            {
+              name: "Mixpanel",
+              note: "Keep event tracking; move exported funnel & cohort checks to Muse."
+            },
+            {
+              name: "Amplitude",
+              note: "Keep experiments; evaluate routine retention viewer seats first."
+            },
+            {
+              name: "Heap",
+              note: "Autocapture stays useful; clean event names prevent double-counting."
+            }
+          ],
+          outOfBox: [
+            { text: "Funnel drop-off calculations", verdict: "ai" },
+            { text: "Cohort retention summaries", verdict: "ai" },
+            { text: "Churned-account pattern checks", verdict: "partly" },
+            { text: "Before/after release diffs", verdict: "ai" }
+          ],
+          giveUp: [
+            { text: "Native SDK event capture", verdict: "keep" },
+            { text: "Session replay & timelines", verdict: "keep" },
+            { text: "Experiments & feature flags", verdict: "keep" },
+            { text: "Minute-by-minute live funnels", verdict: "keep" }
+          ],
+          projectUnlocks: [
+            { text: "Live event-export connectors", verdict: "partly" },
+            { text: "Clean shared event dictionary", verdict: "partly" },
+            { text: "Weekly product health briefs", verdict: "ai" },
+            { text: "Automated release scorecards", verdict: "ai" }
+          ],
+          showSemanticNote: false,
+          prompts: [
+            "Calculate Day 1, 7 & 30 retention for the last 3 weekly cohorts.",
+            "Compare activation conversion 14 days before vs. after our latest release.",
+            "Group churned accounts by tier, onboarding & last-used feature.",
+            "Flag any event that dropped over 25% vs. its 7-day average."
+          ]
+        },
+        {
+          id: "marketing",
+          name: "Marketing analytics & attribution",
+          shortName: "Marketing analytics & attribution",
+          risk: "High risk",
+          riskClass: "risk-high",
+          estLow: 0.25,
+          estHigh: 0.45,
+          tools: [
+            {
+              name: "Supermetrics",
+              note: "Connector fees cover API tokens; Muse builds rollups from exports."
+            },
+            {
+              name: "Whatagraph",
+              note: "Client slide recaps are fastest to shift to Muse out of the box."
+            },
+            {
+              name: "Funnel",
+              note: "Keep spend normalization; audit redundant summary dashboard seats."
+            }
+          ],
+          outOfBox: [
+            { text: "Cross-channel CSV rollups", verdict: "ai" },
+            { text: "CPA & ROAS summaries", verdict: "ai" },
+            { text: "Zero-conversion spend flags", verdict: "ai" },
+            { text: "Draft weekly client updates", verdict: "partly" }
+          ],
+          giveUp: [
+            { text: "Maintained ad-API tokens", verdict: "keep" },
+            { text: "Hourly zero-touch syncing", verdict: "keep" },
+            { text: "White-label client portals", verdict: "partly" },
+            { text: "Built-in multi-touch models", verdict: "keep" }
+          ],
+          projectUnlocks: [
+            { text: "Automated data pulls", verdict: "partly" },
+            { text: "Shared attribution rules", verdict: "partly" },
+            { text: "Monday wasted-spend alerts", verdict: "ai" },
+            { text: "Human check before pausing", verdict: "keep" }
+          ],
+          showSemanticNote: false,
+          prompts: [
+            "Merge these Ads, HubSpot & GA4 exports: spend, leads, CPA & ROAS.",
+            "Flag active campaigns spending money with zero conversions in 14 days.",
+            "Draft a weekly client update with wins, drops & 2 next tests.",
+            "Compare HubSpot lead sources vs. GA4 sessions; flag 15%+ gaps."
+          ]
+        }
+      ];
+
+      const tabsEl = document.getElementById("catTabs");
+      const cardEl = document.getElementById("snapshotCard");
+      const announcerEl = document.getElementById("liveAnnouncer");
+
+      let activeCatId = CATEGORIES[0].id;
+      let activeMode = "outofbox";
+      let activeToolIndex = 0;
+      let activeReportId = REPORT_TYPES[0].id;
+      let estSeats = 12;
+      let estAnnualSpend = 18000;
+      let copyLinkTimer = null;
+      let copyBlurbTimer = null;
+      let quickLinkTimer = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function readInitialParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const rawCat = (params.get("cat") || "").trim().toLowerCase();
+          const rawMode = (params.get("mode") || "").trim().toLowerCase();
+          const rawTool = (params.get("tool") || "").trim().toLowerCase();
+          const rawReport = (params.get("report") || "").trim().toLowerCase();
+
+          if (CATEGORIES.some((c) => c.id === rawCat)) activeCatId = rawCat;
+          if (rawMode === "project" || rawMode === "outofbox") activeMode = rawMode;
+          if (REPORT_TYPES.some((r) => r.id === rawReport)) activeReportId = rawReport;
+
+          const activeCat = CATEGORIES.find((c) => c.id === activeCatId) || CATEGORIES[0];
+          const toolIdx = activeCat.tools.findIndex((t) => t.name.toLowerCase() === rawTool);
+          if (toolIdx !== -1) activeToolIndex = toolIdx;
+        } catch (err) {
+          // Ignore in restricted origins
+        }
+      }
+
+      function getActiveToolName() {
+        const cat = CATEGORIES.find((c) => c.id === activeCatId) || CATEGORIES[0];
+        const tool = cat.tools[activeToolIndex] || cat.tools[0];
+        return tool.name.toLowerCase();
+      }
+
+      function updateUrlParams() {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("cat", activeCatId);
+          url.searchParams.set("tool", getActiveToolName());
+          url.searchParams.set("report", activeReportId);
+          url.searchParams.set("mode", activeMode);
+          window.history.replaceState({}, "", url.toString());
+        } catch (err) {
+          // Ignore in restricted iframe origins
+        }
+      }
+
+      function buildSnapshotUrl() {
+        const toolSlug = getActiveToolName();
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("cat", activeCatId);
+          url.searchParams.set("tool", toolSlug);
+          url.searchParams.set("report", activeReportId);
+          url.searchParams.set("mode", activeMode);
+          return url.toString();
+        } catch (err) {
+          return "https://modeltweaking.com/analytics-deprecator.html?cat=" +
+            encodeURIComponent(activeCatId) +
+            "&tool=" + encodeURIComponent(toolSlug) +
+            "&report=" + encodeURIComponent(activeReportId) +
+            "&mode=" + encodeURIComponent(activeMode);
+        }
+      }
+
+      function formatUsd(val) {
+        return "$" + Math.round(Math.max(0, val)).toLocaleString("en-US");
+      }
+
+      function computeEstimate(cat, report) {
+        const lowPct = Math.max(0.10, Math.min(0.80, cat.estLow + report.shareAdj));
+        const highPct = Math.max(lowPct + 0.10, Math.min(0.85, cat.estHigh + report.shareAdj));
+        const lowUsd = estAnnualSpend * lowPct;
+        const highUsd = estAnnualSpend * highPct;
+        const perSeat = estSeats > 0 ? estAnnualSpend / estSeats : 0;
+        return {
+          lowPct: Math.round(lowPct * 100),
+          highPct: Math.round(highPct * 100),
+          lowUsd: lowUsd,
+          highUsd: highUsd,
+          perSeat: perSeat
+        };
+      }
+
+      function updateEstimatorDom() {
+        const cat = CATEGORIES.find((c) => c.id === activeCatId) || CATEGORIES[0];
+        const report = REPORT_TYPES.find((r) => r.id === activeReportId) || REPORT_TYPES[0];
+        const est = computeEstimate(cat, report);
+        const mainEl = document.getElementById("estMainValue");
+        const metaEl = document.getElementById("estMetaValue");
+        if (mainEl) mainEl.textContent = formatUsd(est.lowUsd) + " - " + formatUsd(est.highUsd) + " / yr";
+        if (metaEl) metaEl.textContent = est.lowPct + "%-" + est.highPct + "% replaceable share (" + formatUsd(est.perSeat) + "/seat)";
+      }
+
+      function buildWhatsAppUrl(catName) {
+        const modeText = activeMode === "project" ? "custom IT / ModelTweaking project" : "Muse out of the box";
+        const msg = "Hi Chris, looking at Analytics Layer Deprecator for " + catName + " (" + modeText + ")";
+        return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+      }
+
+      function renderCategoryTabs() {
+        tabsEl.innerHTML = CATEGORIES.map((cat) => {
+          const isSelected = cat.id === activeCatId;
+          const toolsChips = cat.tools.map((t) => {
+            return '<span class="cat-tool-chip"><span class="mini-logo">' + getToolLogo(t.name) + '</span>' + escapeHtml(t.name) + '</span>';
+          }).join("");
+          return (
+            '<button type="button" role="tab" class="cat-tab"' +
+              ' id="tab-' + cat.id + '"' +
+              ' data-cat-id="' + cat.id + '"' +
+              ' aria-selected="' + (isSelected ? "true" : "false") + '"' +
+              ' aria-controls="snapshotCard"' +
+              ' tabindex="' + (isSelected ? "0" : "-1") + '">' +
+              '<div class="cat-tab-top">' +
+                '<span class="cat-tab-title">' + escapeHtml(cat.shortName) + '</span>' +
+                '<span class="risk-badge ' + cat.riskClass + '">' + escapeHtml(cat.risk) + '</span>' +
+              '</div>' +
+              '<div class="cat-logo-row">' + toolsChips + '</div>' +
+            '</button>'
+          );
+        }).join("");
+      }
+
+      function renderList(items, dotClass, symbol) {
+        return items.map((entry) => {
+          const itemText = typeof entry === "string" ? entry : entry.text;
+          const vKey = typeof entry === "string" ? "partly" : entry.verdict;
+          const vMeta = VERDICT_META[vKey] || VERDICT_META.partly;
+          return (
+            '<li class="tier-item">' +
+              '<div class="tier-item-row">' +
+                '<span class="tier-item-left">' +
+                  '<span class="item-dot ' + dotClass + '" aria-hidden="true">' + symbol + '</span>' +
+                  '<span>' + escapeHtml(itemText) + '</span>' +
+                '</span>' +
+                '<span class="verdict-badge ' + vMeta.cls + '">' + escapeHtml(vMeta.label) + '</span>' +
+              '</div>' +
+            '</li>'
+          );
+        }).join("");
+      }
+
+      function renderCard() {
+        const cat = CATEGORIES.find((c) => c.id === activeCatId) || CATEGORIES[0];
+        const selectedTool = cat.tools[activeToolIndex] || cat.tools[0];
+        const activeReport = REPORT_TYPES.find((r) => r.id === activeReportId) || REPORT_TYPES[0];
+        const est = computeEstimate(cat, activeReport);
+        const starterPromptText = activeReport.promptTemplate.replace("{tool}", selectedTool.name);
+        const waUrl = buildWhatsAppUrl(cat.name);
+        const isOutOfBox = activeMode === "outofbox";
+
+        const toolPillsHtml = cat.tools.map((tool, idx) => {
+          const isSelected = idx === activeToolIndex;
+          return (
+            '<button type="button" class="tool-pill"' +
+              ' data-tool-idx="' + idx + '"' +
+              ' aria-pressed="' + (isSelected ? "true" : "false") + '">' +
+              '<span class="mini-logo">' + getToolLogo(tool.name) + '</span>' +
+              '<span>' + escapeHtml(tool.name) + '</span>' +
+            '</button>'
+          );
+        }).join("");
+
+
+
+        const semanticCalloutHtml = cat.showSemanticNote
+          ? '<div class="semantic-callout" aria-label="Semantic layer accuracy benchmark">' +
+              '<div class="semantic-callout-head">' +
+                '<span>Snowflake internal test (June 2026): semantic context lifted query accuracy.</span>' +
+                '<span>24.1% &rarr; 86.3%</span>' +
+              '</div>' +
+              '<div class="bench-bars">' +
+                '<div class="bench-row">' +
+                  '<span class="bench-label">Without semantic context</span>' +
+                  '<div class="bench-track"><div class="bench-fill-low"></div></div>' +
+                  '<span class="bench-val">24.1%</span>' +
+                '</div>' +
+                '<div class="bench-row">' +
+                  '<span class="bench-label">With semantic context</span>' +
+                  '<div class="bench-track"><div class="bench-fill-high"></div></div>' +
+                  '<span class="bench-val">86.3%</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          : '';
+
+        const promptsHtml = cat.prompts.map((promptText, idx) => {
+          return (
+            '<div class="prompt-card">' +
+              '<p class="prompt-text">' + escapeHtml(promptText) + '</p>' +
+              '<button type="button" class="prompt-copy-btn" data-prompt-idx="' + idx + '">Copy</button>' +
+            '</div>'
+          );
+        }).join("");
+
+        cardEl.setAttribute("aria-labelledby", "tab-" + cat.id);
+        cardEl.innerHTML =
+          '<div class="card-top">' +
+            '<div class="title-bar">' +
+              '<div class="title-stack">' +
+                '<div class="card-title-row">' +
+                  '<h2 class="card-title">' + escapeHtml(cat.name) + '</h2>' +
+                  '<span class="risk-badge ' + cat.riskClass + '">' + escapeHtml(cat.risk) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="mode-toggle" role="group" aria-label="Approach lens" id="modeToggle">' +
+                '<button type="button" class="mode-btn" data-mode="outofbox" aria-pressed="' + (isOutOfBox ? "true" : "false") + '"><span class="badge-logo">' + BADGE_LOGOS.muse + '</span><span>Muse out of the box</span></button>' +
+                '<button type="button" class="mode-btn" data-mode="project" aria-pressed="' + (!isOutOfBox ? "true" : "false") + '"><span class="badge-logo">' + BADGE_LOGOS.mt + '</span><span>+ Custom IT / ModelTweaking project</span></button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="tool-pills-row" role="group" aria-label="Specific tools in this category">' +
+              '<span class="tool-pills-label">Tool focus:</span>' +
+              toolPillsHtml +
+            '</div>' +
+            '<div class="report-bar">' +
+              '<div class="report-pills-group" role="group" aria-label="Report type">' +
+                '<span class="tool-pills-label">Report type:</span>' +
+                REPORT_TYPES.map((rep) => {
+                  const isRep = rep.id === activeReportId;
+                  return '<button type="button" class="report-pill" data-report-id="' + rep.id + '" aria-pressed="' + (isRep ? "true" : "false") + '">' + escapeHtml(rep.label) + '</button>';
+                }).join("") +
+              '</div>' +
+              '<button type="button" class="quick-copy-link" id="quickCopyLinkBtn">' +
+                '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>' +
+                '<span id="quickCopyLinkLabel">Copy Link</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="tool-note"><span class="tool-note-logo">' + getToolLogo(selectedTool.name) + '</span><span><strong>' + escapeHtml(selectedTool.name) + ':</strong> ' + escapeHtml(selectedTool.note) + '</span></div>' +
+          '</div>' +
+
+          '<div class="card-body">' +
+            '<div class="three-col-grid">' +
+              '<section class="tier-panel tier-outofbox ' + (isOutOfBox ? "is-highlighted" : "is-dimmed") + '" aria-label="Muse out of the box">' +
+                '<div class="tier-top">' +
+                  '<div class="tier-badge-row">' +
+                    '<span class="tier-step">1 &middot; Day one</span>' +
+                    '<span class="tier-tag tag-oob">No build</span>' +
+                  '</div>' +
+                  '<div class="tier-name-row"><span class="badge-logo">' + BADGE_LOGOS.muse + '</span><h3 class="tier-name">Muse out of the box</h3></div>' +
+                  '<p class="tier-sub">Exports &amp; docs &middot; No build</p>' +
+                '</div>' +
+                '<ul class="tier-list">' +
+                  renderList(cat.outOfBox, "dot-oob", "&#10003;") +
+                '</ul>' +
+              '</section>' +
+
+              '<section class="tier-panel tier-giveup" aria-label="What you give up if you drop the license">' +
+                '<div class="tier-top">' +
+                  '<div class="tier-badge-row">' +
+                    '<span class="tier-step">2 &middot; Honest trade-offs</span>' +
+                    '<span class="tier-tag tag-giveup">If dropped</span>' +
+                  '</div>' +
+                  '<h3 class="tier-name">What you give up</h3>' +
+                  '<p class="tier-sub">If you drop the license</p>' +
+                '</div>' +
+                '<ul class="tier-list">' +
+                  renderList(cat.giveUp, "dot-giveup", "&minus;") +
+                '</ul>' +
+              '</section>' +
+
+              '<section class="tier-panel tier-project ' + (!isOutOfBox ? "is-highlighted" : "is-dimmed") + '" aria-label="What unlocks with a custom IT or ModelTweaking project">' +
+                '<div class="tier-top">' +
+                  '<div class="tier-badge-row">' +
+                    '<span class="tier-step">3 &middot; Repeatable system</span>' +
+                    '<span class="tier-tag tag-project">IT / ModelTweaking</span>' +
+                  '</div>' +
+                  '<div class="tier-name-row"><span class="badge-logo">' + BADGE_LOGOS.mt + '</span><h3 class="tier-name">Custom IT / ModelTweaking</h3></div>' +
+                  '<p class="tier-sub">Repeatable &middot; Governed</p>' +
+                '</div>' +
+                '<ul class="tier-list">' +
+                  renderList(cat.projectUnlocks, "dot-project", "&#8594;") +
+                '</ul>' +
+              '</section>' +
+            '</div>' +
+
+            semanticCalloutHtml +
+
+            '<div class="v4-grid">' +
+              '<section class="utility-card" aria-label="Compact savings estimator">' +
+                '<div class="utility-head">' +
+                  '<h3 class="utility-title">Spend review estimator</h3>' +
+                  '<span class="utility-tag">Estimate only</span>' +
+                '</div>' +
+                '<div class="est-inputs">' +
+                  '<div class="est-field">' +
+                    '<label for="estSeatsInput">Seat count</label>' +
+                    '<input id="estSeatsInput" type="number" min="1" max="5000" step="1" value="' + estSeats + '" />' +
+                  '</div>' +
+                  '<div class="est-field">' +
+                    '<label for="estSpendInput">Annual spend ($)</label>' +
+                    '<input id="estSpendInput" type="number" min="0" max="5000000" step="500" value="' + estAnnualSpend + '" />' +
+                  '</div>' +
+                '</div>' +
+                '<div class="est-output">' +
+                  '<span class="est-main" id="estMainValue">' + formatUsd(est.lowUsd) + ' - ' + formatUsd(est.highUsd) + ' / yr</span>' +
+                  '<span class="est-meta" id="estMetaValue">' + est.lowPct + '%-' + est.highPct + '% replaceable share (' + formatUsd(est.perSeat) + '/seat)</span>' +
+                '</div>' +
+                '<p class="est-disclaimer">Estimate based on ' + escapeHtml(selectedTool.name) + ' &amp; ' + escapeHtml(activeReport.label) + ' scope. Actual reduction depends on live contracts &amp; governed access.</p>' +
+              '</section>' +
+
+              '<section class="utility-card" aria-label="Starter prompt for first replaced report">' +
+                '<div class="utility-head">' +
+                  '<h3 class="utility-title">Starter prompt: ' + escapeHtml(activeReport.label) + '</h3>' +
+                  '<button type="button" class="prompt-copy-btn" id="copyStarterPromptBtn">Copy Prompt</button>' +
+                '</div>' +
+                '<div class="starter-box" id="starterPromptText">' + escapeHtml(starterPromptText) + '</div>' +
+                '<p class="readiness-note"><strong>Data readiness:</strong> ' + escapeHtml(activeReport.readiness) + '</p>' +
+              '</section>' +
+            '</div>' +
+
+            '<section class="prompts-panel" aria-label="Sample prompts you can run today">' +
+              '<div class="prompts-head">' +
+                '<h3 class="prompts-title">Sample prompts to try with Muse today</h3>' +
+                '<span class="prompts-sub">Works with exported CSVs, pasted tables &amp; connected docs</span>' +
+              '</div>' +
+              '<div class="prompts-list">' + promptsHtml + '</div>' +
+            '</section>' +
+
+            '<div class="cta-strip">' +
+              '<div class="cta-copy">' +
+                '<span class="cta-title">Deciding which reports need a project vs. a simple export?</span>' +
+                '<span class="cta-desc">Map your renewals against out-of-the-box Muse workflows vs. a custom build.</span>' +
+              '</div>' +
+              '<a class="btn btn-primary" href="' + PRICING_URL + '" target="_blank" rel="noopener noreferrer">Review options &amp; pricing &rarr;</a>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="email-capture-bar">' +
+            '<form class="email-capture-form" id="emailCaptureForm">' +
+              '<span class="email-capture-label">Get the next deprecator edition by email</span>' +
+              '<input type="email" class="email-input" id="captureEmailInput" placeholder="you@company.com" aria-label="Work email address" required />' +
+              '<button type="submit" class="btn btn-secondary btn-compact">Send me updates</button>' +
+            '</form>' +
+            '<p class="email-status" id="emailCaptureStatus" aria-live="polite"></p>' +
+          '</div>' +
+
+          '<div class="card-actions">' +
+            '<div class="action-buttons">' +
+              '<button type="button" class="btn btn-primary" id="copyLinkBtn">' +
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>' +
+                '<span id="copyLinkLabel">Copy snapshot link</span>' +
+              '</button>' +
+              '<button type="button" class="btn btn-secondary" id="copyBlurbBtn">' +
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+                '<span id="copyBlurbLabel">Copy share blurb</span>' +
+              '</button>' +
+              '<button type="button" class="btn btn-secondary" id="printPdfBtn">' +
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>' +
+                '<span>Print / Save PDF</span>' +
+              '</button>' +
+            '</div>' +
+            '<a class="quiet-edge-link" href="' + escapeHtml(waUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              'Edge case? Message Chris' +
+            '</a>' +
+          '</div>';
+
+        const copyBtn = document.getElementById("copyLinkBtn");
+        if (copyBtn) copyBtn.addEventListener("click", handleCopyLink);
+        const blurbBtn = document.getElementById("copyBlurbBtn");
+        if (blurbBtn) blurbBtn.addEventListener("click", handleCopyBlurb);
+        const quickCopyBtn = document.getElementById("quickCopyLinkBtn");
+        if (quickCopyBtn) quickCopyBtn.addEventListener("click", function () {
+          writeClipboard(buildSnapshotUrl(), function () {
+            const label = document.getElementById("quickCopyLinkLabel");
+            if (quickLinkTimer) window.clearTimeout(quickLinkTimer);
+            quickCopyBtn.classList.add("is-copied");
+            if (label) label.textContent = "Copied!";
+            announcerEl.textContent = "Deep link copied.";
+            quickLinkTimer = window.setTimeout(function () {
+              quickCopyBtn.classList.remove("is-copied");
+              if (label) label.textContent = "Copy Link";
+            }, 1800);
+          });
+        });
+
+        const printBtn = document.getElementById("printPdfBtn");
+        if (printBtn) printBtn.addEventListener("click", function () {
+          window.print();
+        });
+
+        const starterBtn = document.getElementById("copyStarterPromptBtn");
+        if (starterBtn) starterBtn.addEventListener("click", function () {
+          writeClipboard(starterPromptText, function () {
+            starterBtn.classList.add("is-copied");
+            starterBtn.textContent = "Copied";
+            announcerEl.textContent = "Starter prompt copied.";
+            window.setTimeout(function () {
+              starterBtn.classList.remove("is-copied");
+              starterBtn.textContent = "Copy Prompt";
+            }, 1800);
+          });
+        });
+
+        const seatsInput = document.getElementById("estSeatsInput");
+        if (seatsInput) seatsInput.addEventListener("input", function () {
+          const val = parseInt(seatsInput.value, 10);
+          estSeats = Number.isNaN(val) || val < 1 ? 1 : val;
+          updateEstimatorDom();
+        });
+
+        const spendInput = document.getElementById("estSpendInput");
+        if (spendInput) spendInput.addEventListener("input", function () {
+          const val = parseFloat(spendInput.value);
+          estAnnualSpend = Number.isNaN(val) || val < 0 ? 0 : val;
+          updateEstimatorDom();
+        });
+
+        const emailForm = document.getElementById("emailCaptureForm");
+        if (emailForm) emailForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          const emailInput = document.getElementById("captureEmailInput");
+          const statusEl = document.getElementById("emailCaptureStatus");
+          const addr = emailInput ? emailInput.value.trim() : "";
+          if (!addr) return;
+          const subscribeUrl = "https://yankee-cs.beehiiv.com/subscribe?email=" + encodeURIComponent(addr);
+          window.open(subscribeUrl, "_blank", "noopener,noreferrer");
+          if (statusEl) statusEl.textContent = "Opened signup for " + addr + ".";
+          announcerEl.textContent = "Opened newsletter signup.";
+        });
+      }
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      function writeClipboard(text, onDone) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(onDone).catch(function () {
+            if (fallbackCopy(text)) onDone();
+          });
+        } else {
+          if (fallbackCopy(text)) onDone();
+        }
+      }
+
+      function copyActionWithFeedback(text, btnId, labelId, defaultLabel, announcedMsg, timerKey) {
+        writeClipboard(text, function () {
+          const btn = document.getElementById(btnId);
+          const label = document.getElementById(labelId);
+          if (!btn || !label) return;
+          if (timerKey === "link" && copyLinkTimer) window.clearTimeout(copyLinkTimer);
+          if (timerKey === "blurb" && copyBlurbTimer) window.clearTimeout(copyBlurbTimer);
+          btn.classList.add("is-copied");
+          label.textContent = "Copied!";
+          announcerEl.textContent = announcedMsg;
+          const timer = window.setTimeout(function () {
+            btn.classList.remove("is-copied");
+            label.textContent = defaultLabel;
+          }, 2000);
+          if (timerKey === "link") copyLinkTimer = timer;
+          if (timerKey === "blurb") copyBlurbTimer = timer;
+        });
+      }
+
+      function handleCopyLink() {
+        copyActionWithFeedback(buildSnapshotUrl(), "copyLinkBtn", "copyLinkLabel", "Copy snapshot link", "Snapshot link copied.", "link");
+      }
+
+      function handleCopyBlurb() {
+        const cat = CATEGORIES.find((c) => c.id === activeCatId) || CATEGORIES[0];
+        const modeText = activeMode === "project" ? "+ Custom IT / ModelTweaking project" : "Muse out of the box";
+        const blurb = "Analytics Layer Deprecator: before buying another " + cat.name + " license, compare " + modeText + " vs. what you give up: " + buildSnapshotUrl();
+        copyActionWithFeedback(blurb, "copyBlurbBtn", "copyBlurbLabel", "Copy share blurb", "Share blurb copied.", "blurb");
+      }
+
+      function syncAll(animate) {
+        document.body.setAttribute("data-cat", activeCatId);
+        document.body.setAttribute("data-mode", activeMode);
+        updateUrlParams();
+        renderCategoryTabs();
+
+        if (animate) {
+          cardEl.classList.add("is-switching");
+          window.setTimeout(function () {
+            renderCard();
+            cardEl.classList.remove("is-switching");
+          }, 120);
+        } else {
+          renderCard();
+        }
+
+        const cat = CATEGORIES.find((c) => c.id === activeCatId) || CATEGORIES[0];
+        announcerEl.textContent = "Showing " + cat.name + " (" + (activeMode === "project" ? "Custom IT or ModelTweaking project" : "Muse out of the box") + ").";
+      }
+
+      tabsEl.addEventListener("click", function (event) {
+        const btn = event.target.closest("[data-cat-id]");
+        if (!btn) return;
+        const nextId = btn.getAttribute("data-cat-id");
+        if (nextId && nextId !== activeCatId) {
+          activeCatId = nextId;
+          activeToolIndex = 0;
+          syncAll(true);
+        }
+      });
+
+      tabsEl.addEventListener("keydown", function (event) {
+        const idx = CATEGORIES.findIndex((c) => c.id === activeCatId);
+        if (idx === -1) return;
+        let nextIdx = -1;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIdx = (idx + 1) % CATEGORIES.length;
+        if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIdx = (idx - 1 + CATEGORIES.length) % CATEGORIES.length;
+        if (event.key === "Home") nextIdx = 0;
+        if (event.key === "End") nextIdx = CATEGORIES.length - 1;
+        if (nextIdx !== -1) {
+          event.preventDefault();
+          const nextCat = CATEGORIES[nextIdx];
+          activeCatId = nextCat.id;
+          activeToolIndex = 0;
+          syncAll(true);
+          const nextBtn = document.getElementById("tab-" + nextCat.id);
+          if (nextBtn) nextBtn.focus();
+        }
+      });
+
+      cardEl.addEventListener("click", function (event) {
+        const modeBtn = event.target.closest("#modeToggle [data-mode]");
+        if (modeBtn) {
+          const nextMode = modeBtn.getAttribute("data-mode");
+          if (nextMode && nextMode !== activeMode) {
+            activeMode = nextMode;
+            syncAll(true);
+          }
+          return;
+        }
+
+        const reportBtn = event.target.closest("[data-report-id]");
+        if (reportBtn) {
+          const nextReport = reportBtn.getAttribute("data-report-id");
+          if (nextReport && nextReport !== activeReportId) {
+            activeReportId = nextReport;
+            syncAll(false);
+          }
+          return;
+        }
+
+        const toolBtn = event.target.closest("[data-tool-idx]");
+        if (toolBtn) {
+          const idx = Number(toolBtn.getAttribute("data-tool-idx"));
+          if (!Number.isNaN(idx) && idx !== activeToolIndex) {
+            activeToolIndex = idx;
+            updateUrlParams();
+            renderCard();
+          }
+          return;
+        }
+
+        const promptBtn = event.target.closest("[data-prompt-idx]");
+        if (promptBtn) {
+          const idx = Number(promptBtn.getAttribute("data-prompt-idx"));
+          const cat = CATEGORIES.find((c) => c.id === activeCatId);
+          if (!cat || !cat.prompts[idx]) return;
+          writeClipboard(cat.prompts[idx], function () {
+            promptBtn.classList.add("is-copied");
+            promptBtn.textContent = "Copied";
+            announcerEl.textContent = "Sample prompt copied.";
+            window.setTimeout(function () {
+              promptBtn.classList.remove("is-copied");
+              promptBtn.textContent = "Copy";
+            }, 1800);
+          });
+        }
+      });
+
+      readInitialParams();
+      syncAll(false);
+    })();
+  </script>
+
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "41d44d6abef64201b4d9bd29026b1710"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
