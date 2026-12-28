@@ -1,0 +1,18 @@
+<?php
+$f='agents-eat-point-solutions.html'; $h=file_get_contents($f);
+$h=str_replace('<header><a class="logo"','<header class="site-header"><a class="logo"',$h);
+$css='<style id="article-layout-fix">.site-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px clamp(20px,5vw,72px);background:#0b1020;color:#fff}.site-header a{color:#fff;text-decoration:none}.site-header .logo{font-size:24px;font-weight:800}.site-header .logo span{color:#9b8cff}.site-header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.site-header .cta{background:#6d5df6;padding:10px 16px;border-radius:8px;font-weight:700}main.article{max-width:860px;margin:0 auto;padding:56px 24px 72px}main.article h1{font-size:clamp(38px,5vw,56px);line-height:1.08;margin:0 0 14px}main.article .meta{color:#64748b;margin:0 0 28px}main.article figure.hero{margin:0 0 36px}main.article figure.hero img{display:block;width:100%;height:auto;border-radius:14px}main.article p,main.article li{font-size:19px;line-height:1.75}main.article h2{font-size:32px;margin:44px 0 14px}footer{padding:28px 24px;background:#0b1020;color:#fff;text-align:center}@media(max-width:760px){.site-header{align-items:flex-start;flex-direction:column}.site-header nav{gap:14px}main.article{padding-top:36px}}</style>';
+if(strpos($h,'article-layout-fix')===false){$h=str_replace('</head>',$css.'</head>',$h);}
+file_put_contents($f,$h); echo 'layout fixed';
+?><?php
+$f='agents-eat-point-solutions.html'; $h=file_get_contents($f);
+$h=str_replace('styles.css','styles.css?v=20261221',$h);
+$h=str_replace('<header class="site-header"><a class="brand" href="index.html">ModelTweaking</a><nav><a href="index.html">Home</a><a href="reading.html">Reading</a><a href="index.html#contact">Contact</a></nav></header>','<header><a class="logo" href="/">Model<span>Tweaking</span></a><nav><a href="small-business.html">Small business</a><a href="index.html#how">How we work</a><a href="index.html#articles">Articles</a><a href="reading.html">Reading</a><a class="cta" href="index.html#contact">Start a conversation</a></nav></header>',$h);
+$h=str_replace('<p class="eyebrow">December 22, 2026</p><h1>Agents Eat the Point Solutions</h1><img class="hero" src="hero-agents-eat-point-solutions.jpg" alt="Agents Eat the Point Solutions">','<h1>Agents Eat the Point Solutions</h1><p class="meta">December 22, 2026</p><figure class="hero"><img src="hero-agents-eat-point-solutions.jpg" alt="Agents Eat the Point Solutions" width="1200" height="630"></figure>',$h);
+$h=str_replace('</main><footer>ModelTweaking</footer>','<p><a href="index.html#articles">← All articles</a></p></main><footer><p>© 2026 ModelTweaking — Independent Muse consulting. Not affiliated with Meta.</p></footer>',$h);
+file_put_contents($f,$h);
+$old='<a class="hero-article" href="agents-eat-point-solutions.html"><img src="hero-agents-eat-point-solutions.jpg" alt="Agents Eat the Point Solutions"><span>December 22, 2026</span><h3>Agents Eat the Point Solutions</h3><p>Analytics stack is collapsing in real time.</p></a>';
+$new='<a class="hero-article" href="agents-eat-point-solutions.html"><img src="hero-agents-eat-point-solutions.jpg" alt="Agents Eat the Point Solutions"><div><span>December 22, 2026</span><h3>Agents Eat the Point Solutions</h3><p>Analytics stack is collapsing in real time.</p></div></a>';
+foreach(['index.html','reading.html'] as $x){$c=file_get_contents($x); $c=str_replace($old,$new,$c,$n); file_put_contents($x,$c); echo $x.'='.$n.' ';}
+echo 'fixed';
+?>

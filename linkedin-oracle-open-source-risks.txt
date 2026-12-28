@@ -1,0 +1,13 @@
+New on ModelTweaking: Risks Moving Off Oracle Open Source Databases Including MariaDB
+
+License savings are the headline. Compatibility, skills & patch discipline decide whether savings survive contact with production.
+
+Plan on roughly 65–80% compatibility, PL/SQL gaps in the long tail & operational skills as the constraint. MariaDB advisory GHSA-5f8v-c933-4pq5, CVSS 9.9 with no workaround, shows why patching becomes your job, on your clock.
+
+DBS Bank proves success is possible: a conservative pilot, more than 30 production applications within about two years & reported database cost savings of 30–70%.
+
+Bottom line: budget a multi-year transformation, not a license swap.
+
+Read: https://modeltweaking.com/oracle-open-source-risks.html
+
+#Oracle #MariaDB #OpenSource #DatabaseMigration #CIO

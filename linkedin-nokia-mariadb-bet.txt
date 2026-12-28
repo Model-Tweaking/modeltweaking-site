@@ -1,0 +1,13 @@
+New on ModelTweaking: Nokia's MariaDB Bet
+
+Telecom networks cannot treat databases as back-office plumbing. Nokia placed containerized MariaDB inside cloud-native network functions, close to 5G service delivery.
+
+Open source brings transparency, never automatic safety. Public advisories help defenders & attackers alike. Advantage goes to operators with inventory, staging, rollback & rehearsed upgrades.
+
+An SBOM for every image, signed provenance & a clear patch owner turn transparency into operations. Cost matters, yet people, tooling, response capacity & exit options belong in the ledger.
+
+Bottom line: copy Nokia's discipline before copying Nokia's database choice.
+
+Read: https://modeltweaking.com/nokia-mariadb-bet.html
+
+#Nokia #MariaDB #Telecom #OpenSource #SBOM #CyberSecurity

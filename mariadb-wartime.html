@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2FP2TWNP2H');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wartime Is the Wrong Time for an Unpatched Database — ModelTweaking</title>
+<meta name="description" content="Iranian hackers are exploiting known flaws in unpatched US systems. MariaDB — the open source database inside Army programs — just disclosed flaws rated 9.9 & 10.0. The risk is not open source. It is open source nobody owns.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ModelTweaking">
+<meta property="og:title" content="Wartime Is the Wrong Time for an Unpatched Database">
+<meta property="og:description" content="MariaDB, the Army & the open source nobody owns — three 9.9 flaws, an end-of-life branch & a patch queue, in the middle of a war.">
+<meta property="og:image" content="https://modeltweaking.com/share-mariadb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wartime Is the Wrong Time for an Unpatched Database">
+<meta name="twitter:description" content="MariaDB, the Army & the open source nobody owns — three 9.9 flaws, an end-of-life branch & a patch queue, in the middle of a war.">
+<meta name="twitter:image" content="https://modeltweaking.com/share-mariadb.jpg">
+<link rel="stylesheet" href="styles.css?v=20261224v3">
+</head>
+<body>
+
+<!-- TEMPLATE:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="wordmark" href="index.html" aria-label="ModelTweaking home">Model<span>Tweaking</span></a>
+
+    <nav class="desk-nav" aria-label="Primary navigation">
+      <a href="index.html#enterprise">Enterprise</a>
+      <a href="articles.html">Articles</a>
+      <a href="developers.html">Developers</a>
+      <a href="method.html">Method</a>
+      <details class="desk-more">
+        <summary>More ▾</summary>
+        <div class="desk-more-menu">
+          <a href="index.html#large-business">Large Business</a>
+          <a href="fake-news.html">Fake News</a>
+          <a href="reading.html">Reading</a>
+        </div>
+      </details>
+    </nav>
+
+    <details class="mob-menu">
+      <summary aria-label="Open navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </summary>
+      <nav class="mob-drawer" aria-label="Mobile navigation">
+        <p class="mob-group-label">Primary</p>
+        <a href="index.html#enterprise">Enterprise</a>
+        <a href="articles.html">Articles</a>
+        <a href="developers.html">Developers</a>
+        <a href="method.html">Method</a>
+        <p class="mob-group-label">More</p>
+        <a href="index.html#large-business">Large Business</a>
+        <a href="fake-news.html">Fake News</a>
+        <a href="reading.html">Reading</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<!-- TEMPLATE:HEADER:END -->
+
+<main class="article">
+  <div class="wrap article-wrap">
+    <p class="article-kicker">Articles — Security</p>
+    <h1>Wartime Is the Wrong Time for an Unpatched Database</h1>
+    <p class="lede">MariaDB, the Army &amp; the open source nobody owns.</p>
+
+    <p>The United States is in a shooting war with Iran. The war opened on February 28, 2026, two ceasefires have collapsed &amp; as of this week no ceasefire is in force. The Pentagon counts 23 American service members dead &amp; 867 wounded. That is the kinetic war. Running beside it, quieter &amp; cheaper for Tehran, is a cyber war  &  its favorite targets are not exotic zero-days. They are known flaws in exposed, unpatched equipment that somebody meant to get to later.</p>
+    <p>In April 2026 the FBI, CISA &amp; the NSA published a joint advisory: Iranian-affiliated hackers were exploiting internet-facing devices across American critical infrastructure &  the FBI assessed the activity had escalated in response to the hostilities. Threat-intelligence firms tracking the campaign count water utilities hit in more than eleven states. Freezer systems on US military bases are under investigation as a suspected cyberattack. Read the pattern, not the headlines: the adversary walks through doors that were left open — default settings, end-of-life gear &amp; patches that sat in a queue.</p>
+    <p>Which brings us to a database.</p>
+
+    <h2>The database is already inside</h2>
+    <p>MariaDB is one of the most widely used open source databases in the world, a fork of MySQL that runs underneath a large share of the web. It is also inside the defense establishment. MariaDB says its platform is used across the Department of Defense, including programs supporting the Army, Navy &amp; Air Force. The Army Research Laboratory hires database administrators to run MariaDB in production. An Army G-1 personnel-data program runs on the Appian platform  &  MariaDB is Appian's database. Contractors advertise for MariaDB administrators to support on-premises systems in Army environments, with security clearances &amp; hardening experience required.</p>
+    <p>None of that is scandalous. Open source in government is normal &amp; often smart. The question is never whether the software is open. The question is whether anybody owns it.</p>
+
+    <h2>The flaws are not subtle</h2>
+    <p>In June 2026 MariaDB patched a command-injection flaw in its Galera clustering software rated a flat 10.0 out of 10. In October it disclosed a batch that included three flaws rated 9.9. One of them abuses a legacy table-name encoding to reach files directly — the disclosure lists data corruption, data exfiltration &amp; remote code execution as outcomes. Another lets a low-privileged user change someone else's account password. A third hides SQL inside database backups, where it executes later, when an administrator restores the dump.</p>
+    <p>MariaDB's own security blog names the pattern plainly: most of these flaws need only a low-privileged database login. That sentence deserves a slow read. These are not flaws that require an attacker to breach the perimeter first. Any valid login — a service account, a contractor account, a forgotten test account — can be the whole attack.</p>
+    <p>Fixes exist. They shipped in August &amp; October. Which raises the only question that matters: who has applied them?</p>
+
+    <h2>Three gaps between the Army &amp; the patch</h2>
+    <p><strong>The version gap.</strong> The Defense Information Systems Agency approves hardened configurations — STIGs — for software the military runs. For MariaDB, the STIG covers the commercial Enterprise Server. The free Community Server that anyone can download has no STIG &amp; no compliance umbrella at all. DISA approved a fresh Enterprise STIG in October 2026 — good news for shops on the supported product. It does nothing for a Community install that a developer stood up three years ago &amp; everyone forgot.</p>
+    <p><strong>The end-of-life gap.</strong> MariaDB 10.6, a long-term-support branch that ran for years, reached end of life in July 2026. From that date it receives no security fixes, ever. The October flaws will never be patched on 10.6. Any system still running it is not behind on patches — it is outside the patch system entirely &  the only fix is a migration nobody has scheduled.</p>
+    <p><strong>The paperwork gap.</strong> Accredited defense systems patch through change control, testing &amp; authorization paperwork. That process exists for good reasons &amp; it is slow by design. A flaw disclosed in October with full technical detail public can wait months for a maintenance window. In peacetime that lag is a backlog item. In wartime, against an adversary whose documented method is exploiting known flaws in unpatched systems, the lag is the exposure.</p>
+
+    <h2>What we are not claiming</h2>
+    <p>Precision matters here, so let us be precise. No MariaDB flaw appears in CISA's catalog of known exploited vulnerabilities &  there is no public evidence that Iran or anyone else has used these flaws in the wild. This is not a story about a breach. It is a story about an open door, in a war, in front of an adversary who has spent nine months demonstrating that open doors are his whole strategy. As one threat tracker puts it, a missing step is not evidence of safety.</p>
+
+    <h2>The fix is an owner, not a rip-out</h2>
+    <p>Nothing here argues for ripping open source out of government systems. The Army will run MariaDB next year &amp; should. The fixes are unglamorous &amp; known:</p>
+    <p><strong>Inventory first.</strong> You cannot patch what you cannot list. Every instance, every version, every branch — including the ones stood up for a pilot &amp; never decommissioned.</p>
+    <p><strong>Version truth.</strong> Know which installs are Enterprise &amp; which are Community &  treat any end-of-life branch as a migration project with a date, not a patch ticket that will never close.</p>
+    <p><strong>A named owner for patch cadence.</strong> Not a committee &amp; not a quarterly reminder — a person whose job includes the question "what did this month's disclosures hit in our estate?"</p>
+    <p><strong>Account hygiene.</strong> When the attack needs only a low-privileged login, dormant accounts &amp; over-privileged service accounts stop being housekeeping &amp; become the front line.</p>
+    <p>That is the same lesson business teams keep learning with AI tools, one layer down in the stack. The risk was never the tool. The risk is the tool that everybody uses &amp; nobody owns — adopted quietly, configured once &amp; left to age while the world changed around it. Wartime just shortens the distance between "we'll get to it" &amp; the incident report.</p>
+    <p>ModelTweaking puts specialists inside business teams to own exactly this kind of problem: the inventory, the upgrades &amp; the unglamorous follow-through that turns powerful software from a liability back into an asset. The database does not need to be feared. It needs to be somebody's job.</p>
+
+    <p><strong>Companion piece:</strong> the same problem multiplied across every customer site an ISV ships to — <a href="free-database-liability.html">Your "Free" Database Is a Ticking Liability Across Every Customer Site</a>.</p>
+
+    <div class="share-row">
+      <span class="share-label">Share this article:</span>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmodeltweaking.com%2Fmariadb-wartime.html" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmodeltweaking.com%2Fmariadb-wartime.html&amp;text=Wartime%20Is%20the%20Wrong%20Time%20for%20an%20Unpatched%20Database" target="_blank" rel="noopener">X</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmodeltweaking.com%2Fmariadb-wartime.html" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://wa.me/?text=Wartime%20Is%20the%20Wrong%20Time%20for%20an%20Unpatched%20Database%20https%3A//modeltweaking.com/mariadb-wartime.html" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:?subject=Wartime%20Is%20the%20Wrong%20Time%20for%20an%20Unpatched%20Database&amp;body=Worth%20a%20read%3A%20https%3A//modeltweaking.com/mariadb-wartime.html">Email</a>
+    </div>
+    <p class="article-cta">Running critical software nobody owns — a database, a platform, an AI rollout? <a href="index.html#contact">Start a conversation</a> — tell us which teams &amp; tools are in play &  we'll reply with honest first thoughts.</p>
+    <p class="article-back"><a href="index.html">← Back to ModelTweaking</a></p>
+  </div>
+</main>
+
+<!-- TEMPLATE:FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-newsletter" aria-label="Newsletter signup">
+      <h2 class="footer-nl-title">The ModelTweaking Letter</h2>
+      <p class="footer-nl-body">Muse for enterprise, deployed with a human quarterback. Practical notes on agents, connectors &amp; governance for business teams.</p>
+      <form class="nl-form" action="https://yankee-cs.beehiiv.com/subscribe" method="get" target="_blank">
+        <input type="email" name="email" required placeholder="Your email" aria-label="Email address">
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+      <p class="fine">Prefer a subscribe page? <a href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a></p>
+    </div>
+    <p class="footer-nav"><a href="index.html#enterprise">Enterprise</a> · <a href="index.html#large-business">Large Business</a> · <a href="articles.html">Articles</a> · <a href="developers.html">Developers</a> · <a href="fake-news.html">Fake News</a> · <a href="reading.html">Reading</a> · <a href="method.html">Method</a> · <a href="methodology.html">Methodology</a> · <a href="index.html#contact">Ask Chris</a></p>
+    <p>© 2026 ModelTweaking</p>
+    <p class="fine">Private AI sprint for experienced professionals. Small business AI sprint for owner-led teams. Human directs, AI does the legwork, human verifies.</p>
+    <p class="fine">Reach us at <a href="mailto:chrisluckey@muse.ai">chrisluckey@muse.ai</a> · <a href="tel:+14153357529">(415) 335-7529</a></p>
+  </div>
+</footer>
+<!-- TEMPLATE:FOOTER:END -->
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41d44d6abef64201b4d9bd29026b1710"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

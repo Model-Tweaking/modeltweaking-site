@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2FP2TWNP2H');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risks Moving Off Oracle Open Source Databases Including MariaDB — ModelTweaking</title>
+<meta name="description" content="Partial compatibility, PL/SQL gaps, scarce operational skills & a CVSS 9.9 MariaDB flaw make Oracle exits a multi-year transformation, not a license swap.">
+<link rel="canonical" href="https://modeltweaking.com/oracle-open-source-risks.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Risks Moving Off Oracle Open Source Databases Including MariaDB">
+<meta property="og:description" content="Partial compatibility, PL/SQL gaps, scarce operational skills & a CVSS 9.9 MariaDB flaw make Oracle exits a multi-year transformation, not a license swap.">
+<meta property="og:url" content="https://modeltweaking.com/oracle-open-source-risks.html">
+<meta property="og:image" content="https://modeltweaking.com/share-oracle-open-source-risks.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css?v=20261224v3">
+</head>
+<body>
+<!-- TEMPLATE:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="wordmark" href="index.html" aria-label="ModelTweaking home">Model<span>Tweaking</span></a>
+
+    <nav class="desk-nav" aria-label="Primary navigation">
+      <a href="index.html#enterprise">Enterprise</a>
+      <a href="articles.html">Articles</a>
+      <a href="developers.html">Developers</a>
+      <a href="method.html">Method</a>
+      <details class="desk-more">
+        <summary>More ▾</summary>
+        <div class="desk-more-menu">
+          <a href="index.html#large-business">Large Business</a>
+          <a href="fake-news.html">Fake News</a>
+          <a href="reading.html">Reading</a>
+        </div>
+      </details>
+    </nav>
+
+    <details class="mob-menu">
+      <summary aria-label="Open navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </summary>
+      <nav class="mob-drawer" aria-label="Mobile navigation">
+        <p class="mob-group-label">Primary</p>
+        <a href="index.html#enterprise">Enterprise</a>
+        <a href="articles.html">Articles</a>
+        <a href="developers.html">Developers</a>
+        <a href="method.html">Method</a>
+        <p class="mob-group-label">More</p>
+        <a href="index.html#large-business">Large Business</a>
+        <a href="fake-news.html">Fake News</a>
+        <a href="reading.html">Reading</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<!-- TEMPLATE:HEADER:END -->
+<main class="wrap article">
+<p class="kicker">Databases · Oracle · MariaDB · Risk</p>
+<h1>Risks Moving Off Oracle Open Source Databases Including MariaDB</h1>
+<p class="meta">ModelTweaking · December 20, 2026 · 6 min read</p>
+<figure class="hero-figure" style="margin:28px 0 32px;"><img src="hero-oracle-open-source-risks.jpg" alt="Illustration of a migration path from a legacy Oracle database toward open source database clusters, with a compatibility gauge" width="1600" height="900" style="display:block;width:100%;height:auto;border-radius:18px;"></figure>
+<p class="lede">Moving off Oracle can cut license exposure. It can also move risk into code, operations &amp; security. Open source databases including MariaDB deserve a hard look, with eyes open about what compatibility really covers.</p>
+<p>The attraction is real: less renewal leverage for a vendor, fewer audit surprises &amp; freedom to run on infrastructure you control. The trap is treating a database swap like a procurement decision. Oracle estates accumulate decades of stored logic, tuning habits, operational tooling &amp; quiet dependencies. Those assets do not migrate because a license line disappears.</p>
+<h2>1. Compatibility is partial, not plug-compatible</h2>
+<p>Plan on roughly <strong>65–80% compatibility</strong> for a typical Oracle estate moving to an open source target. Treat that range as a planning estimate, never as a vendor promise. The remaining 20–35% is rarely the easy part. It concentrates in stored procedures, triggers, packages, proprietary functions, optimizer hints, data types, error handling &amp; transaction semantics.</p>
+<p>MariaDB helps more than many targets. Its <code>SQL_MODE=ORACLE</code> offers extensive compatibility with Oracle PL/SQL syntax, data types &amp; sequences. Extensive still means a subset. Code can parse cleanly yet behave differently under concurrency, null handling, date arithmetic, string comparison, exception paths &amp; optimizer choices. Compatibility scores must be earned application by application, with production-like data volumes.</p>
+<h2>2. PL/SQL gaps hide in the long tail</h2>
+<p>The hard residue includes packages with state, autonomous transactions, Oracle-supplied packages such as DBMS_* &amp; UTL_*, advanced queuing, materialized view refresh logic, row-level security policies, fine-grained auditing &amp; SQL tuned for Oracle's optimizer. Each item can force redesign rather than translation. Redesign touches application code, reporting, batch schedules &amp; support contracts.</p>
+<p>Testing must compare more than result sets. Compare side effects, locking behavior, deadlock patterns, restart behavior, performance at peak load &amp; failure recovery. A query returning identical rows in a test harness can still miss a reporting deadline every month-end.</p>
+<h2>3. Operational skills become the constraint</h2>
+<p>Oracle teams know RMAN, Data Guard, RAC, AWR reports &amp; a deep bench of vendor support habits. MariaDB operations demand fluency with replication topologies, Galera or MaxScale patterns, storage engines, backup verification, upgrade cadence &amp; a different optimizer. PostgreSQL or MySQL targets bring their own equivalents. Skills transfer, but only with training, rehearsal &amp; time.</p>
+<p>Budget for hiring or retraining, new runbooks, monitoring, capacity planning, patch rehearsals &amp; on-call coverage before the first production cutover. License savings evaporate quickly when scarce specialists become the bottleneck for every incident, upgrade &amp; audit question.</p>
+<h2>4. Security patching is now your job, on your clock</h2>
+<p>Open source removes a license bill. It also removes any illusion that patching belongs to someone else. On December 16, 2026, MariaDB published advisory <a href="https://github.com/MariaDB/server/security/advisories/GHSA-5f8v-c933-4pq5">GHSA-5f8v-c933-4pq5</a>, rated <strong>CVSS 9.9, Critical</strong>. A flaw in <code>RPAD()</code> with a character-set-changing user variable allows an out-of-bound buffer write. MariaDB reports demonstrated remote code execution by an authenticated user holding SELECT, CREATE VIEW &amp; CREATE ROUTINE privileges. No workaround exists. Fixed releases include 10.11.20, 11.4.14, 11.8.10, 12.3.4 &amp; 13.1.2.</p>
+<p>The lesson is not that MariaDB is uniquely unsafe. Every serious database ships critical flaws. The lesson is operational: version inventory, emergency upgrade testing, privilege reviews, network isolation &amp; vendor support decisions become core controls. A migration plan without a patch drill is unfinished.</p>
+<h2>5. DBS shows success is possible, with patience</h2>
+<p>DBS Bank offers the counterweight. MariaDB's customer story describes a conservative pilot followed by production growth to more than 30 applications within about two years. DBS reported database cost savings of 30–70% plus lower total cost of ownership. Treat those figures as vendor-published results from a disciplined program, not as a forecast for every estate.</p>
+<p>DBS succeeded through phased adoption, skills building, governance &amp; patience. That pattern matters more than the headline savings. A bank with regulatory pressure still chose a pilot first.</p>
+<h2>Bottom line: budget a multi-year transformation</h2>
+<p>Sequence the work honestly: inventory every database dependency, score compatibility per application, pilot a low-risk workload, rewrite the long tail, dual-run with reconciliation, train operators, rehearse security patching &amp; set exit criteria before expanding. Keep Oracle where risk or economics fail the test. For a large estate, plan in years, not quarters.</p>
+<div class="callout"><p><strong>License savings are the headline.</strong> Compatibility, skills &amp; patch discipline decide whether savings survive contact with production.</p></div>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://mariadb.com/docs/server/editions-and-compatibility/comparisons-with-other-databases/sql_modeoracle">MariaDB documentation: SQL_MODE=ORACLE</a></li>
+<li><a href="https://github.com/MariaDB/server/security/advisories/GHSA-5f8v-c933-4pq5">MariaDB advisory GHSA-5f8v-c933-4pq5</a></li>
+<li><a href="https://mariadb.com/resources/customer-stories/dbs-bank-oracle-to-mariadb/">MariaDB customer story: DBS Bank</a></li>
+</ul>
+<p class="share">← <a href="/">Back to ModelTweaking</a> · Share on LinkedIn: copy this page link, attach <a href="share-oracle-open-source-risks.jpg">share-oracle-open-source-risks.jpg</a></p>
+</main>
+<!-- TEMPLATE:FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-newsletter" aria-label="Newsletter signup">
+      <h2 class="footer-nl-title">The ModelTweaking Letter</h2>
+      <p class="footer-nl-body">Muse for enterprise, deployed with a human quarterback. Practical notes on agents, connectors &amp; governance for business teams.</p>
+      <form class="nl-form" action="https://yankee-cs.beehiiv.com/subscribe" method="get" target="_blank">
+        <input type="email" name="email" required placeholder="Your email" aria-label="Email address">
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+      <p class="fine">Prefer a subscribe page? <a href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a></p>
+    </div>
+    <p class="footer-nav"><a href="index.html#enterprise">Enterprise</a> · <a href="index.html#large-business">Large Business</a> · <a href="articles.html">Articles</a> · <a href="developers.html">Developers</a> · <a href="fake-news.html">Fake News</a> · <a href="reading.html">Reading</a> · <a href="method.html">Method</a> · <a href="methodology.html">Methodology</a> · <a href="index.html#contact">Ask Chris</a></p>
+    <p>© 2026 ModelTweaking</p>
+    <p class="fine">Private AI sprint for experienced professionals. Small business AI sprint for owner-led teams. Human directs, AI does the legwork, human verifies.</p>
+    <p class="fine">Reach us at <a href="mailto:chrisluckey@muse.ai">chrisluckey@muse.ai</a> · <a href="tel:+14153357529">(415) 335-7529</a></p>
+  </div>
+</footer>
+<!-- TEMPLATE:FOOTER:END -->
+</body>
+</html>

@@ -1,0 +1,8 @@
+Risks Moving Off Oracle Open Source Databases Including MariaDB
+
+65–80% compatibility, PL/SQL gaps, scarce skills & a CVSS 9.9 MariaDB flaw: budget a multi-year transformation, not a license swap.
+
+Article: https://modeltweaking.com/oracle-open-source-risks.html
+Hero: https://modeltweaking.com/hero-oracle-open-source-risks.jpg
+
+#Oracle #MariaDB #OpenSource

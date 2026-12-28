@@ -1,0 +1,32 @@
+# ModelTweaking link redirects - added 2026-12-20 link audit
+# Old GoDaddy-era blog paths (/f/..., /guides/f/...) 404ed on the static site.
+RewriteEngine On
+
+# Renamed recent article (old homepage link)
+RewriteRule ^follow-up-that-never-slips\.html$ /muse-followup-never-slips.html [R=301,L]
+
+# Specific old /f/ topics to closest current article
+RewriteRule ^(?:guides/)?f/.*salesforce.*$ /muse-uses-salesforce.html [R=301,L]
+RewriteRule ^(?:guides/)?f/.*(?:excel|copilot).*$ /copilot-rogue.html [R=301,L]
+RewriteRule ^(?:guides/)?f/.*(?:mariadb|database).*$ /mariadb-stewardship.html [R=301,L]
+RewriteRule ^(?:guides/)?f/.*(?:forecast|inventory|supply-chain|crocs).*$ /poor-inventory-channel.html [R=301,L]
+RewriteRule ^(?:guides/)?f/.*(?:stealth-tax|shadow).*$ /shadow-it.html [R=301,L]
+RewriteRule ^(?:guides/)?f/.*(?:manus|claude-code).*$ /how-to-use-muse-in-business.html [R=301,L]
+RewriteRule ^(?:guides/)?f/.*intelligent-colleague.*$ /muse-at-work.html [R=301,L]
+RewriteRule ^(?:guides/)?f/.*(?:sales-support|layoff).*$ /gap-layoffs-coordination-layer.html [R=301,L]
+RewriteRule ^(?:guides/)?f/.*(?:ai-myths|ai-won).*$ /ai-has-values.html [R=301,L]
+RewriteRule ^(?:guides/)?f/.*erp.*$ /stop-living-in-five-dashboards.html [R=301,L]
+
+# Any other old blog link, including /f/groks-take..., lands on Articles instead of 404
+RewriteRule ^(?:guides/)?f/.*$ /index.html#articles [R=301,L,NE]
+RewriteRule ^f/?$ /index.html#articles [R=301,L,NE]
+RewriteRule ^guides/?$ /reading.html [R=301,L]
+RewriteRule ^(?:articles|blog)/?$ /index.html#articles [R=301,L,NE]
+RewriteRule ^claude/?$ /how-to-use-muse-in-business.html [R=301,L]
+RewriteRule ^mariadb/?$ /mariadb-stewardship.html [R=301,L]
+
+# Extensionless article links, e.g. /amazon-blocks-muse-shopping
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ /$1.html [R=301,L]

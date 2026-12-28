@@ -1,0 +1,8 @@
+Nokia's MariaDB Bet
+
+Containerized MariaDB inside cloud-native telecom functions. Transparency helps defenders & attackers alike; SBOM discipline, patch accountability & cost control decide.
+
+Article: https://modeltweaking.com/nokia-mariadb-bet.html
+Hero: https://modeltweaking.com/hero-nokia-mariadb-bet.jpg
+
+#Nokia #MariaDB #Telecom #SBOM

@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2FP2TWNP2H');
+</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Firewall Behind a Firewall — ModelTweaking</title><meta name="description" content="Aging Check Point appliances turn a security control into an inventory problem. Know what you own, what is still supported & what gets replaced first.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ModelTweaking"><meta property="og:title" content="A Firewall Behind a Firewall"><meta property="og:description" content="Aging Check Point appliances turn a security control into an inventory problem. Know what you own, what is still supported & what gets replaced first."><meta property="og:image" content="https://modeltweaking.com/share-firewall-behind-firewall.jpg"><meta property="og:url" content="https://modeltweaking.com/firewall-behind-firewall.html">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A Firewall Behind a Firewall"><meta name="twitter:description" content="Aging Check Point appliances turn a security control into an inventory problem. Know what you own, what is still supported & what gets replaced first."><meta name="twitter:image" content="https://modeltweaking.com/share-firewall-behind-firewall.jpg">
+<link rel="stylesheet" href="styles.css?v=20261224v3"></head><body>
+<!-- TEMPLATE:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="wordmark" href="index.html" aria-label="ModelTweaking home">Model<span>Tweaking</span></a>
+
+    <nav class="desk-nav" aria-label="Primary navigation">
+      <a href="index.html#enterprise">Enterprise</a>
+      <a href="articles.html">Articles</a>
+      <a href="developers.html">Developers</a>
+      <a href="method.html">Method</a>
+      <details class="desk-more">
+        <summary>More ▾</summary>
+        <div class="desk-more-menu">
+          <a href="index.html#large-business">Large Business</a>
+          <a href="fake-news.html">Fake News</a>
+          <a href="reading.html">Reading</a>
+        </div>
+      </details>
+    </nav>
+
+    <details class="mob-menu">
+      <summary aria-label="Open navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </summary>
+      <nav class="mob-drawer" aria-label="Mobile navigation">
+        <p class="mob-group-label">Primary</p>
+        <a href="index.html#enterprise">Enterprise</a>
+        <a href="articles.html">Articles</a>
+        <a href="developers.html">Developers</a>
+        <a href="method.html">Method</a>
+        <p class="mob-group-label">More</p>
+        <a href="index.html#large-business">Large Business</a>
+        <a href="fake-news.html">Fake News</a>
+        <a href="reading.html">Reading</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<!-- TEMPLATE:HEADER:END -->
+<main class="article"><div class="wrap article-wrap"><p class="article-kicker">Articles — Security &amp; lifecycle</p><h1>A Firewall Behind a Firewall</h1>
+<img src="share-firewall-behind-firewall.jpg" alt="Aging firewall appliance behind a protective shield" style="width:100%;height:auto;border-radius:12px;margin:1rem 0;">
+<p><em>Putting a new firewall in front of an old one can buy time. It does not make the old one young again.</em></p>
+<p>That is the uncomfortable lesson in the current Check Point lifecycle wave. Appliances that once sat at the edge as the trusted guard are reaching end of sale, end of engineering support &amp; end of support on different clocks. Some models lost support at the start of 2026. Gaia R81.10 left support in March 2026, while R81.20 is supported until May 2027. Spark gateways on R81.10.xx face a December 2026 software deadline.</p>
+<p>None of that proves any particular agency or company was compromised. An aging appliance is exposure &amp; operational risk, not evidence of a breach. Treat claims beyond that with care.</p>
+<h2>Why layering only buys time</h2>
+<p>A newer perimeter can filter traffic, terminate remote access &amp; reduce what reaches a legacy gateway. That can be a sensible bridge during migration. But the old box may still hold routes, VPN relationships, NAT rules, certificates, logs &amp; privileged management access. If nobody can patch it, replace failed hardware or get vendor help, the bridge becomes the architecture.</p>
+<p>Attackers do not need the oldest device to be the front door. They need one reachable management interface, one forgotten remote-access path or one trusted internal segment where the legacy rules are broader than anyone remembers.</p>
+<h2>The real problem is inventory</h2>
+<p>Most estates do not fail because leaders chose risk with open eyes. They fail because the estate is described in fragments: a spreadsheet here, a reseller quote there, a cluster member nobody owns &amp; a branch appliance bought under a project name from five years ago.</p>
+<p>Ask five questions &amp; the gaps show fast. What model is it. What software train is it on. When does each support milestone land. What traffic &amp; identities depend on it. Who owns the replacement date &amp; budget.</p>
+<p>If those answers live in email threads, you do not have a lifecycle plan. You have folklore.</p>
+<h2>Support dates are decision dates</h2>
+<p>End of sale is not the emergency. End of engineering support means no new software versions. End of support means technical assistance &amp; hardware replacement go away. Software trains add another clock, so a supported chassis can still run an unsupported release.</p>
+<p>Plan backward from the earliest hard date, not the latest comforting one. Replacement includes policy cleanup, identity &amp; VPN migration, logging, testing, cutover windows &amp; rollback. The appliance is the easy line item.</p>
+<h2>How ModelTweaking helps</h2>
+<p>We help teams turn scattered infrastructure knowledge into a working inventory &amp; replacement queue. Done with your people, AI can gather model, version, location, owner, dependency &amp; support-date records from the sources you authorize, flag contradictions &amp; keep the register current as quotes, tickets &amp; change records arrive.</p>
+<p>Then we build the operating rhythm around it: monthly exception review, vendor-date watch, replacement business cases, migration checklists &amp; executive reporting that separates confirmed exposure from speculation. Human directs, AI does the legwork, human verifies.</p>
+<p>We are not a substitute for your network engineers or a security audit. We make their knowledge usable before a deadline turns into an outage, an emergency purchase or a firewall hiding behind another firewall.</p>
+<p>Small businesses can start with a free one-hour session via web conferencing. Bring the appliance list you have, even if it is messy. A lot can get sorted in that hour.</p>
+<p>For the books &amp; podcasts behind this view, see our <a href="reading.html">Reading &amp; Listening</a> page.</p>
+<h2>Sources</h2>
+<p><a href="https://jimber.io/blog/check-point-end-of-support/">Check Point end-of-support dates</a> &amp; <a href="https://www.bytes.co.uk/info/news/check-point-software-technologies-firewall-appliances-reach-end-life-december-2025-upgrade-give-you-a-smiley-face">Bytes on appliances reaching end of life</a>.</p>
+<div class="article-share"><span class="share-label">Share this article:</span>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmodeltweaking.com%2Ffirewall-behind-firewall.html" target="_blank" rel="noopener">Facebook</a>
+<a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmodeltweaking.com%2Ffirewall-behind-firewall.html&amp;text=A%20Firewall%20Behind%20a%20Firewall" target="_blank" rel="noopener">X</a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmodeltweaking.com%2Ffirewall-behind-firewall.html" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://wa.me/?text=A%20Firewall%20Behind%20a%20Firewall%20https://modeltweaking.com/firewall-behind-firewall.html" target="_blank" rel="noopener">WhatsApp</a>
+<a href="mailto:?subject=A%20Firewall%20Behind%20a%20Firewall&amp;body=Worth%20a%20read%3A%20https://modeltweaking.com/firewall-behind-firewall.html">Email</a></div>
+<p class="article-cta">Own aging infrastructure? <a href="small-business.html">See the Small Business AI Sprint</a> — start with a free one-hour session.</p>
+<p class="article-back"><a href="index.html">← Back to ModelTweaking</a></p></div></main>
+<!-- TEMPLATE:FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-newsletter" aria-label="Newsletter signup">
+      <h2 class="footer-nl-title">The ModelTweaking Letter</h2>
+      <p class="footer-nl-body">Muse for enterprise, deployed with a human quarterback. Practical notes on agents, connectors &amp; governance for business teams.</p>
+      <form class="nl-form" action="https://yankee-cs.beehiiv.com/subscribe" method="get" target="_blank">
+        <input type="email" name="email" required placeholder="Your email" aria-label="Email address">
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+      <p class="fine">Prefer a subscribe page? <a href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a></p>
+    </div>
+    <p class="footer-nav"><a href="index.html#enterprise">Enterprise</a> · <a href="index.html#large-business">Large Business</a> · <a href="articles.html">Articles</a> · <a href="developers.html">Developers</a> · <a href="fake-news.html">Fake News</a> · <a href="reading.html">Reading</a> · <a href="method.html">Method</a> · <a href="methodology.html">Methodology</a> · <a href="index.html#contact">Ask Chris</a></p>
+    <p>© 2026 ModelTweaking</p>
+    <p class="fine">Private AI sprint for experienced professionals. Small business AI sprint for owner-led teams. Human directs, AI does the legwork, human verifies.</p>
+    <p class="fine">Reach us at <a href="mailto:chrisluckey@muse.ai">chrisluckey@muse.ai</a> · <a href="tel:+14153357529">(415) 335-7529</a></p>
+  </div>
+</footer>
+<!-- TEMPLATE:FOOTER:END -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41d44d6abef64201b4d9bd29026b1710"}'></script>
+</body></html>

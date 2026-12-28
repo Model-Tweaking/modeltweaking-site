@@ -1,0 +1,5 @@
+<?php
+$card='<a href="meta-real-ai-strategy.html" style="display:flex;gap:12px;align-items:center;padding:10px 0;color:inherit;text-decoration:none;border-bottom:1px solid rgba(128,128,128,.25)"><img src="hero-meta-real-ai-strategy.jpg" alt="" style="width:72px;height:52px;object-fit:cover;border-radius:8px;flex:0 0 auto"><span><span style="display:block;font-size:12px;opacity:.75">December 23, 2026</span><strong>Meta\'s Real AI Strategy: Give Away the Models, Own the Business Relationship</strong></span></a>';
+$idx=file_get_contents('index.html');
+if(strpos($idx,'meta-real-ai-strategy.html')===false){$h='<h2>Latest articles</h2>'; $p=strpos($idx,$h); if($p!==false){$idx=substr_replace($idx,$card,$p+strlen($h),0); file_put_contents('index.html',$idx); echo 'index inserted at '.($p+strlen($h)).' ';} else echo 'index h2 not found ';} else echo 'index already ';
+echo 'final index='.substr_count(file_get_contents('index.html'),'meta-real-ai-strategy.html').' reading='.substr_count(file_get_contents('reading.html'),'meta-real-ai-strategy.html');

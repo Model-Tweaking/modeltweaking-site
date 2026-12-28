@@ -1,0 +1,15 @@
+{
+    "booking": "https://modeltweaking.com/#contact",
+    "contact": "chrisluckey@muse.ai",
+    "description": "Muse for Enterprise and large business: help for large teams rolling out Muse agents - governance, read-only limits, human verification. Human directs, AI does legwork, human verifies. Enterprise first, then large business; small-business and individual sprints are secondary.",
+    "focus": [
+        "Enterprise Muse rollout",
+        "Large business Muse rollout",
+        "Muse governance",
+        "Read-only agent limits",
+        "Human verification"
+    ],
+    "independent": true,
+    "name": "ModelTweaking",
+    "website": "https://modeltweaking.com"
+}

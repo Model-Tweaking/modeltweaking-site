@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-2FP2TWNP2H');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developers — Do more with Muse Models — ModelTweaking</title>
+<meta name="description" content="Muse models for developers: Wonder, Spark, Ember, Glimmer, Video 2, Image 2, Realtime Voice, Voice Transcribe, SAM 3.1. Fit model to task, Meta Model API, pricing, data governance, guardrails.">
+<link rel="canonical" href="https://modeltweaking.com/developers.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ModelTweaking">
+<meta property="og:title" content="Developers — Do more with Muse Models — ModelTweaking">
+<meta property="og:description" content="Muse models for developers: Wonder, Spark, Ember, Glimmer, Video 2, Image 2, Realtime Voice, Voice Transcribe, SAM 3.1. Fit model to task, Meta Model API, pricing, data governance, guardrails.">
+<meta property="og:url" content="https://modeltweaking.com/developers.html">
+<meta property="og:image" content="https://modeltweaking.com/share-meta-enterprise-platform.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Developers — Do more with Muse Models — ModelTweaking">
+<meta name="twitter:description" content="Muse models for developers: Wonder, Spark, Ember, Glimmer, Video 2, Image 2, Realtime Voice, Voice Transcribe, SAM 3.1. Fit model to task, Meta Model API, pricing, data governance, guardrails.">
+<meta name="twitter:image" content="https://modeltweaking.com/share-meta-enterprise-platform.jpg">
+<link rel="stylesheet" href="styles.css?v=20261224v3">
+<style>
+* { box-sizing: border-box; }
+.dev-page { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.dev-hero { background: #0f172a; color: #f8fafc; border-radius: 18px; padding: 44px 36px; margin: 28px 0 8px; }
+.dev-hero .article-kicker { color: #facc15; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; margin: 0 0 12px; }
+.dev-hero h1 { color: #fff; font-size: 44px; line-height: 1.05; margin: 0 0 16px; }
+.dev-hero p { color: #e2e8f0; font-size: 18px; line-height: 1.6; max-width: 720px; }
+.dev-hero .dev-lede { color: #fff; font-size: 20px; }
+.dev-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn-yellow { display: inline-block; background: #facc15; color: #111827 !important; font-weight: 800; padding: 13px 26px; border-radius: 999px; text-decoration: none; border: 2px solid #facc15; }
+.btn-yellow:hover { background: #fde047; }
+.btn-ghost { display: inline-block; background: transparent; color: #fff !important; font-weight: 700; padding: 13px 26px; border-radius: 999px; text-decoration: none; border: 2px solid #64748b; }
+.btn-ghost:hover { border-color: #fff; }
+.dev-toc { background: #fdf6e3; border: 1px solid #fde68a; border-radius: 14px; padding: 22px 26px; margin: 28px 0; }
+.dev-toc h2 { margin: 0 0 10px; font-size: 18px; }
+.dev-toc ul { columns: 2; column-gap: 32px; margin: 0; padding-left: 20px; }
+.dev-toc li { margin: 4px 0; }
+.dev-section { padding: 36px 0; }
+.dev-section.cream { background: #fdf6e3; border-radius: 18px; padding: 36px 30px; margin: 28px 0; }
+.dev-section.navy { background: #0f172a; color: #f8fafc; border-radius: 18px; padding: 36px 30px; margin: 28px 0; }
+.dev-section.navy h2, .dev-section.navy h3 { color: #fff; }
+.dev-section.navy p, .dev-section.navy li { color: #e2e8f0; }
+.dev-section h2 { font-size: 30px; margin: 0 0 12px; }
+.dev-section p { line-height: 1.65; }
+.dev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-top: 20px; }
+.dev-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 1px 4px rgba(15,23,42,.08); }
+.dev-card h3 { margin: 0 0 8px; font-size: 20px; }
+.dev-card p { margin: 0 0 12px; line-height: 1.55; }
+.dev-specs { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid #e2e8f0; }
+.dev-specs li { margin: 6px 0; font-size: 15px; line-height: 1.5; }
+.dev-specs strong { color: #0f172a; }
+.dev-table-wrap { overflow-x: auto; margin-top: 18px; border-radius: 12px; }
+.dev-table { width: 100%; min-width: 640px; border-collapse: collapse; background: #fff; }
+.dev-table th, .dev-table td { text-align: left; padding: 12px 14px; border: 1px solid #e2e8f0; vertical-align: top; line-height: 1.5; }
+.dev-table th { background: #0f172a; color: #fff; }
+.dev-code { background: #0b1220; color: #e2e8f0; border-radius: 14px; padding: 8px 20px 20px; margin-top: 20px; overflow-x: auto; }
+.dev-code .dev-code-bar { color: #94a3b8; font-size: 13px; padding: 10px 0 4px; }
+.dev-code pre { margin: 0; overflow-x: auto; }
+.dev-code code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.6; color: #e2e8f0; background: transparent; padding: 0; }
+.dev-callout { background: #fff; border-left: 6px solid #facc15; border-radius: 12px; padding: 20px 24px; margin-top: 18px; color: #0f172a; }
+.dev-callout p, .dev-callout li { color: #1e293b; }
+.dev-cta { background: #facc15; border-radius: 18px; padding: 40px 32px; text-align: center; margin: 32px 0; }
+.dev-cta h2 { font-size: 32px; margin: 0 0 10px; color: #111827; }
+.dev-cta p { font-size: 19px; color: #111827; margin: 0 0 20px; }
+.dev-cta .btn-yellow { background: #0f172a; color: #fff !important; border-color: #0f172a; font-size: 18px; padding: 14px 34px; }
+.dev-cta .btn-yellow:hover { background: #1e293b; }
+.dev-share { text-align: center; margin: 8px 0 24px; }
+.dev-share a { margin: 0 8px; }
+.article-back { text-align: center; }
+.site-footer .footer-nav { margin: 0 0 12px; }
+.site-footer .footer-nav a { margin: 0 10px 0 0; }
+@media (max-width: 640px) { .dev-hero { padding: 32px 22px; } .dev-hero h1 { font-size: 32px; } .dev-toc ul { columns: 1; } .dev-section.cream, .dev-section.navy { padding: 28px 20px; } }
+</style>
+</head>
+<body>
+<!-- TEMPLATE:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="wordmark" href="/" aria-label="ModelTweaking home">Model<span>Tweaking</span></a>
+
+    <nav class="desk-nav" aria-label="Primary navigation">
+      <a href="/#enterprise">Enterprise</a>
+      <a href="articles.html">Articles</a>
+      <a href="developers.html">Developers</a>
+      <a href="method.html">Method</a>
+      <details class="desk-more">
+        <summary>More ▾</summary>
+        <div class="desk-more-menu">
+          <a href="/#large-business">Large Business</a>
+          <a href="fake-news.html">Fake News</a>
+          <a href="reading.html">Reading</a>
+          <a href="pricing.html">Pricing</a>
+        </div>
+      </details>
+    </nav>
+
+    <details class="mob-menu">
+      <summary aria-label="Open navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </summary>
+      <nav class="mob-drawer" aria-label="Mobile navigation">
+        <p class="mob-group-label">Primary</p>
+        <a href="/#enterprise">Enterprise</a>
+        <a href="articles.html">Articles</a>
+        <a href="developers.html">Developers</a>
+        <a href="method.html">Method</a>
+        <p class="mob-group-label">More</p>
+        <a href="/#large-business">Large Business</a>
+        <a href="fake-news.html">Fake News</a>
+        <a href="reading.html">Reading</a>
+        <a href="pricing.html">Pricing</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<!-- TEMPLATE:HEADER:END -->
+<main class="article"><div class="wrap article-wrap dev-page">
+<section class="dev-hero" aria-label="Developers introduction">
+<p class="article-kicker">Developers — Meta Model API</p>
+<h1>Do more with Muse Models</h1>
+<p class="dev-lede"><em>You already know your craft. ModelTweaking pairs you with Muse so your reporting, analysis &amp; models go past what your current tools can do on their own.</em></p>
+<p>Meta offers one model family across text, code, image, video, voice, &amp; vision. That breadth helps you run workflows without buying a new tool for each one. This page is the technical version of the story. If you want the business case first, start on the <a href="index.html#enterprise" style="color:#facc15">Enterprise</a> page. If you are a large business (a company with a lot of customers or a lot of data), start on the <a href="index.html#large-business" style="color:#facc15">Large Business</a> page.</p>
+<div class="dev-btns">
+<a class="btn-yellow" href="https://wa.me/14153357529">Ask Chris</a>
+<a class="btn-ghost" href="#on-this-page">On this page</a>
+</div>
+</section>
+<nav class="dev-toc" id="on-this-page" aria-label="On this page">
+<h2>On this page</h2>
+<ul>
+<li><a href="#model-lineup">The model lineup</a></li>
+<li><a href="#fit-model-to-task">Fit model to task</a></li>
+<li><a href="#meta-model-api">The Meta Model API works with OpenAI &amp; Anthropic SDKs</a></li>
+<li><a href="#code-example">Code example</a></li>
+<li><a href="#three-ways-in">Three ways in: Direct API, open models, Muse Code</a></li>
+<li><a href="#pricing">Pricing: usage-based</a></li>
+<li><a href="#data-governance">Data governance</a></li>
+<li><a href="#model-detail">Model detail: context &amp; pricing</a></li>
+<li><a href="#media-pricing">Media, voice &amp; segmentation pricing</a></li>
+<li><a href="#muse-code">Muse Code in detail</a></li>
+<li><a href="#routing">Routing, evaluation &amp; guardrails in practice</a></li>
+<li><a href="#deployment">Deployment &amp; integration</a></li>
+<li><a href="#replace-saas">Do more than SaaS with Muse</a></li>
+<li><a href="#meta-docs">Meta docs &amp; sources</a></li>
+<li><a href="#how-we-help">How ModelTweaking can help</a></li>
+</ul>
+</nav>
+<section class="dev-section cream" id="experts-amplified"><h2>Experts, amplified — not product shipped</h2><p>Picture a Tableau expert. The dashboards are solid, the data is there, yet the tool stops at the chart. With Muse reading the same data, the expert can ask why a number moved, test a cause, draft the narrative &amp; hand leadership a decision, not just a view. Nothing shipped. No new product. The expert simply did more with the tool they already master — work the tool on its own cannot do today. That pattern repeats in Excel, in Office, in the CRM &amp; in every serious tool your team already runs.</p></section>
+<section class="dev-section" id="model-lineup">
+<h2>The model lineup</h2>
+<p>Use this lineup as a shortlist, not a final choice. Model names, limits, &amp; pricing move. Check current Meta docs before you commit to a model.</p>
+<div class="dev-grid">
+<article class="dev-card"><h3>Muse Wonder</h3><p>Flagship reasoning &amp; coding. Use it for hard problems, reasoning-heavy work, and high-stakes code.</p><ul class="dev-specs"><li><strong>Context window:</strong> 256K</li><li><strong>Best for:</strong> Hard problems &amp; high-stakes code</li><li><strong>Type:</strong> Flagship</li><li><strong>Pricing:</strong> <a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></li></ul></article>
+<article class="dev-card"><h3>Muse Spark 1.3</h3><p>Coding &amp; agentic work, with 1M context. Use it for long documents, long sessions, and agent workflows.</p><ul class="dev-specs"><li><strong>Context window:</strong> 1M</li><li><strong>Best for:</strong> Long context at scale &amp; agentic code</li><li><strong>Type:</strong> Long context</li><li><strong>Pricing:</strong> <a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></li></ul></article>
+<article class="dev-card"><h3>Muse Ember 1.1</h3><p>High-volume work. Use it for fast, frequent calls where speed and cost matter.</p><ul class="dev-specs"><li><strong>Context window:</strong> 256K</li><li><strong>Best for:</strong> Routine high-volume tasks</li><li><strong>Type:</strong> Everyday</li><li><strong>Pricing:</strong> <a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></li></ul></article>
+<article class="dev-card"><h3>Muse Spark Open</h3><p>Open-weight model. Use it where open weights, local deployment, or custom control matter.</p><ul class="dev-specs"><li><strong>Context window:</strong> 256K</li><li><strong>Best for:</strong> Teams that want open weights &amp; control</li><li><strong>Type:</strong> Open weights</li><li><strong>Pricing:</strong> <a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></li></ul></article>
+<article class="dev-card"><h3>Muse Glimmer 1.5</h3><p>Self-host option. Use it where your team runs models inside your own environment.</p><ul class="dev-specs"><li><strong>Context window:</strong> 256K</li><li><strong>Best for:</strong> Private deployment &amp; custom fine-tuning</li><li><strong>Type:</strong> Self-hosted, open-weight</li><li><strong>Pricing:</strong> <a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></li></ul></article>
+<article class="dev-card"><h3>Muse Video 2</h3><p>Video generation. Use it for short clips, product demos, and support visuals.</p><ul class="dev-specs"><li><strong>Best for:</strong> Short clips &amp; product demos</li><li><strong>Type:</strong> Video generation</li><li><strong>Pricing:</strong> <a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></li></ul></article>
+<article class="dev-card"><h3>Muse Image 2</h3><p>Image generation. Use it for visuals, mockups, &amp; marketing assets.</p><ul class="dev-specs"><li><strong>Best for:</strong> Visuals, mockups &amp; marketing assets</li><li><strong>Type:</strong> Image generation</li><li><strong>Pricing:</strong> <a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></li></ul></article>
+<article class="dev-card"><h3>Muse Realtime Voice</h3><p>Live voice. Use it for spoken interaction with low latency.</p><ul class="dev-specs"><li><strong>Best for:</strong> Live spoken interaction</li><li><strong>Type:</strong> Realtime voice</li><li><strong>Pricing:</strong> <a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></li></ul></article>
+<article class="dev-card"><h3>Muse Voice Transcribe</h3><p>Speech to text. Use it for transcripts, captions, and meeting notes.</p><ul class="dev-specs"><li><strong>Best for:</strong> Transcripts, captions &amp; meeting notes</li><li><strong>Type:</strong> Speech to text</li><li><strong>Pricing:</strong> <a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></li></ul></article>
+<article class="dev-card"><h3>Muse SAM 3.1</h3><p>Image segmentation. Use it for marking objects &amp; regions in images.</p><ul class="dev-specs"><li><strong>Best for:</strong> Marking objects &amp; regions in images</li><li><strong>Type:</strong> Image segmentation</li><li><strong>Pricing:</strong> <a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></li></ul></article>
+</div>
+</section>
+<section class="dev-section cream" id="fit-model-to-task">
+<h2>Fit model to task</h2>
+<p>Match strength to need. Wonder fits hard reasoning &amp; high-stakes code. Muse Spark 1.3 fits agentic code &amp; long context. Muse Ember 1.1 fits fast, frequent calls. Muse Glimmer 1.5 &amp; Muse Spark Open fit self-hosted &amp; open-weight work. Video 2, Image 2, Realtime Voice, Voice Transcribe &amp; Muse SAM 3.1 fit media, voice &amp; segmentation work.</p>
+<p>Test before you choose. Run real prompts, real documents, &amp; real edge cases through two or three models before you commit.</p>
+<div class="dev-table-wrap"><table class="dev-table"><thead><tr><th>Task</th><th>Model</th><th>Why it fits</th></tr></thead><tbody>
+<tr><td>Hard problems &amp; high-stakes code</td><td>Muse Wonder</td><td>Flagship reasoning &amp; coding</td></tr>
+<tr><td>Long documents &amp; agentic code</td><td>Muse Spark 1.3</td><td>1M context window</td></tr>
+<tr><td>Fast, frequent calls</td><td>Muse Ember 1.1</td><td>High-volume everyday work</td></tr>
+<tr><td>Private deployment &amp; custom fine-tuning</td><td>Muse Glimmer 1.5</td><td>Self-hosted, open-weight</td></tr>
+<tr><td>Open weights &amp; local control</td><td>Muse Spark Open</td><td>Open-weight model</td></tr>
+<tr><td>Short clips &amp; product demos</td><td>Muse Video 2</td><td>Video generation</td></tr>
+<tr><td>Visuals &amp; mockups</td><td>Muse Image 2</td><td>Image generation</td></tr>
+<tr><td>Live spoken interaction</td><td>Muse Realtime Voice</td><td>Realtime voice</td></tr>
+<tr><td>Transcripts &amp; captions</td><td>Muse Voice Transcribe</td><td>Speech to text</td></tr>
+<tr><td>Marking objects in images</td><td>Muse SAM 3.1</td><td>Image segmentation</td></tr>
+</tbody></table></div>
+</section>
+<section class="dev-section" id="meta-model-api">
+<h2>The Meta Model API works with OpenAI &amp; Anthropic SDKs</h2>
+<p>You do not need to rewrite your code to try Meta models. The Meta Model API works with OpenAI &amp; Anthropic SDKs. Point your existing client at the Meta endpoint, swap the model name, &amp; keep the rest of your code.</p>
+<p>Keep the switch small. Start with one low-risk workflow, one model, &amp; one clear success measure.</p>
+<p><a href="https://dev.meta.ai/docs/models">Model catalog</a> · <a href="https://dev.meta.ai/docs/sdks">SDKs</a> · <a href="https://dev.meta.ai/products/meta-model-api">Meta Model API</a></p>
+<div class="dev-code" id="code-example">
+<p class="dev-code-bar">terminal — example</p>
+<pre><code># Example: Meta Model API — generic SDK-style snippet
+client = MuseClient(api_key="YOUR_API_KEY")
+
+response = client.chat(
+    model="Muse Spark 1.3",
+    messages=[
+        {"role": "user", "content": "Summarize this ticket in three bullets."}
+    ],
+)
+
+print(response.text)</code></pre>
+<p style="color:#94a3b8;font-size:14px">Example only. Replace the key &amp; model name with your own values, then check the Meta docs for the current SDK setup.</p>
+</div>
+</section>
+<section class="dev-section cream" id="three-ways-in">
+<h2>Three ways in: Direct API, open models, Muse Code</h2>
+<div class="dev-grid">
+<article class="dev-card"><h3>Direct API</h3><p>Use hosted Muse models through the Meta Model API. You send requests, Meta runs the models, &amp; you get results back.</p><ul class="dev-specs"><li><strong>Best for:</strong> Expert &amp; hosted workflows</li></ul></article>
+<article class="dev-card"><h3>Open models</h3><p>Use open-weight models such as Muse Spark Open &amp; Muse Glimmer 1.5 where you need local deployment, custom control, or private infrastructure.</p><ul class="dev-specs"><li><strong>Best for:</strong> Local deployment &amp; private infrastructure</li></ul></article>
+<article class="dev-card"><h3>Muse Code</h3><p>Use Meta terminal coding agent for code work. Start read-only. Let it propose changes, review them, &amp; ship when you are ready.</p><ul class="dev-specs"><li><strong>Best for:</strong> Code work in the terminal</li></ul></article>
+</div>
+</section>
+<section class="dev-section" id="pricing">
+<h2>Pricing: usage-based</h2>
+<p>API pricing is usage-based. You pay for what you use, not for a seat for each API call. Volume, model choice, &amp; context length change the bill. Check current Meta pricing in the docs before you quote a rate.</p>
+<p>Start with the smallest model that does the job. Measure. Move up only if quality demands it.</p>
+<p><a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></p>
+</section>
+<section class="dev-section navy" id="data-governance">
+<h2>Data governance</h2>
+<p>Governance decides whether a workflow can go live for expert use, not just whether it works. Meta states three points:</p>
+<div class="dev-callout">
+<p><strong>No training on Standard.</strong> Meta states it does not train on data sent through the Standard tier.</p>
+<p><strong>ZDR available.</strong> Zero data retention is available for eligible use. Ask Meta for current terms &amp; eligibility.</p>
+<p><strong>SOC 2 Type I &amp; ISO 27001.</strong> Meta reports SOC 2 Type I &amp; ISO 27001 controls for the Meta Model API.</p>
+</div>
+<p>Confirm each point against current Meta terms for your plan. Terms, scope &amp; eligibility change.</p>
+</section>
+<section class="dev-section" id="model-detail">
+<h2>Model detail: context &amp; pricing</h2>
+<p>Check current Meta pricing in docs before quoting a rate.</p>
+<div class="dev-table-wrap"><table class="dev-table"><thead><tr><th>Model</th><th>Context</th><th>Best for</th><th>Pricing</th></tr></thead><tbody>
+<tr><td>Muse Wonder</td><td>256K</td><td>Hard problems, flagship reasoning &amp; coding</td><td><a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></td></tr>
+<tr><td>Muse Spark 1.3</td><td>1M</td><td>Long context at scale</td><td><a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></td></tr>
+<tr><td>Muse Ember 1.1</td><td>256K</td><td>Routine high-volume tasks</td><td><a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></td></tr>
+<tr><td>Muse Glimmer 1.5</td><td>256K</td><td>Private deployment, custom fine-tuning</td><td><a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></td></tr>
+<tr><td>Muse Spark Open</td><td>256K</td><td>Teams that want open weights &amp; control</td><td><a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></td></tr>
+</tbody></table></div>
+<p>Use Wonder for hard problems, Muse Spark 1.3 for long context at scale, Muse Ember 1.1 for routine high-volume tasks, Muse Glimmer 1.5 &amp; Muse Spark Open where you need to run the model yourself.</p>
+</section>
+<section class="dev-section cream" id="media-pricing">
+<h2>Media, voice &amp; segmentation pricing</h2>
+<div class="dev-table-wrap"><table class="dev-table"><thead><tr><th>Use</th><th>Pricing</th></tr></thead><tbody>
+<tr><td>Image generation</td><td><a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></td></tr>
+<tr><td>Video generation</td><td><a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></td></tr>
+<tr><td>Transcription</td><td><a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></td></tr>
+<tr><td>Realtime voice</td><td><a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></td></tr>
+<tr><td>SAM segmentation</td><td><a href="https://dev.meta.ai/docs/models">Check current Meta pricing in the docs</a></td></tr>
+</tbody></table></div>
+<p>Metered media use fits expert drafts, support clips, visuals for review.</p>
+</section>
+<section class="dev-section" id="muse-code">
+<h2>Muse Code in detail</h2>
+<p>Muse Code is the agentic coding tool in the Meta family. It reads a repo, plans multi-step work, &amp; proposes changes a person reviews.</p>
+<div class="dev-table-wrap"><table class="dev-table"><thead><tr><th>Tier</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Free</td><td>Try Muse Code at no charge.</td></tr>
+<tr><td>Starter</td><td><a href="https://dev.meta.ai/docs/muse-code">Check current Meta pricing in the docs</a></td></tr>
+<tr><td>Pro</td><td><a href="https://dev.meta.ai/docs/muse-code">Check current Meta pricing in the docs</a></td></tr>
+<tr><td>Max</td><td><a href="https://dev.meta.ai/docs/muse-code">Check current Meta pricing in the docs</a></td></tr>
+<tr><td>Enterprise</td><td><a href="https://dev.meta.ai/docs/muse-code">Check current Meta pricing in the docs</a></td></tr>
+</tbody></table></div>
+<p><strong>Contributor mode</strong> is the default: Muse Code proposes changes, a person reviews them, &amp; nothing goes out without approval.</p>
+</section>
+<section class="dev-section cream" id="routing">
+<h2>Routing, evaluation &amp; guardrails in practice</h2>
+<ul>
+<li><strong>Route:</strong> send simple prompts to Muse Ember 1.1, long context to Muse Spark 1.3, hard reasoning to Muse Wonder.</li>
+<li><strong>Evaluate:</strong> test on real prompts, real data, real failure cases. Score accuracy, latency, &amp; cost on your work, not on demos.</li>
+<li><strong>Guard:</strong> least-privilege keys, scoped access, prompt injection checks, output filters, &amp; human review before any expert output goes out.</li>
+</ul>
+</section>
+<section class="dev-section" id="deployment">
+<h2>Deployment &amp; integration</h2>
+<ul>
+<li><strong>Three paths:</strong> Direct API, open models, Muse Code. Pick Direct API for expert workflows, open models for control, Muse Code for code work.</li>
+<li><strong>Four homes:</strong> Meta cloud, local self-host, hybrid, VPC or on-prem. Keep sensitive work inside, &amp; send the rest to the API.</li>
+<li><strong>SDKs:</strong> OpenAI-compatible, Anthropic-compatible, plus Meta SDKs. MCP connects Muse Code to your tools.</li>
+<li><strong>Editor tools:</strong> VS Code, terminal, Claude Code, Codex, Cursor, Windsurf. Same models, your editor.</li>
+</ul>
+</section>
+<section class="dev-section cream" id="replace-saas">
+<h2>Do more than SaaS with Muse</h2>
+<p>One model family can extend many tools your experts already use: support triage, sales notes, doc search, report drafts, first-draft code. Before you buy another subscription, check whether a Muse model already does the job — whether you would rather own the workflow.</p>
+</section>
+<section class="dev-section" id="meta-docs">
+<h2>Meta docs &amp; sources</h2>
+<ul>
+<li><a href="https://dev.meta.ai/docs/models">Model catalog</a></li>
+<li><a href="https://dev.meta.ai/docs/sdks">SDKs</a></li>
+<li><a href="https://dev.meta.ai/products/meta-model-api">Meta Model API</a></li>
+<li><a href="https://dev.meta.ai/docs/muse-code">Muse Code</a></li>
+<li><a href="https://enterprise.atmeta.com/muse-models">Muse enterprise models</a></li>
+</ul>
+<p><em>Check current Meta pricing in docs.</em></p>
+</section>
+<section class="dev-section navy" id="how-we-help">
+<h2>How ModelTweaking can help</h2>
+<p>Our capable role is practical, not engineering at scale. We help you choose a model, design an API workflow, &amp; test it on real work.</p>
+<p>That means: model choice for your task, API workflow design, prompts &amp; evaluation on real work, &amp; a read-only first step.</p>
+<p>That does not mean custom engineering at scale. We do not build production systems, own your code, or run your infrastructure.</p>
+<p><em>Source: Meta enterprise Muse models page, enterprise.atmeta.com/muse-models, checked Dec 23, 2026.</em></p>
+</section>
+<section class="dev-cta" aria-label="Ask Chris">
+<h2>Talk to a real person</h2>
+<p>Live now. Talk to real person Chris. If Chris does not know, Muse might.</p>
+<a class="btn-yellow" href="https://wa.me/14153357529">Ask Chris</a>
+<p style="margin:16px 0 0;font-size:16px">Or email Chris at <a href="mailto:chrisluckey@muse.ai" style="color:#111827">chrisluckey@muse.ai</a></p>
+</section>
+<div class="dev-share"><span class="share-label">Share this page:</span> <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmodeltweaking.com%2Fdevelopers.html" target="_blank" rel="noopener">Facebook</a> <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmodeltweaking.com%2Fdevelopers.html&amp;text=Developers%20%E2%80%94%20Do%20more%20with%20Muse%20Models" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmodeltweaking.com%2Fdevelopers.html" target="_blank" rel="noopener">LinkedIn</a> <a href="https://wa.me/?text=Developers%20%E2%80%94%20Do%20more%20with%20Muse%20Models%20https%3A%2F%2Fmodeltweaking.com%2Fdevelopers.html" target="_blank" rel="noopener">WhatsApp</a> <a href="mailto:?subject=Developers%20%E2%80%94%20Do%20more%20with%20Muse%20Models&amp;body=Developers%20%E2%80%94%20Do%20more%20with%20Muse%20Models%20https%3A%2F%2Fmodeltweaking.com%2Fdevelopers.html">Email</a></div>
+<p class="article-cta">Which workflow should you test first? <a href="index.html#contact">Ask Chris</a></p>
+<p class="article-back"><a href="index.html">Back to ModelTweaking</a></p>
+</div></main>
+<!-- TEMPLATE:FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-newsletter" aria-label="Newsletter signup">
+      <h2 class="footer-nl-title">The ModelTweaking Letter</h2>
+      <p class="footer-nl-body">Your existing platforms + AI agents, actually working together. Built for 5 to 75 person companies running Microsoft 365 or Google Workspace: practical playbooks, real business spotlights, BS-checked industry news &amp; training so you do more with what you already pay for.</p>
+      <form class="nl-form" action="https://yankee-cs.beehiiv.com/subscribe" method="get" target="_blank">
+        <input type="email" name="email" required placeholder="Your email" aria-label="Email address">
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+      <p class="footer-nl-expect">One practical email a week. No spam, unsubscribe anytime.</p>
+      <p class="fine">Prefer a subscribe page? <a href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a></p>
+    </div>
+    <p class="footer-nav"><a href="/#enterprise">Enterprise</a> · <a href="/#large-business">Large Business</a> · <a href="articles.html">Articles</a> · <a href="developers.html">Developers</a> · <a href="fake-news.html">Fake News</a> · <a href="reading.html">Reading</a> · <a href="method.html">Method</a> · <a href="methodology.html">Methodology</a> · <a href="pricing.html">Pricing</a> · <a href="/#contact">Ask Chris</a></p>
+    <p>© 2026 ModelTweaking</p>
+    <p class="fine">Private AI sprint for experienced professionals. Small business AI sprint for owner-led teams. Human directs, AI does the legwork, human verifies.</p>
+    <p class="fine">Reach us at <a href="mailto:chrisluckey@muse.ai">chrisluckey@muse.ai</a> · <a href="tel:+14153357529">(415) 335-7529</a></p>
+  </div>
+</footer>
+<!-- TEMPLATE:FOOTER:END -->
+<a class="chat-widget" href="https://wa.me/14153357529?text=Hi%20Chris%2C%20question%20from%20ModelTweaking" aria-label="Ask Chris on WhatsApp">Ask Chris</a>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"d0e08f0a0d3144e5ad3ee3ba9d8dd1e1"}'></script>
+
+<!-- Floating "Ask Chris" chat widget: compact collapsible electric-violet pill (zero-JS) -->
+<details class="chat-widget">
+  <summary aria-label="Open chat with Chris">
+    <span class="live-dot" aria-hidden="true"></span>
+    Ask Chris
+  </summary>
+  <div class="chat-popover">
+    <strong>Ask Chris a question</strong>
+    <p>Live now. Talk to real person Chris. If Chris does not know, Muse might.</p>
+    <a href="https://wa.me/14153357529?text=Hi%20Chris%2C%20question%20from%20ModelTweaking">Chat on WhatsApp →</a>
+  </div>
+</details>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41d44d6abef64201b4d9bd29026b1710"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

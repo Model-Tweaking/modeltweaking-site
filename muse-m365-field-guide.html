@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2FP2TWNP2H');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Muse Enterprise on Microsoft 365: The IT Builder Field Guide to Replacing Point SaaS</title>
+<meta name="description" content="Interactive field guide: Muse Enterprise on Microsoft 365 replacing meeting intelligence & lightweight project tools.">
+<meta property="og:title" content="Muse Enterprise on Microsoft 365 Field Guide">
+<meta property="og:image" content="https://modeltweaking.com/share-m365-field-guide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://modeltweaking.com/share-m365-field-guide.jpg">
+  <link rel="stylesheet" href="styles.css?v=20261224v3">
+<style>
+    /* ==========================================================================
+       Design Tokens & Base Styles (Zero External Dependencies)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+
+      /* Semantic Palette */
+      --blue-ink: #2563EB;
+      --blue-bg: #EFF6FF;
+      --blue-border: #BFDBFE;
+
+      --teal-ink: #0F766E;
+      --teal-bg: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      --amber-ink: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --slate-ink: #334155;
+      --slate-bg: #F1F5F9;
+      --slate-border: #CBD5E1;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       Header & Navigation
+       ========================================================================== */
+    .site-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px 0 24px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+    }
+
+    .title-block {
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-ink);
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
+    .subtitle {
+      margin: 6px 0 0 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border: 1px solid var(--ink-primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-print:hover {
+      background: #1E293B;
+    }
+
+    .btn-print:active {
+      transform: translateY(1px);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+    }
+
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      border-radius: 8px 8px 0 0;
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink-primary);
+      background: var(--slate-bg);
+    }
+
+    .nav-tab.active {
+      color: var(--blue-ink);
+      border-bottom-color: var(--blue-ink);
+      background: var(--blue-bg);
+    }
+
+    /* ==========================================================================
+       Main Container & View Panels
+       ========================================================================== */
+    .main-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 64px 24px;
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       Shared Components
+       ========================================================================== */
+    .thesis-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--ink-primary);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .thesis-box h2 {
+      margin: 0 0 6px 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .thesis-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .legend-slate { background: var(--slate-bg); color: var(--slate-ink); border-color: var(--slate-border); }
+    .legend-blue  { background: var(--blue-bg);  color: var(--blue-ink);  border-color: var(--blue-border); }
+    .legend-teal  { background: var(--teal-bg);  color: var(--teal-ink);  border-color: var(--teal-border); }
+    .legend-amber { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-border); }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       View 1: At-a-Glance Matrix
+       ========================================================================== */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    .category-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .category-header {
+      padding: 18px 22px;
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .category-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .category-header p {
+      margin: 4px 0 0 0;
+      font-size: 12.5px;
+      color: #CBD5E1;
+    }
+
+    .category-body {
+      padding: 18px 20px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .semantic-block {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 1px solid transparent;
+    }
+
+    .block-slate { background: var(--slate-bg); border-color: var(--slate-border); }
+    .block-blue  { background: var(--blue-bg);  border-color: var(--blue-border); }
+    .block-teal  { background: var(--teal-bg);  border-color: var(--teal-border); }
+    .block-amber { background: var(--amber-bg); border-color: var(--amber-border); }
+
+    .block-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .block-slate .block-title { color: var(--slate-ink); }
+    .block-blue .block-title  { color: var(--blue-ink); }
+    .block-teal .block-title  { color: var(--teal-ink); }
+    .block-amber .block-title { color: var(--amber-ink); }
+
+    .semantic-block ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink-primary);
+    }
+
+    .semantic-block li {
+      margin-bottom: 5px;
+    }
+
+    .semantic-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 30-Day Rollout Rhythm Strip */
+    .rhythm-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rhythm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .rhythm-header h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .rhythm-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .rhythm-step {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .rhythm-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .rhythm-step h4 {
+      margin: 0 0 6px 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .rhythm-step p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       View 2: Point-SaaS Playbooks
+       ========================================================================== */
+    .switcher-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .pill-group-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 10px 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .app-pill {
+      appearance: none;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .app-pill:hover {
+      border-color: var(--ink-primary);
+      background: #FFFFFF;
+    }
+
+    .app-pill.active {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    }
+
+    .playbook-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+    }
+
+    .playbook-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .playbook-top h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .playbook-summary {
+      margin: 4px 0 0 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .backbone-strip {
+      background: var(--slate-bg);
+      border: 1px solid var(--slate-border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .backbone-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-ink);
+    }
+
+    .backbone-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .m365-tag {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .prompts-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      margin: 0 0 12px 0;
+    }
+
+    .prompts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .prompt-card {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .prompt-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .prompt-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .prompt-label-blue { color: #93C5FD; }
+    .prompt-label-teal { color: #5EEAD4; }
+
+    .btn-copy {
+      appearance: none;
+      background: #1E293B;
+      color: #E2E8F0;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      background: #334155;
+      color: #FFFFFF;
+    }
+
+    .btn-copy.copied {
+      background: #0F766E;
+      border-color: #14B8A6;
+      color: #FFFFFF;
+    }
+
+    .prompt-code {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #E2E8F0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ==========================================================================
+       View 3: The Connected M365 Loop
+       ========================================================================== */
+    .loop-intro {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--teal-ink);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .loop-intro h2 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .loop-intro p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .pipeline-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .pipeline-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 0 0 14px 0;
+    }
+
+    .pipeline-nodes {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      position: relative;
+    }
+
+    .pipeline-node {
+      appearance: none;
+      text-align: left;
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pipeline-node:hover {
+      border-color: var(--blue-ink);
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .pipeline-node.active {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+    }
+
+    .node-num {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-ink);
+    }
+
+    .pipeline-node.active .node-num {
+      color: #5EEAD4;
+    }
+
+    .node-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .node-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .pipeline-node.active .node-sub {
+      color: #CBD5E1;
+    }
+
+    .inspector-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inspector-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .inspector-header h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .inspector-box {
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      border: 1px solid transparent;
+    }
+
+    .inspector-box h4 {
+      margin: 0 0 6px 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .inspector-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-primary);
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px 36px 24px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .matrix-grid,
+      .switcher-panel,
+      .split-grid,
+      .prompts-grid,
+      .inspector-grid,
+      .rhythm-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline-nodes {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 19px;
+      }
+    }
+
+    /* ==========================================================================
+       Print / Whitepaper PDF Export Styles
+       ========================================================================== */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        font-size: 11pt;
+      }
+
+      .site-header {
+        position: static;
+        border-bottom: 2px solid #0F172A;
+      }
+
+      .btn-print,
+      .nav-tabs,
+      .switcher-panel,
+      .btn-copy,
+      .pipeline-hint {
+        display: none !important;
+      }
+
+      .main-container {
+        padding: 16px 0;
+        max-width: 100%;
+      }
+
+      /* Expand all views cleanly for PDF whitepaper export */
+      .view-panel {
+        display: block !important;
+        margin-bottom: 28px;
+        page-break-inside: avoid;
+      }
+
+      .category-card,
+      .playbook-card,
+      .rhythm-card,
+      .pipeline-wrap,
+      .inspector-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      .prompt-card {
+        background: #F8FAFC !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+
+      .prompt-code {
+        color: #0F172A !important;
+      }
+    }
+  </style>
+<style>
+/* Standard site header on this guide: restore the dark header background from styles.css, which this guide's own white .site-header rule overrides. Scoped to the first header in the body so the guide's own hero header keeps its white design. */
+body > header.site-header:first-of-type { background: var(--ink, #0f172a) !important; }
+</style>
+</head>
+<body>
+<!-- TEMPLATE:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="wordmark" href="index.html" aria-label="ModelTweaking home">Model<span>Tweaking</span></a>
+
+    <nav class="desk-nav" aria-label="Primary navigation">
+      <a href="index.html#enterprise">Enterprise</a>
+      <a href="articles.html">Articles</a>
+      <a href="developers.html">Developers</a>
+      <a href="method.html">Method</a>
+      <details class="desk-more">
+        <summary>More ▾</summary>
+        <div class="desk-more-menu">
+          <a href="index.html#large-business">Large Business</a>
+          <a href="fake-news.html">Fake News</a>
+          <a href="reading.html">Reading</a>
+        </div>
+      </details>
+    </nav>
+
+    <details class="mob-menu">
+      <summary aria-label="Open navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </summary>
+      <nav class="mob-drawer" aria-label="Mobile navigation">
+        <p class="mob-group-label">Primary</p>
+        <a href="index.html#enterprise">Enterprise</a>
+        <a href="articles.html">Articles</a>
+        <a href="developers.html">Developers</a>
+        <a href="method.html">Method</a>
+        <p class="mob-group-label">More</p>
+        <a href="index.html#large-business">Large Business</a>
+        <a href="fake-news.html">Fake News</a>
+        <a href="reading.html">Reading</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<!-- TEMPLATE:HEADER:END -->
+
+  <!-- Top Header Bar -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="title-block">
+          <span class="eyebrow">Technical Field Guide &amp; Architectural Brief</span>
+          <h1>Meta Muse Enterprise on Microsoft 365: The IT Builder Field Guide to Replacing Point SaaS</h1>
+          <p class="subtitle">M365 + Meta Muse Enterprise • Meeting Intelligence &amp; Lightweight PM</p>
+        </div>
+        <button id="printBtn" type="button" class="btn-print">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print / Save Whitepaper PDF
+        </button>
+      </div>
+
+      <!-- 3 Interactive Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="Field Guide Sections">
+        <button type="button" class="nav-tab active" data-view="matrix">1. At-a-Glance Matrix</button>
+        <button type="button" class="nav-tab" data-view="playbooks">2. Point-SaaS Playbooks</button>
+        <button type="button" class="nav-tab" data-view="loop">3. The Connected M365 Loop</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container"><img src="hero-m365-field-guide.jpg" alt="M365 field guide scorecard" style="width:100%;border-radius:16px;margin-bottom:24px">
+
+    <!-- ====================================================================
+         VIEW 1: AT-A-GLANCE MATRIX (DEFAULT)
+         ==================================================================== -->
+    <section id="view-matrix" class="view-panel active">
+      <div class="thesis-box">
+        <h2>The Point-SaaS Rule: Keep M365 as the system of record; use Muse as the interface &amp; workflow engine</h2>
+        <p>
+          Do not try to rebuild a full CRM or ERP like Salesforce, Workday or SAP. Point SaaS tools—specifically Meeting Intelligence (Otter.ai, Fireflies.ai, Fathom) &amp; Lightweight Project Management (Trello, Monday.com, Basecamp)—are mostly thin browser UIs sitting over simple data &amp; repetitive workflows. Because you already own Microsoft 365 (Teams, Outlook, SharePoint, OneDrive, Planner, Power Automate &amp; Microsoft Graph), combining Muse via browser for Day 1 quick wins with Muse Enterprise wired into your M365 backbone makes retiring these point SaaS apps completely doable.
+        </p>
+      </div>
+
+      <!-- Color Legend -->
+      <div class="legend-bar">
+        <span class="legend-pill legend-slate"><span class="dot" style="background: var(--slate-ink);"></span>M365 Backbone You Already Own</span>
+        <span class="legend-pill legend-blue"><span class="dot" style="background: var(--blue-ink);"></span>Muse via Browser (Day 1 Quick Win)</span>
+        <span class="legend-pill legend-teal"><span class="dot" style="background: var(--teal-ink);"></span>Muse Enterprise + M365 Build (Builder Mode)</span>
+        <span class="legend-pill legend-amber"><span class="dot" style="background: var(--amber-ink);"></span>Honest Limits / Where to Stop</span>
+      </div>
+
+      <!-- Two-Column Category Comparison Matrix -->
+      <div class="matrix-grid">
+
+        <!-- Category 1: Meeting Intelligence -->
+        <article class="category-card">
+          <div class="category-header">
+            <h3>Meeting Intelligence</h3>
+            <p>Replacing Otter.ai, Fireflies.ai &amp; Fathom</p>
+          </div>
+          <div class="category-body">
+            <div class="semantic-block block-slate">
+              <div class="block-title">1. M365 Backbone You Already Own</div>
+              <ul>
+                <li><strong>Microsoft Teams</strong> native call recording &amp; VTT transcription.</li>
+                <li><strong>OneDrive / SharePoint</strong> secure transcript storage &amp; retention policies.</li>
+                <li><strong>Outlook</strong> for attendee lists, calendar context &amp; follow-up delivery.</li>
+              </ul>
+            </div>
+
+            <div class="semantic-block block-blue">
+              <div class="block-title">2. Muse via Browser (Day 1 — Zero Code, Quick Wins)</div>
+              <ul>
+                <li>Drop in a Teams transcript or notes for instant executive summaries.</li>
+                <li>Extract decisions, commitments, owners &amp; due dates in seconds.</li>
+                <li>Draft tailored Outlook follow-up emails grouped by attendee.</li>
+              </ul>
+            </div>
+
+            <div class="semantic-block block-teal">
+              <div class="block-title">3. Muse Enterprise Build (Days 2–30 — Builder Mode)</div>
+              <ul>
+                <li>Standardize a reusable summary schema (TL;DR, Decisions, Commitments, Risks).</li>
+                <li>Trigger via Power Automate / Graph when a Teams transcript lands in SharePoint.</li>
+                <li>Auto-push extracted action items straight into your SharePoint List or Planner.</li>
+              </ul>
+            </div>
+
+            <div class="semantic-block block-amber">
+              <div class="block-title">4. Honest Limits (Where to Stop)</div>
+              <ul>
+                <li>Do not build a custom video-clip library with timestamped playback links.</li>
+                <li>Skip custom voice-biometric speaker training; rely on Teams native speaker labels.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Category 2: Lightweight Project Management -->
+        <article class="category-card">
+          <div class="category-header">
+            <h3>Lightweight Project Management</h3>
+            <p>Replacing Trello, Monday.com &amp; Basecamp</p>
+          </div>
+          <div class="category-body">
+            <div class="semantic-block block-slate">
+              <div class="block-title">1. M365 Backbone You Already Own</div>
+              <ul>
+                <li><strong>SharePoint Lists</strong> for structured items, owners, status columns &amp; dates.</li>
+                <li><strong>Microsoft Planner</strong> for lightweight team buckets &amp; basic cards.</li>
+                <li><strong>Teams Channels &amp; Power Automate</strong> for status posts &amp; reminders.</li>
+              </ul>
+            </div>
+
+            <div class="semantic-block block-blue">
+              <div class="block-title">2. Muse via Browser (Day 1 — Zero Code, Quick Wins)</div>
+              <ul>
+                <li>Capture tasks conversationally ("Add launch checklist for Sarah due Friday").</li>
+                <li>Turn messy emails or chat threads into structured task tables.</li>
+                <li>Generate on-demand overdue lists &amp; stakeholder status summaries.</li>
+              </ul>
+            </div>
+
+            <div class="semantic-block block-teal">
+              <div class="block-title">3. Muse Enterprise Build (Days 2–30 — Builder Mode)</div>
+              <ul>
+                <li>Wire Muse to read &amp; update a SharePoint List or Planner board via Graph/connectors.</li>
+                <li>Generate a living HTML status board artifact for visual executive views.</li>
+                <li>Schedule a Monday-morning Teams digest highlighting blockers &amp; slipped dates.</li>
+              </ul>
+            </div>
+
+            <div class="semantic-block block-amber">
+              <div class="block-title">4. Honest Limits (Where to Stop)</div>
+              <ul>
+                <li>Do not rebuild real-time multi-user drag-&-drop Kanban canvases or Gantt dependencies.</li>
+                <li>Keep external guest permissions inside SharePoint/Teams rather than custom auth.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- 30-Day Rollout Rhythm Strip -->
+      <div class="rhythm-card">
+        <div class="rhythm-header">
+          <h3>30-Day Rollout Rhythm (IT Builder Playbook)</h3>
+        </div>
+        <div class="rhythm-steps">
+          <div class="rhythm-step">
+            <span class="rhythm-badge legend-blue">Week 1</span>
+            <h4>Browser-Only Pilot</h4>
+            <p>Run Muse via browser alongside your existing tools. Paste Teams transcripts &amp; test conversational task capture to validate output quality with zero integration work.</p>
+          </div>
+          <div class="rhythm-step">
+            <span class="rhythm-badge legend-teal">Week 2</span>
+            <h4>Wire M365 Storage &amp; Templates</h4>
+            <p>Create one SharePoint List for tasks &amp; lock in your reusable Muse summary template. Connect Power Automate or Graph webhooks so data lives in M365.</p>
+          </div>
+          <div class="rhythm-step">
+            <span class="rhythm-badge legend-slate">Weeks 3–4</span>
+            <h4>Connect Meetings to Tasks &amp; Retire Seats</h4>
+            <p>Close the loop from Teams transcript to SharePoint List to Outlook follow-up. Archive legacy boards &amp; downgrade or cancel redundant point-SaaS seats.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: POINT-SAAS PLAYBOOKS (INTERACTIVE APP SWITCHER)
+         ==================================================================== -->
+    <section id="view-playbooks" class="view-panel">
+      <div class="switcher-panel">
+        <div>
+          <p class="pill-group-label">Meeting Intelligence</p>
+          <div class="pill-row">
+            <button type="button" class="app-pill active" data-app="otter">Otter.ai</button>
+            <button type="button" class="app-pill" data-app="fireflies">Fireflies.ai</button>
+            <button type="button" class="app-pill" data-app="fathom">Fathom</button>
+          </div>
+        </div>
+        <div>
+          <p class="pill-group-label">Lightweight Project Management</p>
+          <div class="pill-row">
+            <button type="button" class="app-pill" data-app="trello">Trello</button>
+            <button type="button" class="app-pill" data-app="monday">Monday.com</button>
+            <button type="button" class="app-pill" data-app="basecamp">Basecamp</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Playbook Brief Container -->
+      <div id="playbookContent" class="playbook-card">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: THE CONNECTED M365 LOOP (INTERACTIVE ARCHITECTURE FLOW)
+         ==================================================================== -->
+    <section id="view-loop" class="view-panel">
+      <div class="loop-intro">
+        <h2>Why Replacing Both Categories Together Wins</h2>
+        <p>
+          When you run separate point SaaS tools, you end up paying for Zapier or manual copy-pasting just to move meeting action items into your project board. With Meta Muse Enterprise sitting directly on Microsoft 365, a Teams call ending automatically feeds your task tracker, drafts the Outlook follow-up &amp; powers your Monday-morning status pulse.
+        </p>
+      </div>
+
+      <!-- 5-Step Interactive Pipeline -->
+      <div class="pipeline-wrap">
+        <p class="pipeline-hint">Click any stage below to inspect the M365 component, Browser-only version, Enterprise build &amp; Builder tip:</p>
+        <div id="pipelineNodes" class="pipeline-nodes">
+          <!-- Rendered by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Detailed Technical Inspector Card -->
+      <div id="pipelineInspector" class="inspector-card">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </section>
+
+  <p style="max-width:1180px;margin:24px auto">That build is exactly where ModelTweaking helps: human directs, AI does legwork, human verifies. <a href="https://modeltweaking.com/#contact">Start with a free one-hour session</a>. ModelTweaking is independent, not affiliated with Meta or Microsoft.</p></main>
+
+  <!-- TEMPLATE:FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-newsletter" aria-label="Newsletter signup">
+      <h2 class="footer-nl-title">The ModelTweaking Letter</h2>
+      <p class="footer-nl-body">Muse for enterprise, deployed with a human quarterback. Practical notes on agents, connectors &amp; governance for business teams.</p>
+      <form class="nl-form" action="https://yankee-cs.beehiiv.com/subscribe" method="get" target="_blank">
+        <input type="email" name="email" required placeholder="Your email" aria-label="Email address">
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+      <p class="fine">Prefer a subscribe page? <a href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a></p>
+    </div>
+    <p class="footer-nav"><a href="index.html#enterprise">Enterprise</a> · <a href="index.html#large-business">Large Business</a> · <a href="articles.html">Articles</a> · <a href="developers.html">Developers</a> · <a href="fake-news.html">Fake News</a> · <a href="reading.html">Reading</a> · <a href="method.html">Method</a> · <a href="methodology.html">Methodology</a> · <a href="index.html#contact">Ask Chris</a></p>
+    <p>© 2026 ModelTweaking</p>
+    <p class="fine">Private AI sprint for experienced professionals. Small business AI sprint for owner-led teams. Human directs, AI does the legwork, human verifies.</p>
+    <p class="fine">Reach us at <a href="mailto:chrisluckey@muse.ai">chrisluckey@muse.ai</a> · <a href="tel:+14153357529">(415) 335-7529</a></p>
+  </div>
+</footer>
+<!-- TEMPLATE:FOOTER:END -->
+
+  <script>
+    /* ========================================================================
+       Data: Point-SaaS Playbooks (6 Tools)
+       ======================================================================== */
+    const playbooks = {
+      otter: {
+        name: 'Otter.ai',
+        category: 'Meeting Intelligence',
+        replacing: 'Live Transcripts, Highlights, Speaker Summaries & Action Item Lists',
+        backbone: ['Microsoft Teams Transcription', 'OneDrive / SharePoint Transcripts Folder', 'Outlook'],
+        browserWins: [
+          'Paste a Teams VTT transcript or meeting notes to generate a structured summary & key highlights.',
+          'Extract every explicit commitment with owner & target date in a clean bullet list.',
+          'Ask ad-hoc Q&A over a long transcript ("What did Finance say about Q3 scope?").',
+          'Draft a ready-to-send Outlook recap email tailored to meeting attendees.'
+        ],
+        enterpriseBuilds: [
+          'Build a reusable Muse summary template enforcing consistent sections across all teams.',
+          'Use Power Automate to watch the SharePoint Recordings/Transcripts folder & trigger Muse automatically.',
+          'Write extracted highlights & action items into a central SharePoint Wiki or List for searchability.',
+          'Enforce M365 sensitivity labels so internal transcripts never leave your tenant boundary.'
+        ],
+        promptDay1: 'Read the attached Teams meeting transcript. Return: (1) a 4-bullet executive summary, (2) key highlights grouped by topic, (3) a table of commitments with Owner & Due Date, (4) a concise Outlook follow-up email ready to send to attendees.',
+        promptEnterprise: 'Create a reusable Meeting Intelligence workflow template for Microsoft 365. Whenever a new Teams .vtt transcript is provided, parse speaker turns into: Decisions, Commitments (Owner, Due Date, Priority) & Open Risks. Output both a Markdown summary for SharePoint & a JSON payload formatted for our Power Automate SharePoint List connector.',
+        whereToStop: 'Do not try to rebuild live real-time caption scrolling inside a custom web UI or custom voice-print training. Let Microsoft Teams handle live transcription & speaker attribution natively.'
+      },
+      fireflies: {
+        name: 'Fireflies.ai',
+        category: 'Meeting Intelligence',
+        replacing: 'Automated Call Bot, Topic Trackers, Follow-Up Automations & CRM/Task Push',
+        backbone: ['Microsoft Teams Native Recording', 'Power Automate', 'Microsoft Graph', 'SharePoint Lists'],
+        browserWins: [
+          'Analyze any transcript for custom topic trackers (e.g., pricing objections, security questions, timeline risks).',
+          'Generate role-specific follow-up emails for internal leads vs. external stakeholders.',
+          'Turn a 45-minute call into a 5-line Slack/Teams channel update in seconds.'
+        ],
+        enterpriseBuilds: [
+          'Eliminate the awkward third-party bot joining calls by triggering off Teams native post-call webhooks via Graph.',
+          'Wire Power Automate to route Muse-extracted action items directly into Planner or SharePoint Lists.',
+          'Build a reusable "Topic Tracker" prompt library so every sales or IT call flags compliance or architecture blockers automatically.',
+          'Log structured call notes into a SharePoint List indexed by account or project name.'
+        ],
+        promptDay1: 'Scan this Teams transcript for three topic trackers: (1) Security/Compliance questions, (2) Scope changes, (3) Unassigned action items. List each finding with the speaker name & draft a follow-up message for our Teams channel.',
+        promptEnterprise: 'Build a standardized post-call automation schema for our M365 tenant. Given a Teams transcript & attendee list, output: (1) structured JSON with topic_flags, decisions & action_items for Power Automate, (2) an Outlook draft email per owner containing only their assigned deliverables.',
+        whereToStop: 'Do not build a full conversation-intelligence analytics warehouse (talk-to-listen ratios, sentiment dashboards across 500 reps). Keep it focused on post-call extraction & workflow routing.'
+      },
+      fathom: {
+        name: 'Fathom',
+        category: 'Meeting Intelligence',
+        replacing: 'Instant Post-Call Summaries, Highlighted Moments & Quick Action-Item Sync',
+        backbone: ['Microsoft Teams Recording & Transcript', 'Outlook', 'OneDrive'],
+        browserWins: [
+          'Produce clean, scannable post-call summaries immediately after copying the Teams transcript.',
+          'Pull out exact verbatim quotes for key decisions so nothing gets lost in translation.',
+          'Draft a crisp 60-second follow-up email with bulleted next steps.'
+        ],
+        enterpriseBuilds: [
+          'Configure a one-click Muse Enterprise artifact that formats Teams transcripts into your exact executive brief layout.',
+          'Connect OneDrive/SharePoint transcript storage so summaries auto-save next to the meeting recording.',
+          'Auto-sync extracted next steps into the attendee\'s Microsoft To Do or team SharePoint List.'
+        ],
+        promptDay1: 'Summarize this Teams call in Fathom style: (1) 2-sentence Purpose, (2) Key Takeaways with 1–2 verbatim quotes, (3) Next Steps grouped by Owner. Keep the entire output under 250 words.',
+        promptEnterprise: 'Create a reusable Post-Call Brief generator for M365. Accept a Teams transcript, map each commitment to an owner from the attendee header & output a clean HTML summary block suitable for posting directly into a Teams channel or Outlook email.',
+        whereToStop: 'Do not attempt to build shareable trimmed video clips with timestamped web players. If someone needs to watch a moment, link directly to the native Teams recording in SharePoint.'
+      },
+      trello: {
+        name: 'Trello',
+        category: 'Lightweight Project Management',
+        replacing: 'Boards, Lists, Cards, Checklists & Simple Status Moves',
+        backbone: ['SharePoint Lists', 'Microsoft Planner', 'Teams Channel Tabs'],
+        browserWins: [
+          'Tell Muse conversationally to add, reprioritize or close tasks without clicking through cards.',
+          'Paste a messy email chain & have Muse convert it into clean card titles, checklists & owners.',
+          'Ask "What is stuck in In Progress?" to get an instant plain-English board digest.'
+        ],
+        enterpriseBuilds: [
+          'Store all cards as rows in a SharePoint List (Title, Column/Stage, Owner, Due Date, Checklist Notes).',
+          'Have Muse generate & refresh a clean, single-file HTML Kanban board artifact when stakeholders want a visual view.',
+          'Use Power Automate to move cards or post Teams alerts when a due date approaches.'
+        ],
+        promptDay1: 'Turn these messy project notes into a clean Trello-style task table with columns: Card Title, Stage (Backlog / Doing / Review / Done), Owner, Due Date & Sub-Checklist items.',
+        promptEnterprise: 'Design a SharePoint List schema & Muse Enterprise prompt workflow to replace our team Trello board. Include exact column types (Choice for Stage, Person for Owner, Date for Due) & a reusable prompt that takes natural-language updates & outputs structured row updates.',
+        whereToStop: 'Do not rebuild a real-time multiplayer drag-&-drop canvas with custom Power-Ups. If a team insists on dragging cards manually, point them to Microsoft Planner directly.'
+      },
+      monday: {
+        name: 'Monday.com',
+        category: 'Lightweight Project Management',
+        replacing: 'Items, Status Columns, Owner Assignments, Deadlines & Rollup Status Reports',
+        backbone: ['SharePoint Lists', 'Microsoft Graph', 'Power Automate', 'Teams'],
+        browserWins: [
+          'Convert project specs or meeting notes into structured item tables with Status, Priority & Timeline columns.',
+          'Generate executive weekly rollup reports across multiple projects in seconds.',
+          'Flag overdue items & draft polite owner check-in messages automatically.'
+        ],
+        enterpriseBuilds: [
+          'Back your tracker with a SharePoint List using color-coded Choice columns for Status (Not Started, Working, Stuck, Done).',
+          'Build a Muse Enterprise scheduled workflow that reads the List via Graph/Power Automate & posts a Monday-morning status table in Teams.',
+          'Create a conversational intake prompt so employees update item statuses via chat instead of logging into a separate portal.'
+        ],
+        promptDay1: 'Review this project status table. Group all items by Owner, highlight anything marked Stuck or past due & draft a crisp executive status update suitable for our Monday morning Teams post.',
+        promptEnterprise: 'Create an M365 SharePoint List architecture & Muse Enterprise reporting prompt that replaces our Monday.com workboard. Define the List columns, a Power Automate weekly trigger & a Muse prompt that outputs a color-coded HTML status digest for Teams.',
+        whereToStop: 'Do not try to rebuild complex cross-board formula engines, resource capacity heatmaps or custom client portals. Keep it to structured item tracking & automated status reporting.'
+      },
+      basecamp: {
+        name: 'Basecamp',
+        category: 'Lightweight Project Management',
+        replacing: 'To-Do Lists, Automatic Check-Ins, Project Message Boards & Weekly Digests',
+        backbone: ['Microsoft Teams Channels', 'SharePoint Lists & Pages', 'Power Automate'],
+        browserWins: [
+          'Summarize a week of noisy Teams channel messages into a calm, Basecamp-style project digest.',
+          'Maintain clean To-Do lists with owners & due dates through natural conversation.',
+          'Draft weekly "What did you work on?" check-in summaries from raw team updates.'
+        ],
+        enterpriseBuilds: [
+          'Use a Teams Channel as the Message Board & a SharePoint List as the To-Do engine.',
+          'Set up a scheduled Power Automate flow every Friday afternoon to gather team check-in replies & pass them to Muse for a single clean digest.',
+          'Publish the weekly Muse digest to a SharePoint Page so leadership has one calm place to read progress.'
+        ],
+        promptDay1: 'Take these raw team updates from our Teams channel & compile a calm, Basecamp-style weekly check-in digest: (1) Shipped This Week, (2) Up Next, (3) Blockers Needing Decisions.',
+        promptEnterprise: 'Design an automated Basecamp-style Weekly Check-In loop on M365. Outline the Power Automate schedule that collects Friday updates in Teams, the Muse Enterprise prompt that synthesizes them into a clean digest & the SharePoint Page output format.',
+        whereToStop: 'Do not build a custom Hill Chart visualizer or a separate external client extranet from scratch. Use native Teams guest access or SharePoint external sharing when clients need visibility.'
+      }
+    };
+
+    /* ========================================================================
+       Data: 5-Step Connected M365 Loop
+       ======================================================================== */
+    const pipelineSteps = [
+      {
+        id: 1,
+        title: 'Teams Call Ends',
+        sub: 'Native VTT transcript saved to OneDrive / SharePoint',
+        m365: 'Microsoft Teams Native Transcription + OneDrive / SharePoint Document Library',
+        browser: 'Download or copy the .vtt transcript directly from the Teams meeting recap tab after the call wraps.',
+        enterprise: 'Power Automate or Microsoft Graph subscription detects a new transcript file in the designated SharePoint folder & fires automatically—no third-party bot joins the call.',
+        tip: 'Enable "Allow transcription" in your Teams Meeting Policy so transcripts land in predictable SharePoint/OneDrive paths with M365 retention intact.'
+      },
+      {
+        id: 2,
+        title: 'Muse Extracts Signal',
+        sub: 'Parses Decisions, Commitments, Owners & Deadlines',
+        m365: 'Meta Muse Enterprise Reasoning Engine + Standard Summary Schema',
+        browser: 'Paste the transcript into Muse with your Day 1 prompt to extract a clean table of decisions, owners & due dates.',
+        enterprise: 'Muse Enterprise runs your locked-in extraction prompt against the transcript & outputs structured JSON alongside a human-readable Markdown brief.',
+        tip: 'Keep the extraction schema strict (Owner, Deliverable, Due Date, Status) so downstream M365 connectors never choke on inconsistent formatting.'
+      },
+      {
+        id: 3,
+        title: 'Auto-Updates Tracker',
+        sub: 'Writes items to SharePoint List / Planner or HTML board',
+        m365: 'SharePoint Lists / Microsoft Planner + Power Automate / Graph API',
+        browser: 'Copy the extracted task rows into your SharePoint List or ask Muse to update your living HTML project board artifact.',
+        enterprise: 'Power Automate parses Muse\'s JSON output & creates or updates rows in your SharePoint List / Planner board automatically, eliminating Zapier completely.',
+        tip: 'Use a single SharePoint List as the system of record—Muse can both write to it & render clean visual HTML snapshots whenever leadership wants a board view.'
+      },
+      {
+        id: 4,
+        title: 'Drafts Follow-Up',
+        sub: 'Ready-to-send Outlook email with per-owner action items',
+        m365: 'Microsoft Outlook + Microsoft Graph Mail Drafts API',
+        browser: 'Copy Muse\'s generated follow-up email directly into Outlook, review in 15 seconds & hit Send.',
+        enterprise: 'Muse Enterprise pushes a pre-addressed draft directly into the meeting organizer\'s Outlook Drafts folder via Graph so a human still approves before sending.',
+        tip: 'Always land external follow-ups in Outlook Drafts rather than auto-sending—it gives you 95% of the time savings with zero hallucination risk.'
+      },
+      {
+        id: 5,
+        title: 'Weekly Status Pulse',
+        sub: 'Monday-morning Teams briefing flagging overdue items',
+        m365: 'Microsoft Teams Channel + Power Automate Recurrence Trigger',
+        browser: 'On Monday morning, paste your SharePoint List export into Muse & ask for a 5-bullet executive status pulse.',
+        enterprise: 'A scheduled Monday 8:00 AM Power Automate flow reads open SharePoint List items, feeds them to Muse Enterprise & posts a clean status card directly into your Teams channel.',
+        tip: 'Include a "Needs Decision" section at the top of the Monday pulse—that single block is what makes teams stop missing Monday.com or Basecamp.'
+      }
+    ];
+
+    /* ========================================================================
+       Clipboard Helper (iFrame-safe using execCommand with fallback)
+       ======================================================================== */
+    function copyTextToClipboard(text, btnElement) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      let success = false;
+      try {
+        success = document.execCommand('copy');
+      } catch (err) {
+        success = false;
+      }
+      document.body.removeChild(textarea);
+
+      if (success && btnElement) {
+        const originalText = btnElement.textContent;
+        btnElement.textContent = 'Copied!';
+        btnElement.classList.add('copied');
+        setTimeout(() => {
+          btnElement.textContent = originalText;
+          btnElement.classList.remove('copied');
+        }, 1800);
+      }
+    }
+
+    /* ========================================================================
+       Render View 2: Selected Playbook
+       ======================================================================== */
+    function renderPlaybook(appKey) {
+      const data = playbooks[appKey];
+      if (!data) return;
+
+      const container = document.getElementById('playbookContent');
+      container.innerHTML = `
+        <div class="playbook-top">
+          <div>
+            <h2>${data.name}</h2>
+            <p class="playbook-summary"><strong>What you are actually replacing:</strong> ${data.replacing}</p>
+          </div>
+          <span class="legend-pill legend-slate">${data.category}</span>
+        </div>
+
+        <div class="backbone-strip">
+          <span class="backbone-label">Your M365 Backbone:</span>
+          <div class="backbone-tags">
+            ${data.backbone.map(item => `<span class="m365-tag">${item}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="semantic-block block-blue">
+            <div class="block-title">Muse via Browser (Day 1 — Easy &amp; Quick)</div>
+            <ul>
+              ${data.browserWins.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="semantic-block block-teal">
+            <div class="block-title">Build with Muse Enterprise (Days 2–30 — Builder Scope)</div>
+            <ul>
+              ${data.enterpriseBuilds.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <p class="prompts-section-title">Starter Prompts (Click to Copy)</p>
+        <div class="prompts-grid">
+          <div class="prompt-card">
+            <div class="prompt-card-header">
+              <span class="prompt-label prompt-label-blue">Prompt A: Day 1 Browser Prompt</span>
+              <button type="button" class="btn-copy" data-copy-type="day1">Copy Prompt</button>
+            </div>
+            <pre class="prompt-code">${data.promptDay1}</pre>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-card-header">
+              <span class="prompt-label prompt-label-teal">Prompt B: Enterprise Build-Once Prompt</span>
+              <button type="button" class="btn-copy" data-copy-type="enterprise">Copy Prompt</button>
+            </div>
+            <pre class="prompt-code">${data.promptEnterprise}</pre>
+          </div>
+        </div>
+
+        <div class="semantic-block block-amber">
+          <div class="block-title">Where to Stop (Don't Overbuild)</div>
+          <p style="margin: 0; font-size: 13.5px; color: var(--ink-primary);">${data.whereToStop}</p>
+        </div>
+      `;
+
+      // Attach Copy Button Listeners
+      const copyButtons = container.querySelectorAll('.btn-copy');
+      copyButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-copy-type');
+          const textToCopy = type === 'day1' ? data.promptDay1 : data.promptEnterprise;
+          copyTextToClipboard(textToCopy, btn);
+        });
+      });
+    }
+
+    /* ========================================================================
+       Render View 3: Connected M365 Loop
+       ======================================================================== */
+    let activeStepId = 1;
+
+    function renderPipeline() {
+      const nodesContainer = document.getElementById('pipelineNodes');
+      nodesContainer.innerHTML = pipelineSteps.map(step => `
+        <button type="button" class="pipeline-node ${step.id === activeStepId ? 'active' : ''}" data-step-id="${step.id}">
+          <span class="node-num">Step 0${step.id}</span>
+          <span class="node-title">${step.title}</span>
+          <span class="node-sub">${step.sub}</span>
+        </button>
+      `).join('');
+
+      nodesContainer.querySelectorAll('.pipeline-node').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeStepId = parseInt(btn.getAttribute('data-step-id'), 10);
+          renderPipeline();
+        });
+      });
+
+      const current = pipelineSteps.find(s => s.id === activeStepId) || pipelineSteps[0];
+      const inspector = document.getElementById('pipelineInspector');
+      inspector.innerHTML = `
+        <div class="inspector-header">
+          <h3>Step 0${current.id}: ${current.title}</h3>
+          <span class="legend-pill legend-teal">Connected M365 Architecture</span>
+        </div>
+        <div class="inspector-grid">
+          <div class="inspector-box block-slate">
+            <h4 style="color: var(--slate-ink);">M365 Component</h4>
+            <p>${current.m365}</p>
+          </div>
+          <div class="inspector-box block-blue">
+            <h4 style="color: var(--blue-ink);">Browser-Only Version (Manual Trigger)</h4>
+            <p>${current.browser}</p>
+          </div>
+          <div class="inspector-box block-teal">
+            <h4 style="color: var(--teal-ink);">Enterprise Build Version (Automated)</h4>
+            <p>${current.enterprise}</p>
+          </div>
+          <div class="inspector-box block-amber">
+            <h4 style="color: var(--amber-ink);">Builder Tip</h4>
+            <p>${current.tip}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       Navigation Tabs & Print Setup
+       ======================================================================== */
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-view');
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('view-' + target).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.app-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const appKey = pill.getAttribute('data-app');
+        document.querySelectorAll('.app-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        renderPlaybook(appKey);
+      });
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Initial Render
+    renderPlaybook('otter');
+    renderPipeline();
+  </script>
+</body>
+</html>

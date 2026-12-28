@@ -1,0 +1,21 @@
+# ModelTweaking
+
+> Muse for Enterprise and large business first: help for large teams rolling out Muse agents - governance, read-only limits, human verification. Human directs, AI does legwork, human verifies.
+
+## Enterprise first
+
+- [Enterprise](https://modeltweaking.com/#enterprise): Muse for Enterprise, deployed with a human quarterback
+- [Large Business](https://modeltweaking.com/#large-business): roll Muse out team by team
+- [Enterprise transition guide](https://modeltweaking.com/muse-enterprise-transition.html)
+- [Meta enterprise platform](https://modeltweaking.com/meta-enterprise-platform.html)
+- [How Muse uses Salesforce](https://modeltweaking.com/muse-uses-salesforce.html)
+
+## Also on ModelTweaking
+
+- [Method](https://modeltweaking.com/method.html)
+- [Articles](https://modeltweaking.com/#articles)
+- [Ask Chris / contact](https://modeltweaking.com/#contact)
+- [Other ways to work with us](https://modeltweaking.com/#other-ways): Small Business Sprint and private individual sprint
+- [Small Business Sprint](https://modeltweaking.com/small-business.html)
+- [Enterprise whitepaper](https://modeltweaking.com/ModelTweaking-Whitepaper-Enterprise.pdf)
+- [Small Business whitepaper](https://modeltweaking.com/ModelTweaking-Whitepaper-Small-Business.pdf)

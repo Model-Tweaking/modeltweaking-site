@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2FP2TWNP2H');
+    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fake News | ModelTweaking</title>
+<meta name="description" content="Fake News is a running list. Each entry names a publication piece, the big company it favors, the advertiser check &amp; our take.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ModelTweaking">
+<meta property="og:title" content="Fake News | ModelTweaking">
+<meta property="og:description" content="Fake News is a running list. Each entry names a publication piece, the big company it favors, the advertiser check &amp; our take.">
+<meta property="og:image" content="https://modeltweaking.com/hero-fake-news-email-assistant.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://modeltweaking.com/share-whitepapers.jpg">
+<link rel="stylesheet" href="styles.css?v=20261224v3">
+<style>
+/* ---------- Fake News Page Scoped Refresh (Mobile-First) ---------- */
+.fn-hero {
+  background: linear-gradient(160deg, var(--ink) 0%, #1b2133 100%);
+  color: #fff;
+  padding: 40px 0 36px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.fn-hero-inner {
+  max-width: 920px;
+}
+.fn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c8baff;
+  background: rgba(108, 75, 244, 0.18);
+  border: 1px solid rgba(108, 75, 244, 0.42);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.fn-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.fn-hero .fn-lede {
+  margin: 0 0 18px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #d7dceb;
+  max-width: 68ch;
+}
+.fn-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fn-stat {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e9ecf5;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.fn-main {
+  background: var(--mist);
+  padding: 28px 0 56px;
+}
+.fn-container {
+  max-width: 920px;
+}
+.fn-intro-note {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.fn-intro-note p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--slate-text);
+}
+.fn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.fn-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.fn-card.fn-latest {
+  border-color: rgba(108, 75, 244, 0.45);
+  border-top: 3px solid var(--accent);
+}
+.fn-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.fn-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.fn-entry-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+.fn-entry-tag.is-new {
+  background: var(--accent);
+  color: #fff;
+}
+.fn-company-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--mist);
+  border: 1px solid var(--line);
+  color: var(--slate);
+}
+.fn-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.fn-card-title {
+  margin: 0 0 14px;
+  font-size: clamp(1.2rem, 3vw, 1.4rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.fn-card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.fn-card-title a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fn-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.fn-meta-box {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.fn-meta-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.fn-meta-value {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--slate-text);
+}
+.fn-meta-value a {
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+.fn-take {
+  background: var(--accent-soft);
+  border: 1px solid rgba(108, 75, 244, 0.22);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.fn-take-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  margin-bottom: 6px;
+}
+.fn-take blockquote {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.fn-take p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--slate-text);
+}
+.fn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.fn-source-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.fn-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.fn-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+.fn-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.fn-btn.primary:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #fff;
+}
+@media (min-width: 700px) {
+  .fn-hero { padding: 52px 0 44px; }
+  .fn-main { padding: 36px 0 68px; }
+  .fn-card { padding: 26px 28px; }
+  .fn-meta-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+}
+</style>
+<link rel="canonical" href="https://modeltweaking.com/fake-news.html">
+</head>
+<body>
+<!-- TEMPLATE:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="wordmark" href="/" aria-label="ModelTweaking home">Model<span>Tweaking</span></a>
+
+    <nav class="desk-nav" aria-label="Primary navigation">
+      <a href="/#enterprise">Enterprise</a>
+      <a href="articles.html">Articles</a>
+      <a href="developers.html">Developers</a>
+      <a href="method.html">Method</a>
+      <details class="desk-more">
+        <summary>More ▾</summary>
+        <div class="desk-more-menu">
+          <a href="/#large-business">Large Business</a>
+          <a href="fake-news.html">Fake News</a>
+          <a href="reading.html">Reading</a>
+          <a href="pricing.html">Pricing</a>
+        </div>
+      </details>
+    </nav>
+
+    <details class="mob-menu">
+      <summary aria-label="Open navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </summary>
+      <nav class="mob-drawer" aria-label="Mobile navigation">
+        <p class="mob-group-label">Primary</p>
+        <a href="/#enterprise">Enterprise</a>
+        <a href="articles.html">Articles</a>
+        <a href="developers.html">Developers</a>
+        <a href="method.html">Method</a>
+        <p class="mob-group-label">More</p>
+        <a href="/#large-business">Large Business</a>
+        <a href="fake-news.html">Fake News</a>
+        <a href="reading.html">Reading</a>
+        <a href="pricing.html">Pricing</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<!-- TEMPLATE:HEADER:END -->
+<main>
+  <section class="fn-hero">
+    <div class="wrap">
+      <div class="fn-hero-inner">
+        <span class="fn-eyebrow">Running Log</span>
+        <h1>Fake News</h1>
+        <p class="fn-lede">Fake News is a running list. Each entry names a publication piece, the big company it favors, the advertiser check for that company in that publication &amp; our take. Future entries will follow the same pattern.</p>
+        <div class="fn-stats">
+          <span class="fn-stat">4 entries logged</span>
+          <span class="fn-stat">Latest: Dec 27, 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fn-main">
+    <div class="wrap fn-container">
+      <div class="fn-intro-note">
+        <p>Publications our audience reads show a clear pattern: coverage downplays the role Muse will have running on the OS. The shift is simple to state: you will not need Word anymore, you will not need Excel anymore. Muse will do the work inside the system. We flag the pattern so readers can weigh the coverage with full context. We are not trying to do anything evil. We are just trying to educate.</p>
+      </div>
+
+      <div class="fn-list">
+        <article class="fn-card fn-latest" id="entry-4">
+          <div class="fn-card-top">
+            <div class="fn-badges">
+              <span class="fn-entry-tag is-new">Entry 4 · New</span>
+              <span class="fn-company-tag">Microsoft</span>
+            </div>
+            <time class="fn-date" datetime="2026-12-27">Dec 27, 2026</time>
+          </div>
+
+          <h2 class="fn-card-title">
+            <a href="https://x.com/PCMag" target="_blank" rel="noopener">PCMag on X</a>
+          </h2>
+
+          <div class="fn-meta-grid">
+            <div class="fn-meta-box">
+              <span class="fn-meta-label">Publication &amp; Piece</span>
+              <p class="fn-meta-value">
+                <a href="https://x.com/PCMag" target="_blank" rel="noopener">PCMag</a> on X · Dec 27, 2026<br>
+                PCMag amplifies a Microsoft-friendly take on X, coverage that lines up neatly with its biggest advertiser.
+              </p>
+            </div>
+            <div class="fn-meta-box">
+              <span class="fn-meta-label">Advertiser Check</span>
+              <p class="fn-meta-value">Microsoft has been advertising in PCMag for over 20 years, per the note on the original post. The coverage &amp; the ad money have pointed the same direction for two decades.</p>
+            </div>
+          </div>
+
+          <div class="fn-take">
+            <span class="fn-take-label">Our Take</span>
+            <blockquote>And how long do you think Microsoft has been advertising in this publication over 20 years easily?</blockquote>
+            <p>When a publication's coverage keeps flattering its longest-running advertiser, readers deserve the advertiser check next to the headline.</p>
+          </div>
+
+          <div class="fn-actions">
+            <p class="fn-source-note">Source: LinkedIn post by Chris Jones · Dec 27, 2026</p>
+            <div class="fn-links">
+              <a class="fn-btn" href="https://x.com/PCMag" target="_blank" rel="noopener">Read PCMag on X</a>
+              <a class="fn-btn primary" href="https://lnkd.in/p/gRrjwnSQ" target="_blank" rel="noopener">Original LinkedIn post</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="fn-card" id="entry-3">
+          <div class="fn-card-top">
+            <div class="fn-badges">
+              <span class="fn-entry-tag">Entry 3</span>
+              <span class="fn-company-tag">Meta &amp; Privacy</span>
+            </div>
+            <time class="fn-date" datetime="2026-12-25">Dec 25, 2026</time>
+          </div>
+
+          <h2 class="fn-card-title">
+            <a href="https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html" target="_blank" rel="noopener">Meta Spies on Muse Conversations</a>
+          </h2>
+
+          <div class="fn-meta-grid">
+            <div class="fn-meta-box">
+              <span class="fn-meta-label">Publication &amp; Piece</span>
+              <p class="fn-meta-value">
+                <a href="https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html" target="_blank" rel="noopener">Schneier on Security</a> · Dec 21, 2026<br>
+                Frames Meta's optional Interests connector as Meta "spying" on Muse conversations to target ads.
+              </p>
+            </div>
+            <div class="fn-meta-box">
+              <span class="fn-meta-label">Context Note</span>
+              <p class="fn-meta-value">No advertiser check claimed in this post. Per the post's own quote, Interests is an optional connector that excludes highly personal info, lets users view &amp; edit summaries in Muse Settings &amp; is default off for existing users (default on for new users).</p>
+            </div>
+          </div>
+
+          <div class="fn-take">
+            <span class="fn-take-label">Our Take</span>
+            <blockquote>Very misleading. Meta is actually doing the opposite — it's NOT handing every Muse conversation to advertisers &amp; Bruce Schneier, a Harvard academic &amp; longtime privacy critic, seems to have an axe to grind when it comes to AI.</blockquote>
+            <p>The headline claims spying even though the quoted feature is a scoped, editable Interests summary rather than raw Muse chats handed directly to advertisers.</p>
+          </div>
+
+          <div class="fn-actions">
+            <p class="fn-source-note">Source: LinkedIn post by Chris Jones · Dec 25, 2026</p>
+            <div class="fn-links">
+              <a class="fn-btn" href="https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html" target="_blank" rel="noopener">Read Schneier post</a>
+              <a class="fn-btn primary" href="https://www.linkedin.com/posts/chrisejones_meta-spies-on-muse-conversations-schneier-activity-7542200755470966784-ZLzM" target="_blank" rel="noopener">Original LinkedIn post</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="fn-card" id="entry-2">
+          <div class="fn-card-top">
+            <div class="fn-badges">
+              <span class="fn-entry-tag">Entry 2</span>
+              <span class="fn-company-tag">Meta &amp; KeyBanc</span>
+            </div>
+            <time class="fn-date" datetime="2026-12-25">Dec 25, 2026</time>
+          </div>
+
+          <h2 class="fn-card-title">
+            <a href="https://en.oninvest.com/article/muse-could-end-up-costing-meta-more-than-the-market-expects-why-does-keybanc-see-this-as-a-positive" target="_blank" rel="noopener">Muse could end up costing Meta more than the market expects. Why does KeyBanc see this as a positive?</a>
+          </h2>
+
+          <div class="fn-meta-grid">
+            <div class="fn-meta-box">
+              <span class="fn-meta-label">Publication &amp; Piece</span>
+              <p class="fn-meta-value">
+                <a href="https://en.oninvest.com/article/muse-could-end-up-costing-meta-more-than-the-market-expects-why-does-keybanc-see-this-as-a-positive" target="_blank" rel="noopener">Oninvest</a> (citing Barron's) · By Ivan Lapshin<br>
+                KeyBanc Capital Markets trimmed Meta's target from $905 to $880 while keeping an Overweight rating (~20% upside from the Dec 22 close of $732).
+              </p>
+            </div>
+            <div class="fn-meta-box">
+              <span class="fn-meta-label">Context Note</span>
+              <p class="fn-meta-value">No advertiser check claimed in this post. Even KeyBanc notes rising Muse token costs (est. ~7x) &amp; $229B FY2027 expenses reflect growing habit formation &amp; switching costs, calling it a positive sign of Muse's progress.</p>
+            </div>
+          </div>
+
+          <div class="fn-take">
+            <span class="fn-take-label">Our Take</span>
+            <blockquote>KeyBank thinks Muse will "cost more to run". Fake news. They want you to be scared.</blockquote>
+            <p>Framing heavy agent usage as a scary cost problem misses the adoption story right inside the analyst note itself.</p>
+          </div>
+
+          <div class="fn-actions">
+            <p class="fn-source-note">Source: LinkedIn post by Chris Jones · Dec 25, 2026</p>
+            <div class="fn-links">
+              <a class="fn-btn" href="https://en.oninvest.com/article/muse-could-end-up-costing-meta-more-than-the-market-expects-why-does-keybanc-see-this-as-a-positive" target="_blank" rel="noopener">Read Oninvest piece</a>
+              <a class="fn-btn primary" href="https://www.linkedin.com/posts/chrisejones_keybank-thinks-muse-will-cost-more-to-run-activity-7542196399019405312-I_Nw" target="_blank" rel="noopener">Original LinkedIn post</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="fn-card" id="entry-1">
+          <div class="fn-card-top">
+            <div class="fn-badges">
+              <span class="fn-entry-tag">Entry 1</span>
+              <span class="fn-company-tag">Microsoft</span>
+            </div>
+            <time class="fn-date" datetime="2026-12-24">Dec 24, 2026</time>
+          </div>
+
+          <h2 class="fn-card-title">
+            <a href="fake-news-email-assistant.html">Local AI email assistant</a>
+          </h2>
+
+          <div class="fn-meta-grid">
+            <div class="fn-meta-box">
+              <span class="fn-meta-label">Publication &amp; Piece</span>
+              <p class="fn-meta-value">
+                <a href="https://www.infoworld.com/article/4058698/make-your-own-email-assistant-with-local-ai-and-code.html" target="_blank" rel="noopener">InfoWorld</a><br>
+                <a href="fake-news-email-assistant.html">Local AI email assistant</a>
+              </p>
+            </div>
+            <div class="fn-meta-box">
+              <span class="fn-meta-label">Advertiser Note</span>
+              <p class="fn-meta-value">Chris Jones notes Microsoft is the largest advertiser in the publication.</p>
+            </div>
+          </div>
+
+          <div class="fn-take">
+            <span class="fn-take-label">Our Take</span>
+            <p>Coverage downplays the role Muse will have running on the OS. You will not need Word anymore. You will not need Excel anymore.</p>
+          </div>
+
+          <div class="fn-actions">
+            <p class="fn-source-note">Source: LinkedIn post by Chris Jones · Dec 24, 2026</p>
+            <div class="fn-links">
+              <a class="fn-btn" href="https://www.linkedin.com/posts/chrisejones_make-your-own-email-assistant-with-local-activity-7541813419558203392-FzsP" target="_blank" rel="noopener">Original LinkedIn post</a>
+              <a class="fn-btn primary" href="fake-news-email-assistant.html">Full take</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- TEMPLATE:FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-newsletter" aria-label="Newsletter signup">
+      <h2 class="footer-nl-title">The ModelTweaking Letter</h2>
+      <p class="footer-nl-body">Your existing platforms + AI agents, actually working together. Built for 5 to 75 person companies running Microsoft 365 or Google Workspace: practical playbooks, real business spotlights, BS-checked industry news &amp; training so you do more with what you already pay for.</p>
+      <form class="nl-form" action="https://yankee-cs.beehiiv.com/subscribe" method="get" target="_blank">
+        <input type="email" name="email" required placeholder="Your email" aria-label="Email address">
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+      <p class="footer-nl-expect">One practical email a week. No spam, unsubscribe anytime.</p>
+      <p class="fine">Prefer a subscribe page? <a href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a></p>
+    </div>
+    <p class="footer-nav"><a href="/#enterprise">Enterprise</a> · <a href="/#large-business">Large Business</a> · <a href="articles.html">Articles</a> · <a href="developers.html">Developers</a> · <a href="fake-news.html">Fake News</a> · <a href="reading.html">Reading</a> · <a href="method.html">Method</a> · <a href="methodology.html">Methodology</a> · <a href="pricing.html">Pricing</a> · <a href="/#contact">Ask Chris</a></p>
+    <p>© 2026 ModelTweaking</p>
+    <p class="fine">Private AI sprint for experienced professionals. Small business AI sprint for owner-led teams. Human directs, AI does the legwork, human verifies.</p>
+    <p class="fine">Reach us at <a href="mailto:chrisluckey@muse.ai">chrisluckey@muse.ai</a> · <a href="tel:+14153357529">(415) 335-7529</a></p>
+  </div>
+</footer>
+<!-- TEMPLATE:FOOTER:END -->
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41d44d6abef64201b4d9bd29026b1710"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Floating "Ask Chris" chat widget: compact collapsible electric-violet pill (zero-JS) -->
+<details class="chat-widget">
+  <summary aria-label="Open chat with Chris">
+    <span class="live-dot" aria-hidden="true"></span>
+    Ask Chris
+  </summary>
+  <div class="chat-popover">
+    <strong>Ask Chris a question — chat</strong>
+    <p>Live now. Talk to real person Chris. If Chris does not know, Muse might.</p>
+    <a href="https://wa.me/14153357529?text=Hi%20Chris%2C%20question%20from%20ModelTweaking">Chat on WhatsApp →</a>
+  </div>
+</details></body>
+</html>

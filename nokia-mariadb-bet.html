@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2FP2TWNP2H');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nokia's MariaDB Bet — ModelTweaking</title>
+<meta name="description" content="Nokia runs containerized MariaDB for cloud-native telecom functions. Open code brings transparency, never automatic safety. SBOM discipline, patch accountability & cost control decide the outcome.">
+<link rel="canonical" href="https://modeltweaking.com/nokia-mariadb-bet.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nokia's MariaDB Bet">
+<meta property="og:description" content="Nokia runs containerized MariaDB for cloud-native telecom functions. Open code brings transparency, never automatic safety. SBOM discipline, patch accountability & cost control decide the outcome.">
+<meta property="og:url" content="https://modeltweaking.com/nokia-mariadb-bet.html">
+<meta property="og:image" content="https://modeltweaking.com/share-nokia-mariadb-bet.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css?v=20261224v3">
+</head>
+<body>
+<!-- TEMPLATE:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="wordmark" href="index.html" aria-label="ModelTweaking home">Model<span>Tweaking</span></a>
+
+    <nav class="desk-nav" aria-label="Primary navigation">
+      <a href="index.html#enterprise">Enterprise</a>
+      <a href="articles.html">Articles</a>
+      <a href="developers.html">Developers</a>
+      <a href="method.html">Method</a>
+      <details class="desk-more">
+        <summary>More ▾</summary>
+        <div class="desk-more-menu">
+          <a href="index.html#large-business">Large Business</a>
+          <a href="fake-news.html">Fake News</a>
+          <a href="reading.html">Reading</a>
+        </div>
+      </details>
+    </nav>
+
+    <details class="mob-menu">
+      <summary aria-label="Open navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </summary>
+      <nav class="mob-drawer" aria-label="Mobile navigation">
+        <p class="mob-group-label">Primary</p>
+        <a href="index.html#enterprise">Enterprise</a>
+        <a href="articles.html">Articles</a>
+        <a href="developers.html">Developers</a>
+        <a href="method.html">Method</a>
+        <p class="mob-group-label">More</p>
+        <a href="index.html#large-business">Large Business</a>
+        <a href="fake-news.html">Fake News</a>
+        <a href="reading.html">Reading</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<!-- TEMPLATE:HEADER:END -->
+<main class="wrap article">
+<p class="kicker">Databases · Telecom · MariaDB · Security</p>
+<h1>Nokia's MariaDB Bet</h1>
+<p class="meta">ModelTweaking · December 20, 2026 · 6 min read</p>
+<figure class="hero-figure" style="margin:28px 0 32px;"><img src="hero-nokia-mariadb-bet.jpg" alt="Illustration of a telecom tower linked to containerized MariaDB clusters, with a security checklist" width="1600" height="900" style="display:block;width:100%;height:auto;border-radius:18px;"></figure>
+<p class="lede">Telecom networks cannot treat databases as back-office plumbing. Nokia bet on MariaDB inside containerized, cloud-native network functions, placing open source code close to the machinery of 5G service delivery. The bet looks bold. The reasoning is practical.</p>
+<p>MariaDB's customer story describes Nokia standardizing on containerized MariaDB deployments, with clustering for high availability across cloud-native network functions. Treat that account as vendor-published evidence, not as an independent audit. Even with that caution, the signal matters: a telecom equipment leader trusted an open source database in a domain built on availability, scale &amp; regulatory scrutiny.</p>
+<h2>The assumption to retire: open source equals secure</h2>
+<p>Open code can be inspected. Inspection is a possibility, not an outcome. Safety depends on reviewers, maintainers, build pipelines, dependency hygiene, disclosure discipline &amp; patch speed. Closed code can hide flaws from customers. Open code can expose flaws to everyone. Neither model patches itself.</p>
+<p>Telecom raises the stakes. Databases may hold subscriber data, network configuration, service state &amp; operational telemetry across central clouds, regional sites &amp; edge locations. A database flaw can become an availability incident, a privacy incident or a national infrastructure story. Architecture choices deserve evidence, not slogans.</p>
+<h2>Transparency is an advantage, with receipts</h2>
+<p>Public advisories, changelogs, source diffs &amp; community scrutiny let operators verify claims for themselves. Teams can see what changed, which versions carry exposure &amp; whether a fix matches the risk. That visibility beats opaque bulletins asking customers to trust a severity label.</p>
+<p>Transparency also helps attackers. Public detail shortens the race between disclosure, exploitation &amp; patch deployment. Advantage goes to operators with accurate inventory, staging environments, rollback plans &amp; rehearsed upgrades. Visibility without response capacity is merely a faster way to watch trouble arrive.</p>
+<h2>Vulnerabilities test accountability, not ideology</h2>
+<p>Consider MariaDB advisory <a href="https://github.com/MariaDB/server/security/advisories/GHSA-5f8v-c933-4pq5">GHSA-5f8v-c933-4pq5</a>, published December 16, 2026 with a CVSS score of 9.9. A flaw in <code>RPAD()</code> allows an out-of-bound buffer write, with demonstrated remote code execution for an authenticated user holding specific privileges. No workaround exists. Fixed releases include 10.11.20, 11.4.14, 11.8.10, 12.3.4 &amp; 13.1.2.</p>
+<p>The hard question is ownership. Who rebuilds the container image, reruns regression tests, rolls the fix across clusters, briefs operator customers &amp; preserves evidence for regulators? MariaDB maintainers, the Nokia platform team, application owners, container platform teams &amp; support providers each hold part of the chain. Ambiguity inside that chain is the risk.</p>
+<h2>SBOM turns transparency into operations</h2>
+<p>A software bill of materials, or SBOM, gives transparency a machine-readable form. NIST describes an SBOM as a nested inventory of software components, versions &amp; supply chain relationships. CISA's 2026 minimum elements push that inventory toward richer data, automation &amp; practical vulnerability management.</p>
+<p>For containerized MariaDB, generate an SBOM for every image, sign the image, store provenance, scan continuously &amp; tie each deployment record to the exact image digest. When an advisory lands, teams should map exposure to affected clusters in minutes. An SBOM without a response process is paperwork. An SBOM wired into patch operations is leverage.</p>
+<h2>Cost is real, never the whole ledger</h2>
+<p>Open source can remove database license fees, while standardized images reduce deployment toil across many network functions. Clustering, automation &amp; commodity infrastructure can improve the economics further. Nokia-scale operations spread platform engineering costs across a large estate.</p>
+<p>Smaller operators face a different ledger. Support contracts, security operations, upgrade testing, specialist skills, audit evidence &amp; downtime risk all carry cost. Count people, tooling, response capacity &amp; exit options before declaring victory over a license quote.</p>
+<h2>Hard questions before copying Nokia</h2>
+<ul>
+<li>Which network functions truly need MariaDB, with what availability target?</li>
+<li>Who patches at 2 a.m., with what authority to roll back?</li>
+<li>How quickly can a fixed container image reach every cluster?</li>
+<li>Does every deployed image carry a current SBOM with provenance?</li>
+<li>Which support contract applies, with what response times?</li>
+<li>How are subscriber data, configuration data &amp; telemetry isolated?</li>
+<li>What exit path exists if economics, stewardship or risk changes?</li>
+</ul>
+<h2>Bottom line</h2>
+<p>Nokia's bet is defensible because standardization, transparency &amp; operational ownership can reinforce each other. Copying the database choice without copying the discipline would miss the point. Open source security is earned in operations, release by release.</p>
+<div class="callout"><p><strong>Transparency gives you a chance to act early.</strong> Accountability decides whether you do.</p></div>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://mariadb.com/resources/customer-stories/deploying-mariadb-databases-with-containers-at-nokia-networks/">MariaDB customer story: Nokia</a></li>
+<li><a href="https://www.nist.gov/itl/executive-order-14028-improving-nations-cybersecurity/software-security-supply-chains-software-1">NIST: Software Bill of Materials</a></li>
+<li><a href="https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom">CISA: 2026 Minimum Elements for an SBOM</a></li>
+<li><a href="https://github.com/MariaDB/server/security/advisories/GHSA-5f8v-c933-4pq5">MariaDB advisory GHSA-5f8v-c933-4pq5</a></li>
+</ul>
+<p class="share">← <a href="/">Back to ModelTweaking</a> · Share on LinkedIn: copy this page link, attach <a href="share-nokia-mariadb-bet.jpg">share-nokia-mariadb-bet.jpg</a></p>
+</main>
+<!-- TEMPLATE:FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-newsletter" aria-label="Newsletter signup">
+      <h2 class="footer-nl-title">The ModelTweaking Letter</h2>
+      <p class="footer-nl-body">Muse for enterprise, deployed with a human quarterback. Practical notes on agents, connectors &amp; governance for business teams.</p>
+      <form class="nl-form" action="https://yankee-cs.beehiiv.com/subscribe" method="get" target="_blank">
+        <input type="email" name="email" required placeholder="Your email" aria-label="Email address">
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+      <p class="fine">Prefer a subscribe page? <a href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a></p>
+    </div>
+    <p class="footer-nav"><a href="index.html#enterprise">Enterprise</a> · <a href="index.html#large-business">Large Business</a> · <a href="articles.html">Articles</a> · <a href="developers.html">Developers</a> · <a href="fake-news.html">Fake News</a> · <a href="reading.html">Reading</a> · <a href="method.html">Method</a> · <a href="methodology.html">Methodology</a> · <a href="index.html#contact">Ask Chris</a></p>
+    <p>© 2026 ModelTweaking</p>
+    <p class="fine">Private AI sprint for experienced professionals. Small business AI sprint for owner-led teams. Human directs, AI does the legwork, human verifies.</p>
+    <p class="fine">Reach us at <a href="mailto:chrisluckey@muse.ai">chrisluckey@muse.ai</a> · <a href="tel:+14153357529">(415) 335-7529</a></p>
+  </div>
+</footer>
+<!-- TEMPLATE:FOOTER:END -->
+</body>
+</html>

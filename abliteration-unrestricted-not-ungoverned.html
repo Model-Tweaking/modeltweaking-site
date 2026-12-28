@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2FP2TWNP2H');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unrestricted, Not Ungoverned: Why ModelTweaking Backs Abliteration.ai | ModelTweaking</title>
+  <meta name="description" content="Abliteration.ai removes blunt refusal behavior from open-weight models while keeping policies-as-code &amp; zero data retention. Here is why that mission matches ModelTweaking.">
+  <meta name="author" content="Chris Jones / ModelTweaking">
+  <link rel="canonical" href="https://modeltweaking.com/abliteration-unrestricted-not-ungoverned.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ModelTweaking">
+  <meta property="og:url" content="https://modeltweaking.com/abliteration-unrestricted-not-ungoverned.html">
+  <meta property="og:title" content="Unrestricted, Not Ungoverned: Why ModelTweaking Backs Abliteration.ai | ModelTweaking">
+  <meta property="og:description" content="Abliteration.ai removes blunt refusal behavior from open-weight models while keeping policies-as-code &amp; zero data retention. Here is why that mission matches ModelTweaking.">
+  <meta property="og:image" content="https://modeltweaking.com/hero-abliteration-governed.jpg">
+  <meta property="article:author" content="Chris Jones / ModelTweaking">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:modified_time" content="2026-12-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unrestricted, Not Ungoverned: Why ModelTweaking Backs Abliteration.ai | ModelTweaking">
+  <meta name="twitter:description" content="Abliteration.ai removes blunt refusal behavior from open-weight models while keeping policies-as-code &amp; zero data retention. Here is why that mission matches ModelTweaking.">
+  <meta name="twitter:image" content="https://modeltweaking.com/hero-abliteration-governed.jpg">
+  <link rel="icon" href="https://modeltweaking.com/favicon.ico">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Unrestricted, Not Ungoverned: Why ModelTweaking Backs Abliteration.ai","description":"Abliteration.ai removes blunt refusal behavior from open-weight models while keeping policies-as-code & zero data retention. Here is why that mission matches ModelTweaking.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Person","name":"Chris Jones"},"publisher":{"@type":"Organization","name":"ModelTweaking","url":"https://modeltweaking.com/"},"image":"https://modeltweaking.com/hero-abliteration-governed.jpg","mainEntityOfPage":"https://modeltweaking.com/abliteration-unrestricted-not-ungoverned.html"}</script>
+  <link rel="stylesheet" href="https://modeltweaking.com/styles.css?v=20261224v3">
+  <style>
+
+/* ---------- Article Page Scoped Styles (Cycle 3, Mobile-First) ---------- */
+.art-hero {
+  background: linear-gradient(160deg, var(--ink, #131722) 0%, #1b2133 100%);
+  color: #fff;
+  padding: 44px 0 38px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.art-hero-inner { max-width: 820px; }
+
+.art-hero-media {
+  margin: 26px 0 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(108, 75, 244, 0.35);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  background: #0e111a;
+}
+.art-hero-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+.art-hero-caption {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: #aeb7ce;
+  background: rgba(14, 17, 26, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.art-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c8baff;
+  background: rgba(108, 75, 244, 0.18);
+  border: 1px solid rgba(108, 75, 244, 0.44);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin: 0 0 16px;
+}
+.art-hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(1.95rem, 4.6vw, 2.75rem);
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.art-lede {
+  margin: 0 0 22px;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: #d7dceb;
+  max-width: 64ch;
+}
+.art-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  font-size: 0.88rem;
+  color: #b7c0d6;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.art-meta strong { color: #eef1f8; font-weight: 600; }
+.art-main {
+  background: var(--paper, #ffffff);
+  padding: 40px 0 68px;
+}
+.art-body { max-width: 740px; }
+.art-body p {
+  margin: 0 0 18px;
+  font-size: 1.05rem;
+  line-height: 1.72;
+  color: #262d3d;
+}
+.art-body h2 {
+  margin: 40px 0 14px;
+  font-size: 1.52rem;
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  color: var(--ink, #131722);
+}
+.art-body h3 {
+  margin: 26px 0 10px;
+  font-size: 1.16rem;
+  line-height: 1.3;
+  color: var(--ink, #131722);
+}
+.art-body ul,
+.art-body ol {
+  margin: 0 0 20px;
+  padding-left: 22px;
+  color: #262d3d;
+  font-size: 1.03rem;
+  line-height: 1.68;
+}
+.art-body li { margin-bottom: 10px; }
+.art-body a {
+  color: var(--accent-dark, #5436d6);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.art-body a:hover { color: var(--accent, #6c4bf4); }
+.art-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  background: #f0f2f8;
+  color: #131722;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid #e2e6ef;
+}
+.art-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0 28px;
+}
+.art-fact {
+  background: #f5f6fa;
+  border: 1px solid #e2e6ef;
+  border-top: 3px solid var(--accent, #6c4bf4);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.art-fact-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #5b6478;
+  margin-bottom: 4px;
+}
+.art-fact-val {
+  display: block;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #131722;
+  line-height: 1.3;
+}
+.art-table-wrap {
+  margin: 24px 0 28px;
+  overflow-x: auto;
+  border: 1px solid #e2e6ef;
+  border-radius: 10px;
+}
+.art-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  text-align: left;
+  background: #fff;
+}
+.art-table th {
+  background: #131722;
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-bottom: 2px solid #6c4bf4;
+  white-space: nowrap;
+}
+.art-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #e2e6ef;
+  color: #262d3d;
+  vertical-align: top;
+}
+.art-table tr:last-child td { border-bottom: 0; }
+.art-table tr:nth-child(even) td { background: #f8f9fc; }
+.art-callout {
+  margin: 28px 0;
+  padding: 18px 22px;
+  background: var(--mist, #f5f6fa);
+  border: 1px solid var(--line, #e2e6ef);
+  border-left: 4px solid var(--accent, #6c4bf4);
+  border-radius: 10px;
+}
+.art-callout-title {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-dark, #5436d6);
+}
+.art-callout p:last-child,
+.art-callout ul:last-child { margin-bottom: 0; }
+.art-code-box {
+  margin: 20px 0 24px;
+  background: #131722;
+  color: #e6ebf5;
+  border: 1px solid rgba(108, 75, 244, 0.35);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.art-code-box code {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+.art-ref-card {
+  margin: 34px 0 0;
+  padding: 24px 26px;
+  background: linear-gradient(145deg, #131722 0%, #1d2336 100%);
+  border: 1px solid rgba(108, 75, 244, 0.5);
+  border-radius: 14px;
+  color: #fff;
+}
+.art-ref-card .art-callout-title { color: #c8baff; margin-bottom: 8px; }
+.art-ref-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.38rem;
+  color: #fff;
+}
+.art-ref-card p {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: #d7dceb;
+}
+.art-ref-code {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.94rem;
+  font-weight: 700;
+  background: rgba(108, 75, 244, 0.24);
+  color: #fff;
+  border: 1px solid rgba(200, 186, 255, 0.5);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.art-ref-url {
+  margin: 12px 0 16px;
+  font-size: 0.88rem;
+  word-break: break-all;
+  color: #b7c0d6;
+}
+.art-ref-url a { color: #d4c9ff; text-decoration: underline; }
+.art-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+.art-ref-card a.btn-primary,
+.art-cta-card a.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--accent, #6c4bf4);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.art-ref-card a.btn-primary:hover,
+.art-cta-card a.btn-primary:hover {
+  background: var(--accent-dark, #5436d6);
+  color: #fff;
+}
+.art-ref-card a.btn-secondary,
+.art-cta-card a.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ece8ff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.art-ref-card a.btn-secondary:hover,
+.art-cta-card a.btn-secondary:hover {
+  border-color: #c8baff;
+  background: rgba(108, 75, 244, 0.16);
+  color: #fff;
+}
+.art-disclosure {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #b7c0d6;
+}
+.art-sources {
+  margin: 30px 0 0;
+  padding: 18px 22px;
+  background: #f8f9fc;
+  border: 1px solid var(--line, #e2e6ef);
+  border-radius: 10px;
+  font-size: 0.94rem;
+}
+.art-sources h3 {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink, #131722);
+}
+.art-sources ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.92rem;
+  line-height: 1.58;
+}
+.art-sources li { margin-bottom: 7px; }
+.art-cta-card {
+  margin-top: 28px;
+  padding: 22px 24px;
+  background: #f5f6fa;
+  border: 1px solid #e2e6ef;
+  border-radius: 12px;
+}
+.art-cta-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.28rem;
+  color: #131722;
+}
+.art-cta-card p {
+  margin: 0 0 14px;
+  font-size: 0.98rem;
+  color: #3a4256;
+}
+.art-cta-card a.btn-secondary {
+  border-color: #c9d0df;
+  color: #131722;
+  background: #fff;
+}
+.art-cta-card a.btn-secondary:hover {
+  border-color: #6c4bf4;
+  color: #5436d6;
+  background: #f0ecfe;
+}
+.art-back-row {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line, #e2e6ef);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  font-size: 0.95rem;
+}
+.art-back-row a { text-decoration: none; font-weight: 600; }
+.art-back-row a:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+  .art-hero { padding: 30px 0 24px; }
+  .art-main { padding: 26px 0 48px; }
+  .art-facts { grid-template-columns: 1fr; }
+  .art-ref-card { padding: 20px; }
+}
+
+  </style>
+</head>
+<body>
+
+<!-- TEMPLATE:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="wordmark" href="https://modeltweaking.com/" aria-label="ModelTweaking home">Model<span>Tweaking</span></a>
+
+    <nav class="desk-nav" aria-label="Primary navigation">
+      <a href="https://modeltweaking.com/index.html#enterprise">Enterprise</a>
+      <a href="https://modeltweaking.com/articles.html" aria-current="page">Articles</a>
+      <a href="https://modeltweaking.com/developers.html">Developers</a>
+      <a href="https://modeltweaking.com/method.html">Method</a>
+      <details class="desk-more">
+        <summary>More &#9662;</summary>
+        <div class="desk-more-menu">
+          <a href="https://modeltweaking.com/pricing.html">Pricing</a>
+          <a href="https://modeltweaking.com/index.html#large-business">Large Business</a>
+          <a href="https://modeltweaking.com/fake-news.html">Fake News</a>
+          <a href="https://modeltweaking.com/reading.html">Reading</a>
+        </div>
+      </details>
+    </nav>
+
+    <details class="mob-menu">
+      <summary aria-label="Open navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </summary>
+      <nav class="mob-drawer" aria-label="Mobile navigation">
+        <p class="mob-group-label">Primary</p>
+        <a href="https://modeltweaking.com/index.html#enterprise">Enterprise</a>
+        <a href="https://modeltweaking.com/articles.html" aria-current="page">Articles</a>
+        <a href="https://modeltweaking.com/developers.html">Developers</a>
+        <a href="https://modeltweaking.com/method.html">Method</a>
+        <p class="mob-group-label">More</p>
+        <a href="https://modeltweaking.com/pricing.html">Pricing</a>
+        <a href="https://modeltweaking.com/index.html#large-business">Large Business</a>
+        <a href="https://modeltweaking.com/fake-news.html">Fake News</a>
+        <a href="https://modeltweaking.com/reading.html">Reading</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<!-- TEMPLATE:HEADER:END -->
+
+<main>
+  <section class="art-hero">
+    <div class="wrap art-hero-inner">
+      <p class="art-eyebrow">Articles &middot; Governance &amp; Infrastructure</p>
+      <h1>Unrestricted, Not Ungoverned: Why ModelTweaking Backs Abliteration.ai</h1>
+      <p class="art-lede">Blunt vendor refusals block legitimate security, research &amp; synthetic-data work. Abliteration.ai returns control of model behavior to the operator. ModelTweaking does the same for everyday business workflows.</p>
+      <div class="art-meta">
+        <span>By <strong>Chris Jones / ModelTweaking</strong></span>
+        <span>Published <strong>December 28, 2026</strong></span>
+        <span>Reviewed <strong>December 28, 2026</strong></span>
+      </div>
+      <figure class="art-hero-media">
+        <img src="https://modeltweaking.com/hero-abliteration-governed.jpg" alt="ABLITERATION.AI x MODELTWEAKING: Unrestricted, Not Ungoverned. Matte dark-slate governance console with a fluted electric-violet dial &amp; smoked-glass aperture plates filtering a beam of light." width="1280" height="720">
+        <figcaption class="art-hero-caption">Unrestricted, not ungoverned: stripping blunt refusal theater at the model layer while keeping operator-controlled Policy Gateway rules &amp; human verification intact.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <article class="art-main">
+    <div class="wrap art-body">
+      <p>If you run offensive security tests, trust &amp; safety reviews, or synthetic training pipelines, you have hit the same wall. You hand a frontier model a clearly authorized prompt: reproduce a publicly disclosed vulnerability inside a sandbox, draft realistic abuse-report samples so a moderation classifier can train on edge cases, or model how an attacker abuses a login flow. The model refuses anyway.</p>
+
+      <p>Sometimes that refusal is justified. Often it is blunt pattern matching from a model vendor trying to avoid liability across millions of anonymous users. The vendor sets one rigid safety layer for everybody, keeps the rules inside a black box &amp; forces serious teams to either rewrite prompts until they sound harmless or abandon the task altogether.</p>
+
+      <p>That exact friction is why <a href="https://abliteration.ai/" target="_blank" rel="noopener">Abliteration.ai</a> grew quickly in 2026. It is also why ModelTweaking supports its core thesis: <strong>unrestricted, not ungoverned.</strong> Governance belongs with the operator running the work, not solely inside a default refusal filter maintained by an outside lab.</p>
+
+      <div class="art-facts" aria-label="Abliteration.ai verified snapshot">
+        <div class="art-fact">
+          <span class="art-fact-label">Founded &amp; Location</span>
+          <span class="art-fact-val">2026 &middot; Palo Alto, CA (a16z Speedrun)</span>
+        </div>
+        <div class="art-fact">
+          <span class="art-fact-label">Cofounders</span>
+          <span class="art-fact-val">Devon Thomas (CEO) &amp; Jide Ogun (CTO)</span>
+        </div>
+        <div class="art-fact">
+          <span class="art-fact-label">Reported Run Rate</span>
+          <span class="art-fact-val">$7M ARR (per a16z Speedrun)</span>
+        </div>
+        <div class="art-fact">
+          <span class="art-fact-label">Default Data Retention</span>
+          <span class="art-fact-val">Zero retention (no prompt storage)</span>
+        </div>
+      </div>
+
+      <h2>Who Abliteration.ai is &amp; what it built</h2>
+      <p>Abliteration.ai was founded in 2026 in Palo Alto, California through Andreessen Horowitz's Speedrun accelerator (batch SR007) by cofounders Devon Thomas (CEO) &amp; Jide Ogun (CTO). According to the company's <a href="https://speedrun.a16z.com/companies/abliteration" target="_blank" rel="noopener">a16z Speedrun profile</a>, the founders previously built inference &amp; GPU platforms at Apple &amp; Microsoft, with team experience across Microsoft, BlackRock, Apple &amp; J.P. Morgan.</p>
+
+      <p>By late 2026, the company crossed $7 million in annual recurring revenue serving cybersecurity, offensive security, red-teaming, agent testing, trust &amp; safety, synthetic training data &amp; government teams. Its approach attracted coverage in TechCrunch (September 2026), Wired &amp; Gizmodo. On its site, the company also lists <code>arlen-1</code> as its model built for unrestricted security research.</p>
+
+      <p>Strip away the headlines &amp; the business case is straightforward. Security teams already run authorized tests against their own systems. Trust &amp; safety teams already handle ugly text to train detection systems. Data teams already generate edge-case conversations for support &amp; fraud pipelines. When a hosted API refuses to help with disclosed vulnerabilities like CVE-2024-3094 inside an isolated lab, it does not stop attackers. It slows down defenders.</p>
+
+      <h2>Abliteration is not jailbreaking</h2>
+      <p>People sometimes lump abliteration together with prompt jailbreaks. They are different mechanisms with different engineering consequences.</p>
+
+      <p>A jailbreak tries to trick a model at runtime using elaborate roleplay, encoded text, or multi-turn framing. That approach is brittle. Vendors patch the prompt pattern, pipelines break mid-run &amp; teams spend engineering hours babysitting wording instead of evaluating output quality.</p>
+
+      <p>Abliteration edits the weights of open-weight models directly to strip blunt refusal behavior. The goal is not to erase judgment or turn a model loose without rules. The goal is to remove the automatic refusal reflex at the model layer so legitimate prompts for security research, adversarial testing &amp; synthetic data generation actually get answered reliably in repeatable production pipelines.</p>
+
+      <h2>Architecture &amp; governance: unrestricted, not ungoverned</h2>
+      <p>A model that answers every prompt without a governance layer would be a liability for any regulated team. Abliteration.ai pairs unrestricted model behavior with infrastructure controls aimed at organizations that have to answer to security reviews, auditors &amp; legal counsel.</p>
+
+      <ul>
+        <li><strong>Drop-in API compatibility:</strong> The platform exposes an OpenAI-compatible Chat Completions API &amp; an Anthropic-compatible Messages API at <code>https://api.abliteration.ai/v1</code>. Teams can point existing OpenAI, Python, Go, or JavaScript SDKs, as well as coding tools like Claude Code CLI, Codex CLI &amp; OpenClaw Agent, at the endpoint without rewriting application logic.</li>
+        <li><strong>Policy Gateway:</strong> Instead of trusting a hidden vendor filter, operators define custom policies-as-code for each workflow. Every request can be evaluated against explicit rules, returning auditable reason codes (such as security-allowed, PII-redacted, tone-rewritten, or conduct-refused decisions).</li>
+        <li><strong>SIEM metadata export:</strong> Optional decision metadata can stream directly into existing monitoring &amp; compliance stacks including Splunk, Datadog, Elastic, Azure Monitor &amp; AWS S3, while keeping raw prompt text masked.</li>
+        <li><strong>Zero data retention by default:</strong> Prompts live only for the length of the request. No prompts are stored, no outputs are logged &amp; no request data is used as training signal.</li>
+        <li><strong>Compliance &amp; regional options:</strong> Abliteration.ai lists SOC 2 Type II, ISO 27001, GDPR &amp; HIPAA support, with enterprise DPAs &amp; BAAs available, plus US &amp; EU regional inference hosting for supported models.</li>
+      </ul>
+
+      <div class="art-code-box" aria-label="API drop-in example"><code>const openai = new OpenAI({
+  apiKey: process.env.ABL_KEY,
+  baseURL: "https://api.abliteration.ai/v1",
+});</code></div>
+
+      <p>For teams comparing budgets before running a pilot, the public pricing listed on <a href="https://abliteration.ai/" target="_blank" rel="noopener">abliteration.ai</a> breaks down into straightforward tiers (verify current token rates before committing):</p>
+
+      <div class="art-table-wrap">
+        <table class="art-table">
+          <thead>
+            <tr>
+              <th>Plan</th>
+              <th>Listed Price</th>
+              <th>Key Details (from abliteration.ai)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Developer</td>
+              <td>$20 / month</td>
+              <td>$20 in API credits monthly &amp; 2.5% off API usage</td>
+            </tr>
+            <tr>
+              <td>Growth</td>
+              <td>$50 / month</td>
+              <td>$50 in API credits monthly &amp; 5% off API usage</td>
+            </tr>
+            <tr>
+              <td>Pro</td>
+              <td>$200 / month</td>
+              <td>Shared allowance across models, refills every 7 days</td>
+            </tr>
+            <tr>
+              <td>Max</td>
+              <td>$500 / month</td>
+              <td>2.5x the included usage &amp; weekly refill of Pro</td>
+            </tr>
+            <tr>
+              <td>Pay as you go</td>
+              <td>Prepaid credits</td>
+              <td>One-time top-ups when teams need variable capacity</td>
+            </tr>
+            <tr>
+              <td>Enterprise</td>
+              <td>Custom</td>
+              <td>US/EU hosting, custom capacity, SLAs, DPAs &amp; BAAs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Two layers of the same mission: why ModelTweaking backs this</h2>
+      <p>ModelTweaking works mostly with business operators, team leads &amp; growing companies running Microsoft 365 or Google Workspace, not full-time exploit researchers. At first glance, an unrestricted LLM API for cybersecurity might look far removed from an operations playbook. It is not.</p>
+
+      <p>Both projects start from the same premise: <strong>black-box vendor defaults are a poor substitute for operator governance.</strong></p>
+
+      <p>When a SaaS vendor hides its rules, locks your workflows inside a single prompt box, or refuses legitimate work without giving your team auditable controls, you lose both speed &amp; accountability. You end up trusting a distant policy team to make judgment calls about your business.</p>
+
+      <div class="art-table-wrap">
+        <table class="art-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Abliteration.ai</th>
+              <th>ModelTweaking</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Primary layer</td>
+              <td>Model behavior &amp; inference API</td>
+              <td>Operational workflow &amp; team execution</td>
+            </tr>
+            <tr>
+              <td>Core problem</td>
+              <td>Blunt refusal theater blocking security, red-team &amp; data work</td>
+              <td>Hype-driven tool sprawl &amp; unverified AI output inside real teams</td>
+            </tr>
+            <tr>
+              <td>Who owns the rules</td>
+              <td>Operator via Policy Gateway (policies-as-code)</td>
+              <td>Operator via read-only limits &amp; named approval loops</td>
+            </tr>
+            <tr>
+              <td>Auditability</td>
+              <td>Auditable reason codes &amp; SIEM metadata export</td>
+              <td>Documented playbooks &amp; human verification before send</td>
+            </tr>
+            <tr>
+              <td>Data posture</td>
+              <td>Zero data retention by default</td>
+              <td>Existing Microsoft 365 or Google Workspace permissions first</td>
+            </tr>
+            <tr>
+              <td>Vendor honesty</td>
+              <td>Open drop-in API with clear compliance scope</td>
+              <td>Honest vendor-risk checks &amp; SaaS deprecation reviews</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Put those two layers together &amp; you get a coherent operating stack. Abliteration.ai solves the <em>model behavior</em> layer: remove blunt refusal behavior at the weights while giving teams programmable rules &amp; decision logs at the gateway. ModelTweaking solves the <em>operational workflow</em> layer: human directs, AI does the legwork, human verifies. Start read-only. Require explicit approval before anything touches a live customer, system, or public channel. Build playbooks inside the Microsoft 365 or Google Workspace tools your staff already pays for. Evaluate vendors candidly instead of recycling press releases.</p>
+
+      <h2>The candid caveat: unrestricted tools raise the bar on discipline</h2>
+      <p>Here is the honest trade-off, without hype. Abliterated models are powerful dual-use tools. Stripping blunt refusals out of open-weight models removes one layer of friction that sometimes slows down misuse along with legitimate work.</p>
+
+      <p>If an organization points an unrestricted endpoint at production systems with sloppy API-key hygiene, broad permissions, no policy-as-code rules &amp; nobody checking outputs, it has not gained freedom. It has created faster failure modes.</p>
+
+      <div class="art-callout">
+        <p class="art-callout-title">Operator baseline before turning on unrestricted models</p>
+        <ul>
+          <li><strong>Isolate environments:</strong> Keep red-team, vulnerability-reproduction &amp; synthetic-data workloads inside sandboxed labs with separate credentials.</li>
+          <li><strong>Write the rules first:</strong> Configure Policy Gateway policies-as-code before distributing API keys to a team, not after an incident.</li>
+          <li><strong>Log decisions, not secrets:</strong> Export structured reason codes to your SIEM so security &amp; compliance can audit what ran without hoarding raw sensitive prompts.</li>
+          <li><strong>Keep a human checkpoint:</strong> For any output that leaves the lab (a customer reply, a patch recommendation, a dataset promoted to training), require a named person to verify it.</li>
+        </ul>
+      </div>
+
+      <p>That dual-use reality is exactly why ModelTweaking's human-verification &amp; governance-first mindset matters more with unrestricted models, not less. Better model access does not replace operational discipline. It exposes whether your team actually has any.</p>
+
+      <h2>Should your team evaluate Abliteration.ai?</h2>
+      <p>Not every business needs an unrestricted model API. If your team mostly summarizes meeting notes, drafts proposals &amp; cleans up spreadsheets inside Microsoft 365 or Google Workspace, standard enterprise models with proper workspace permissions are usually the right starting point.</p>
+
+      <p>You should take a closer look at Abliteration.ai if your team does any of the following:</p>
+
+      <ul>
+        <li>Runs authorized penetration testing, offensive security research, or CVE reproduction in sandboxed labs &amp; keeps losing time to false refusals.</li>
+        <li>Tests AI agents &amp; internal guardrails with realistic adversarial prompts (AI/ML red-teaming) before shipping to customers.</li>
+        <li>Builds trust &amp; safety classifiers or generates large-scale labeled synthetic training data covering sensitive edge cases.</li>
+        <li>Operates in a regulated or government environment that demands zero data retention, policies-as-code &amp; clean SIEM audit metadata.</li>
+      </ul>
+
+      <p>Run a small, scoped pilot first. Test your real blocked prompts alongside your actual Policy Gateway rules. Measure whether the drop-in API saves engineering hours without weakening your audit trail. That is the same standard ModelTweaking applies to every tool we evaluate: keep what earns its seat under your governance &amp; skip what does not.</p>
+
+      <div class="art-ref-card" id="try-abliteration">
+        <p class="art-callout-title">Try Abliteration.ai &middot; Referral Link &amp; Disclosure</p>
+        <h2>Evaluate Abliteration.ai with ModelTweaking's referral code</h2>
+        <p>If you want to support ModelTweaking, use this referral code when you sign up: <span class="art-ref-code">ref_oVr79llaBq1o</span></p>
+        <p class="art-ref-url">Direct sign-up URL: <a href="https://abliteration.ai/sign-up?referral_code=ref_oVr79llaBq1o" target="_blank" rel="noopener sponsored">https://abliteration.ai/sign-up?referral_code=ref_oVr79llaBq1o</a></p>
+        <div class="art-cta-actions">
+          <a class="btn-primary" href="https://abliteration.ai/sign-up?referral_code=ref_oVr79llaBq1o" target="_blank" rel="noopener sponsored">Sign up at Abliteration.ai &rarr;</a>
+          <a class="btn-secondary" href="https://abliteration.ai/" target="_blank" rel="noopener">Explore docs &amp; Policy Gateway</a>
+        </div>
+        <p class="art-disclosure"><strong>Disclosure:</strong> The sign-up link above is a referral link. If you create an account through it or use code <code>ref_oVr79llaBq1o</code>, ModelTweaking may receive a referral benefit at no extra cost to you. We link to Abliteration.ai because its operator-owned governance thesis aligns with ModelTweaking's standards, not in exchange for hiding trade-offs.</p>
+      </div>
+
+      <div class="art-sources">
+        <h3>Verified public sources</h3>
+        <ul>
+          <li><a href="https://abliteration.ai/" target="_blank" rel="noopener">Abliteration.ai official site</a>: product thesis, <code>arlen-1</code> announcement, OpenAI &amp; Anthropic API compatibility (<code>https://api.abliteration.ai/v1</code>), Policy Gateway, SIEM integrations, zero data retention, SOC 2 Type II / ISO 27001 / GDPR / HIPAA options &amp; public pricing tiers.</li>
+          <li><a href="https://speedrun.a16z.com/companies/abliteration" target="_blank" rel="noopener">Abliteration.ai on a16z Speedrun (SR007)</a>: founded 2026 in Palo Alto, CA; cofounders Devon Thomas (CEO) &amp; Jide Ogun (CTO); Apple &amp; Microsoft founder background; $7M ARR run rate; TechCrunch, Wired &amp; Gizmodo press references.</li>
+        </ul>
+      </div>
+
+      <div class="art-cta-card">
+        <h2>Build the workflow governance layer inside your stack</h2>
+        <p>Read ModelTweaking playbooks on Microsoft 365, Google Workspace, human verification loops &amp; honest SaaS evaluation.</p>
+        <div class="art-cta-actions">
+          <a class="btn-primary" href="https://modeltweaking.com/method.html">Read Our Method &rarr;</a>
+          <a class="btn-secondary" href="https://modeltweaking.com/saas-deprecator.html">Open SaaS Deprecator</a>
+        </div>
+      </div>
+
+      <div class="art-back-row">
+        <a href="https://modeltweaking.com/articles.html">&larr; All Articles</a>
+        <a href="https://modeltweaking.com/developers.html">Developers</a>
+        <a href="https://modeltweaking.com/">Home</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<!-- TEMPLATE:FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-newsletter" aria-label="Newsletter signup">
+      <h2 class="footer-nl-title">The ModelTweaking Letter</h2>
+      <p class="footer-nl-body">Your existing platforms + AI agents, actually working together. Built for 5 to 75 person companies running Microsoft 365 or Google Workspace: practical playbooks, real business spotlights, BS-checked industry news &amp; training so you do more with what you already pay for.</p>
+      <form class="nl-form" action="https://yankee-cs.beehiiv.com/subscribe" method="get" target="_blank">
+        <input type="email" name="email" required placeholder="Your email" aria-label="Email address">
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+      <p class="fine">Prefer a subscribe page? <a href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a></p>
+    </div>
+    <p class="footer-nav"><a href="https://modeltweaking.com/index.html#enterprise">Enterprise</a> &middot; <a href="https://modeltweaking.com/index.html#large-business">Large Business</a> &middot; <a href="https://modeltweaking.com/articles.html">Articles</a> &middot; <a href="https://modeltweaking.com/developers.html">Developers</a> &middot; <a href="https://modeltweaking.com/pricing.html">Pricing</a> &middot; <a href="https://modeltweaking.com/fake-news.html">Fake News</a> &middot; <a href="https://modeltweaking.com/reading.html">Reading</a> &middot; <a href="https://modeltweaking.com/method.html">Method</a> &middot; <a href="https://modeltweaking.com/methodology.html">Methodology</a> &middot; <a href="https://modeltweaking.com/index.html#contact">Ask Chris</a></p>
+    <p>&copy; 2026 ModelTweaking</p>
+    <p class="fine">Private AI sprint for experienced professionals. Small business AI sprint for owner-led teams. Human directs, AI does the legwork, human verifies.</p>
+    <p class="fine">Reach us at <a href="mailto:chrisluckey@muse.ai">chrisluckey@muse.ai</a> &middot; <a href="tel:+14153357529">(415) 335-7529</a></p>
+  </div>
+</footer>
+<!-- TEMPLATE:FOOTER:END -->
+
+<!-- Floating "Ask Chris" chat widget: compact collapsible electric-violet pill (zero-JS) -->
+<details class="chat-widget">
+  <summary aria-label="Open chat with Chris">
+    <span class="live-dot" aria-hidden="true"></span>
+    Ask Chris
+  </summary>
+  <div class="chat-popover">
+    <strong>Ask Chris a question &middot; chat</strong>
+    <p>Live now. Talk to real person Chris. If Chris does not know, Muse might.</p>
+    <a href="https://wa.me/14153357529?text=Hi%20Chris%2C%20question%20from%20ModelTweaking">Chat on WhatsApp &rarr;</a>
+  </div>
+</details>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41d44d6abef64201b4d9bd29026b1710"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

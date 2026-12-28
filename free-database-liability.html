@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2FP2TWNP2H');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your "Free" Database Is a Ticking Liability Across Every Customer Site — ModelTweaking</title>
+<meta name="description" content="ISVs bundle open-source MariaDB into thousands of customer sites they do not control. With 9.9 & 10.0 flaws disclosed & an end-of-life branch in the fleet, the free database is an unowned blast radius.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ModelTweaking">
+<meta property="og:title" content="Your &quot;Free&quot; Database Is a Ticking Liability Across Every Customer Site">
+<meta property="og:description" content="Why ISVs bundling open-source MariaDB — from dental software to vertical ERPs — are sitting on an unpatched, unowned blast radius.">
+<meta property="og:image" content="https://modeltweaking.com/share-isv.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your &quot;Free&quot; Database Is a Ticking Liability Across Every Customer Site">
+<meta name="twitter:description" content="Why ISVs bundling open-source MariaDB — from dental software to vertical ERPs — are sitting on an unpatched, unowned blast radius.">
+<meta name="twitter:image" content="https://modeltweaking.com/share-isv.jpg">
+<link rel="stylesheet" href="styles.css?v=20261224v3">
+</head>
+<body>
+
+<!-- TEMPLATE:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="wordmark" href="index.html" aria-label="ModelTweaking home">Model<span>Tweaking</span></a>
+
+    <nav class="desk-nav" aria-label="Primary navigation">
+      <a href="index.html#enterprise">Enterprise</a>
+      <a href="articles.html">Articles</a>
+      <a href="developers.html">Developers</a>
+      <a href="method.html">Method</a>
+      <details class="desk-more">
+        <summary>More ▾</summary>
+        <div class="desk-more-menu">
+          <a href="index.html#large-business">Large Business</a>
+          <a href="fake-news.html">Fake News</a>
+          <a href="reading.html">Reading</a>
+        </div>
+      </details>
+    </nav>
+
+    <details class="mob-menu">
+      <summary aria-label="Open navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </summary>
+      <nav class="mob-drawer" aria-label="Mobile navigation">
+        <p class="mob-group-label">Primary</p>
+        <a href="index.html#enterprise">Enterprise</a>
+        <a href="articles.html">Articles</a>
+        <a href="developers.html">Developers</a>
+        <a href="method.html">Method</a>
+        <p class="mob-group-label">More</p>
+        <a href="index.html#large-business">Large Business</a>
+        <a href="fake-news.html">Fake News</a>
+        <a href="reading.html">Reading</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<!-- TEMPLATE:HEADER:END -->
+
+<main class="article">
+  <div class="wrap article-wrap">
+    <p class="article-kicker">Articles — Security</p>
+    <h1>Your "Free" Database Is a Ticking Liability Across Every Customer Site</h1>
+    <p class="lede">Why ISVs bundling open-source MariaDB — from dental software to vertical ERPs — are sitting on an unpatched, unowned blast radius.</p>
+
+    <p>If the U.S. Army — with dedicated database administrators, security clearances &  formal change-control boards — struggles to keep open-source MariaDB patched during active cyber hostilities, ask yourself an uncomfortable question: <strong>who is patching the MariaDB instance sitting on a Windows server in the back closet of 15,000 dental clinics?</strong></p>
+    <p>Nobody.</p>
+    <p>For decades, Independent Software Vendors (ISVs) in vertical markets — dental practice management like Open Dental, medical clinics, auto repair shops &  regional logistics platforms — made a seemingly smart architectural bet: bundle free, open-source MariaDB Community Server inside the installer, keep software margins high &  let the customer run it on-premise.</p>
+    <p>In December 2026, that bet has turned into an existential liability.</p>
+
+    <h2>The ISV Multiplier: One Flaw, Ten Thousand Unmanaged Targets</h2>
+    <p>In our <a href="mariadb-wartime.html">recent piece on MariaDB &amp; defense networks</a>, we highlighted the June &amp; October 2026 disclosures: a <strong>10.0 command-injection flaw</strong> in Galera clustering &amp; <strong>three 9.9-rated flaws</strong> in MariaDB itself — including file-system access via legacy table-name encoding, unauthorized password resets &  malicious SQL hidden inside database backups that detonates when an admin restores a dump.</p>
+    <p>The most dangerous detail in MariaDB's own disclosure is this: <strong>most of these flaws require only a low-privileged database login.</strong></p>
+    <p>For a central IT team, that is a serious headache. For an ISV shipping software to thousands of small businesses, it is a catastrophic architectural flaw:</p>
+    <p><strong>1. You Shipped the Database, So You Own the Blame.</strong> Local dental practices, small clinics &  franchise operators do not have DBAs. When they run your installer, they think they are running <em>your</em> software. If an attacker pivots from a phished front-desk PC or an exposed remote-support port using a default service account &amp; wipes or ransoms patient charts, nobody blames MariaDB. They sue you, cancel maintenance contracts &  torch your reputation across every industry forum.</p>
+    <p><strong>2. The End-of-Life Cliff Across Your Installed Base.</strong> MariaDB 10.6 — the workhorse LTS branch embedded in countless on-premise ISV installers — hit <strong>End of Life in July 2026</strong>. It will never receive patches for the October 9.9 flaws. Every customer still running an older major version of your software is permanently outside the security patch ecosystem &  shipping a major database engine upgrade inside a routine point release is an operational nightmare most ISVs keep deferring.</p>
+    <p><strong>3. Zero Visibility &amp; Zero Patch Cadence.</strong> Unlike a SaaS multi-tenant cloud where one engineering team patches one cluster on Tuesday night, on-premise ISVs have fragmented fleets scattered across thousands of local networks, VPNs &  third-party MSPs. You cannot force-patch a server you cannot reach &  most of your customers will ignore an optional database-engine upgrade notice until an incident occurs.</p>
+    <p><strong>4. Galera &amp; Multi-Site Replication Exposure.</strong> Multi-location practices &amp; regional groups using Galera synchronous replication to sync data between offices are running complex clustering software that recently carried a maximum-severity 10.0 RCE vulnerability — often configured once by an outside IT contractor &amp; never touched again.</p>
+    <p>This is not theory. Open Dental — the dental platform whose new installations run on MariaDB — documents its current release on MariaDB 10.11.10. The October flaws are fixed in 10.11.19. To Open Dental's credit, their own documentation recommends upgrading to the latest MariaDB patch. The gap between the version that ships &amp; the version that is safe is exactly the gap this article is about  &  closing it depends on thousands of individual offices actually applying a database patch.</p>
+
+    <h2>The Wartime Reality Check</h2>
+    <p>You do not need to be a defense contractor to be collateral damage in an automated cyber campaign. Threat actors do not hand-craft exploits for individual dental offices or regional distributors — they scan for known, unpatched versions, default service credentials &  exposed ports at internet scale. When critical disclosures sit unpatched across thousands of identical ISV installations, your entire customer base shares the exact same skeleton key.</p>
+
+    <h2>What Every ISV Leadership Team Must Do Now</h2>
+    <p>Treating an embedded open-source database as "free infrastructure" only works until the first fleet-wide security crisis. If your product ships on Community MariaDB, treat this as a board-level product risk:</p>
+    <p><strong>Audit Your Installed Fleet Immediately.</strong> Identify what percentage of your active customer base is running end-of-life branches like MariaDB 10.6 or unpatched 10.11/11.x builds.</p>
+    <p><strong>Lock Down Default Credentials &amp; Privilege Sprawl.</strong> Eliminate shared or low-privileged service accounts that have broad schema, file, or backup-restore privileges — remembering that the October 2026 flaws turn a basic login into full-system compromise.</p>
+    <p><strong>Decouple &amp; Modernize Your Upgrade Path.</strong> Stop bundling major database engine jumps solely into manual, full-stack forklift upgrades that customers delay for years. Build automated, verified upgrade tooling — or accelerate your transition to a managed cloud architecture where your team actually owns the patch cadence.</p>
+    <p>Open-source software is only free when somebody owns the lifecycle. When you ship MariaDB into thousands of offices that lack DBAs, <strong>that owner is you</strong> — whether you budgeted for it or not.</p>
+
+    <div class="share-row">
+      <span class="share-label">Share this article:</span>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmodeltweaking.com%2Ffree-database-liability.html" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmodeltweaking.com%2Ffree-database-liability.html&amp;text=Your%20%22Free%22%20Database%20Is%20a%20Ticking%20Liability%20Across%20Every%20Customer%20Site" target="_blank" rel="noopener">X</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmodeltweaking.com%2Ffree-database-liability.html" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://wa.me/?text=Your%20%22Free%22%20Database%20Is%20a%20Ticking%20Liability%20Across%20Every%20Customer%20Site%20https%3A//modeltweaking.com/free-database-liability.html" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:?subject=Your%20%22Free%22%20Database%20Is%20a%20Ticking%20Liability%20Across%20Every%20Customer%20Site&amp;body=Worth%20a%20read%3A%20https%3A//modeltweaking.com/free-database-liability.html">Email</a>
+    </div>
+    <p class="article-cta">Shipping software on a database nobody owns — or running a business on tools nobody maintains? <a href="index.html#contact">Start a conversation</a> — tell us which teams &amp; tools are in play &  we'll reply with honest first thoughts.</p>
+    <p class="article-back"><a href="index.html">← Back to ModelTweaking</a></p>
+  </div>
+</main>
+
+<!-- TEMPLATE:FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-newsletter" aria-label="Newsletter signup">
+      <h2 class="footer-nl-title">The ModelTweaking Letter</h2>
+      <p class="footer-nl-body">Muse for enterprise, deployed with a human quarterback. Practical notes on agents, connectors &amp; governance for business teams.</p>
+      <form class="nl-form" action="https://yankee-cs.beehiiv.com/subscribe" method="get" target="_blank">
+        <input type="email" name="email" required placeholder="Your email" aria-label="Email address">
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+      <p class="fine">Prefer a subscribe page? <a href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a></p>
+    </div>
+    <p class="footer-nav"><a href="index.html#enterprise">Enterprise</a> · <a href="index.html#large-business">Large Business</a> · <a href="articles.html">Articles</a> · <a href="developers.html">Developers</a> · <a href="fake-news.html">Fake News</a> · <a href="reading.html">Reading</a> · <a href="method.html">Method</a> · <a href="methodology.html">Methodology</a> · <a href="index.html#contact">Ask Chris</a></p>
+    <p>© 2026 ModelTweaking</p>
+    <p class="fine">Private AI sprint for experienced professionals. Small business AI sprint for owner-led teams. Human directs, AI does the legwork, human verifies.</p>
+    <p class="fine">Reach us at <a href="mailto:chrisluckey@muse.ai">chrisluckey@muse.ai</a> · <a href="tel:+14153357529">(415) 335-7529</a></p>
+  </div>
+</footer>
+<!-- TEMPLATE:FOOTER:END -->
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41d44d6abef64201b4d9bd29026b1710"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
