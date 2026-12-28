@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15-Min Callback | Chris &amp; Muse | ModelTweaking</title>
+  <meta name="description" content="Skip the form. Talk to Chris &amp; Muse for 15 minutes. Leave your number &amp; get a live conversation showing Muse working in a real workflow.">
+  <link rel="canonical" href="https://modeltweaking.com/callback-15min.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ModelTweaking">
+  <meta property="og:title" content="Skip the form. Talk to Chris &amp; Muse for 15 minutes.">
+  <meta property="og:description" content="Leave your number, pick a topic &amp; get a real 15-minute callback showing Muse working in a real workflow.">
+  <meta property="og:url" content="https://modeltweaking.com/callback-15min.html">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="15-Min Callback | Chris &amp; Muse">
+  <meta name="twitter:description" content="Drop your number. Muse preps the brief. Chris &amp; Muse call you back for 15 minutes.">
+
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-2FP2TWNP2H");
+  </script>
+
+  <!-- Cloudflare Web Analytics Beacon (replace data-cf-beacon token if needed on production) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"41d44d6abef64201b4d9bd29026b1710"}'></script>
+
+  <style>
+    :root {
+      --mt-bg: #0e111a;
+      --mt-slate: #131722;
+      --mt-surface: #191f2e;
+      --mt-surface-elev: #20273b;
+      --mt-border: rgba(255, 255, 255, 0.09);
+      --mt-border-strong: rgba(255, 255, 255, 0.16);
+      --mt-text: #f3f5fa;
+      --mt-text-muted: #a2aec4;
+      --mt-text-dim: #7c88a1;
+      --mt-teal: #0ea5a4;
+      --mt-teal-soft: rgba(14, 165, 164, 0.14);
+      --mt-teal-glow: rgba(14, 165, 164, 0.35);
+      --mt-violet: #7c5cff;
+      --mt-violet-soft: rgba(124, 92, 255, 0.16);
+      --mt-violet-glow: rgba(124, 92, 255, 0.35);
+      --mt-danger: #f87171;
+      --mt-radius: 14px;
+      --mt-radius-sm: 10px;
+      --mt-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--mt-bg);
+      color: var(--mt-text);
+      font-family: var(--mt-font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 75% 45% at 15% 0%, rgba(14, 165, 164, 0.12), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 88% 8%, rgba(124, 92, 255, 0.14), transparent 60%),
+        var(--mt-bg);
+      color: var(--mt-text);
+      line-height: 1.5;
+    }
+
+    /* Standalone preview header */
+    .mt-standalone-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(14, 17, 26, 0.86);
+      border-bottom: 1px solid var(--mt-border);
+    }
+
+    .mt-header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .mt-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .mt-wordmark .mt-tw {
+      color: var(--mt-violet);
+    }
+
+    .mt-header-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .mt-header-nav a.mt-nav-link {
+      color: var(--mt-text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .mt-header-nav a.mt-nav-link:hover {
+      color: #ffffff;
+    }
+
+    /* Embeddable Header / Floating Trigger Pill */
+    .mt-callback-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--mt-surface);
+      border: 1px solid rgba(14, 165, 164, 0.45);
+      color: #ffffff;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .mt-callback-pill:hover {
+      border-color: var(--mt-teal);
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(14, 165, 164, 0.28);
+    }
+
+    .mt-pulse-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mt-teal);
+      flex-shrink: 0;
+    }
+
+    .mt-pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--mt-teal);
+      opacity: 0.7;
+      animation: mtPulse 2.1s ease-out infinite;
+    }
+
+    @keyframes mtPulse {
+      0% { transform: scale(0.75); opacity: 0.85; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    /* Main embed wrapper */
+    .mt-page-main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* === SCOPED EMBEDDABLE SECTION STYLES === */
+    #callback-15 {
+      --cb-accent: var(--mt-teal);
+      --cb-accent-soft: var(--mt-teal-soft);
+      --cb-accent-glow: var(--mt-teal-glow);
+      position: relative;
+      background: var(--mt-slate);
+      border: 1px solid var(--mt-border-strong);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+      transition: border-color 0.28s ease;
+    }
+
+    #callback-15::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cb-accent), var(--mt-violet), transparent 90%);
+      transition: background 0.28s ease;
+    }
+
+    #callback-15[data-theme="violet"] {
+      --cb-accent: var(--mt-violet);
+      --cb-accent-soft: var(--mt-violet-soft);
+      --cb-accent-glow: var(--mt-violet-glow);
+    }
+
+    .cb-top-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--mt-border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--mt-text-muted);
+      margin-bottom: 18px;
+    }
+
+    .cb-top-meta .mt-pulse-dot {
+      background: var(--cb-accent);
+    }
+
+    .cb-top-meta .mt-pulse-dot::after {
+      border-color: var(--cb-accent);
+    }
+
+    .cb-header {
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .cb-title {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .cb-title .cb-accent-text {
+      color: var(--cb-accent);
+      transition: color 0.25s ease;
+    }
+
+    .cb-subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--mt-text-muted);
+      max-width: 620px;
+    }
+
+    /* 3-Step Live Visual Flow */
+    .cb-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .cb-step {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 16px;
+      background: var(--mt-surface);
+      border: 1px solid var(--mt-border);
+      border-radius: var(--mt-radius);
+      transition: border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .cb-step.is-active {
+      border-color: var(--cb-accent);
+      background: linear-gradient(145deg, var(--mt-surface-elev), var(--mt-surface));
+    }
+
+    .cb-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--cb-accent-soft);
+      border: 1px solid var(--cb-accent);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cb-step-body h3 {
+      margin: 0 0 3px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .cb-step-body p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--mt-text-muted);
+      line-height: 1.4;
+    }
+
+    /* Main 2-column grid for Topic+Brief & Form */
+    .cb-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .cb-panel {
+      background: var(--mt-surface);
+      border: 1px solid var(--mt-border);
+      border-radius: var(--mt-radius);
+      padding: 22px;
+    }
+
+    .cb-label-eyebrow {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mt-text-dim);
+      margin-bottom: 12px;
+    }
+
+    /* Interactive Topic Pills */
+    .cb-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    .cb-pill-btn {
+      appearance: none;
+      border: 1px solid var(--mt-border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--mt-text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cb-pill-btn:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .cb-pill-btn[aria-pressed="true"] {
+      background: var(--cb-accent-soft);
+      border-color: var(--cb-accent);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px var(--cb-accent), 0 0 18px var(--cb-accent-glow);
+    }
+
+    /* Tailored Brief Preview Card */
+    .cb-preview-card {
+      background: var(--mt-slate);
+      border: 1px solid var(--mt-border);
+      border-radius: var(--mt-radius-sm);
+      padding: 16px;
+    }
+
+    .cb-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cb-preview-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cb-accent);
+    }
+
+    .cb-preview-time {
+      font-size: 0.74rem;
+      color: var(--mt-text-dim);
+    }
+
+    .cb-preview-title {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .cb-preview-list {
+      margin: 0;
+      padding: 0 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.85rem;
+      color: var(--mt-text-muted);
+    }
+
+    .cb-preview-list li::marker {
+      color: var(--cb-accent);
+    }
+
+    /* Callback Form */
+    .cb-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cb-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cb-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cb-field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--mt-text-muted);
+    }
+
+    .cb-field label .cb-opt {
+      font-weight: 400;
+      color: var(--mt-text-dim);
+    }
+
+    .cb-input,
+    .cb-select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--mt-radius-sm);
+      border: 1px solid var(--mt-border-strong);
+      background: var(--mt-slate);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .cb-input::placeholder {
+      color: var(--mt-text-dim);
+    }
+
+    .cb-input:focus,
+    .cb-select:focus {
+      border-color: var(--cb-accent);
+      box-shadow: 0 0 0 3px var(--cb-accent-soft);
+    }
+
+    .cb-input.has-error {
+      border-color: var(--mt-danger);
+    }
+
+    .cb-window-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .cb-window-btn {
+      appearance: none;
+      padding: 9px 10px;
+      border-radius: var(--mt-radius-sm);
+      border: 1px solid var(--mt-border);
+      background: var(--mt-slate);
+      color: var(--mt-text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .cb-window-btn:hover {
+      border-color: var(--mt-border-strong);
+      color: #ffffff;
+    }
+
+    .cb-window-btn[aria-pressed="true"] {
+      background: var(--cb-accent-soft);
+      border-color: var(--cb-accent);
+      color: #ffffff;
+    }
+
+    .cb-error-msg {
+      display: none;
+      font-size: 0.82rem;
+      color: var(--mt-danger);
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .cb-error-msg.is-visible {
+      display: block;
+    }
+
+    .cb-submit {
+      appearance: none;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: var(--mt-radius-sm);
+      background: linear-gradient(135deg, var(--mt-teal), #0d8d8c);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
+    }
+
+    #callback-15[data-theme="violet"] .cb-submit {
+      background: linear-gradient(135deg, var(--mt-violet), #5f3ee0);
+    }
+
+    .cb-submit:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 24px var(--cb-accent-glow);
+    }
+
+    .cb-submit:active {
+      transform: translateY(0);
+    }
+
+    .cb-fineprint {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--mt-text-dim);
+      text-align: center;
+    }
+
+    /* Confirmation state */
+    .cb-confirm {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cb-confirm.is-visible {
+      display: flex;
+    }
+
+    .cb-confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(14, 165, 164, 0.16);
+      border: 1px solid var(--mt-teal);
+      color: #8cebe9;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cb-confirm h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .cb-confirm p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--mt-text-muted);
+    }
+
+    .cb-summary-box {
+      background: var(--mt-slate);
+      border: 1px solid var(--mt-border);
+      border-radius: var(--mt-radius-sm);
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      color: var(--mt-text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cb-summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 5px;
+    }
+
+    .cb-summary-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cb-summary-key {
+      color: var(--mt-text-dim);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .cb-summary-val {
+      color: #ffffff;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .cb-handoff-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .cb-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 12px;
+      border-radius: var(--mt-radius-sm);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--mt-border-strong);
+      background: var(--mt-surface-elev);
+      color: #ffffff;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .cb-action-btn.is-primary {
+      background: var(--cb-accent);
+      border-color: var(--cb-accent);
+      color: #ffffff;
+    }
+
+    .cb-action-btn:hover {
+      border-color: #ffffff;
+    }
+
+    .cb-secondary-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cb-text-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      color: var(--mt-text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .cb-text-btn:hover {
+      color: #ffffff;
+    }
+
+    .cb-toast {
+      font-size: 0.8rem;
+      color: #8cebe9;
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .mt-standalone-footer {
+      border-top: 1px solid var(--mt-border);
+      padding: 24px 20px 36px;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--mt-text-dim);
+    }
+
+    .mt-standalone-footer a {
+      color: var(--mt-text-muted);
+      text-decoration: none;
+    }
+
+    .mt-standalone-footer a:hover {
+      color: #ffffff;
+    }
+
+    /* Floating corner trigger pill (optional embed) */
+    .mt-floating-callback {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 35;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .cb-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .cb-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      #callback-15 {
+        padding: 24px 18px;
+        border-radius: 16px;
+      }
+
+      .cb-panel {
+        padding: 16px;
+      }
+
+      .cb-row,
+      .cb-handoff-actions,
+      .cb-window-pills {
+        grid-template-columns: 1fr;
+      }
+
+      .mt-header-nav .mt-nav-link {
+        display: none;
+      }
+
+      .mt-floating-callback {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Standalone Preview Header -->
+  <header class="mt-standalone-header">
+    <div class="mt-header-inner">
+      <a class="mt-wordmark" href="https://modeltweaking.com">
+        <span>Model<span class="mt-tw">Tweaking</span></span>
+      </a>
+      <nav class="mt-header-nav" aria-label="Primary navigation">
+        <a class="mt-nav-link" href="https://modeltweaking.com/articles.html">Articles</a>
+        <a class="mt-nav-link" href="https://modeltweaking.com/pricing.html">Pricing</a>
+        <a class="mt-nav-link" href="https://modeltweaking.com/saas-deprecator.html">SaaS Deprecator</a>
+        <!-- Header trigger pill (copy this into site nav) -->
+        <a class="mt-callback-pill" href="#callback-15" id="mt-header-pill">
+          <span class="mt-pulse-dot" aria-hidden="true"></span>
+          <span>15-min callback</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mt-page-main">
+
+    <!-- EMBED START: callback-15 -->
+    <section id="callback-15" data-theme="teal" aria-labelledby="cb-heading">
+      <div class="cb-top-meta">
+        <span class="mt-pulse-dot" aria-hidden="true"></span>
+        <span>Live Callback &bull; Chris &amp; Muse</span>
+      </div>
+
+      <div class="cb-header">
+        <h2 class="cb-title" id="cb-heading">
+          Skip the form. Talk to <span class="cb-accent-text">Chris &amp; Muse</span> for 15 minutes.
+        </h2>
+        <p class="cb-subtitle">
+          Leave your number &amp; get a real 15-min conversation showing Muse working inside a real workflow. No slide deck. No discovery maze.
+        </p>
+      </div>
+
+      <!-- 3-Step Live Visual Flow -->
+      <div class="cb-flow" aria-label="How the 15-minute callback works">
+        <div class="cb-step is-active" id="cb-step-1">
+          <div class="cb-step-num" aria-hidden="true">1</div>
+          <div class="cb-step-body">
+            <h3>Drop your number</h3>
+            <p>Name, phone &amp; best callback window.</p>
+          </div>
+        </div>
+        <div class="cb-step" id="cb-step-2">
+          <div class="cb-step-num" aria-hidden="true">2</div>
+          <div class="cb-step-body">
+            <h3>Muse preps the brief</h3>
+            <p>3-bullet summary ready before we dial.</p>
+          </div>
+        </div>
+        <div class="cb-step" id="cb-step-3">
+          <div class="cb-step-num" aria-hidden="true">3</div>
+          <div class="cb-step-body">
+            <h3>We call you back</h3>
+            <p>15-min live chat with Chris &amp; Muse.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic Pills + Live Brief Preview | Callback Form -->
+      <div class="cb-grid">
+        <div class="cb-panel">
+          <span class="cb-label-eyebrow">What do you want to pressure-test?</span>
+          <div class="cb-pills" role="group" aria-label="Callback topic">
+            <button type="button" class="cb-pill-btn" data-topic="bi" aria-pressed="true">Drop a BI / Analytics tool</button>
+            <button type="button" class="cb-pill-btn" data-topic="saas" aria-pressed="false">Drop a SaaS app</button>
+            <button type="button" class="cb-pill-btn" data-topic="sprint" aria-pressed="false">Custom AI sprint</button>
+            <button type="button" class="cb-pill-btn" data-topic="explore" aria-pressed="false">Just exploring</button>
+          </div>
+
+          <div class="cb-preview-card" aria-live="polite">
+            <div class="cb-preview-head">
+              <span class="cb-preview-tag" id="cb-brief-tag">Muse Brief Preview</span>
+              <span class="cb-preview-time">15-min call</span>
+            </div>
+            <h3 class="cb-preview-title" id="cb-brief-title">BI &amp; Analytics Tool Review</h3>
+            <ul class="cb-preview-list" id="cb-brief-bullets">
+              <li>Map the dashboards your team actually opens each week.</li>
+              <li>Show Muse pulling live answers straight from your existing data.</li>
+              <li>Flag which license costs stay or go without losing reporting capability.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cb-panel">
+          <!-- Request Form -->
+          <form class="cb-form" id="cb-form" novalidate>
+            <span class="cb-label-eyebrow">Request your callback</span>
+
+            <div class="cb-row">
+              <div class="cb-field">
+                <label for="cb-name">Name</label>
+                <input class="cb-input" id="cb-name" name="name" type="text" autocomplete="name" placeholder="Jordan Lee" required>
+              </div>
+              <div class="cb-field">
+                <label for="cb-phone">Phone number</label>
+                <input class="cb-input" id="cb-phone" name="phone" type="tel" autocomplete="tel" placeholder="(617) 555-0194" required>
+              </div>
+            </div>
+
+            <div class="cb-field">
+              <label>Best callback window</label>
+              <div class="cb-window-pills" role="group" aria-label="Best callback window">
+                <button type="button" class="cb-window-btn" data-window="Today" aria-pressed="true">Today</button>
+                <button type="button" class="cb-window-btn" data-window="Tomorrow morning" aria-pressed="false">Tomorrow morning</button>
+                <button type="button" class="cb-window-btn" data-window="Tomorrow afternoon" aria-pressed="false">Tomorrow afternoon</button>
+                <button type="button" class="cb-window-btn" data-window="This week" aria-pressed="false">This week</button>
+              </div>
+            </div>
+
+            <div class="cb-field">
+              <label for="cb-note">Which tool or headache? <span class="cb-opt">(optional)</span></label>
+              <input class="cb-input" id="cb-note" name="note" type="text" maxlength="160" placeholder="Example: Tableau seats, Zapier sprawl or weekly reporting">
+            </div>
+
+            <div class="cb-error-msg" id="cb-error" role="alert"></div>
+
+            <button type="submit" class="cb-submit" id="cb-submit-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>Queue My 15-Min Callback</span>
+            </button>
+
+            <p class="cb-fineprint">
+              Static handoff ready on day one: sends straight via email or SMS with your brief pre-filled.
+            </p>
+          </form>
+
+          <!-- Instant Confirmation State -->
+          <div class="cb-confirm" id="cb-confirm" aria-live="polite">
+            <span class="cb-confirm-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Brief Ready</span>
+            </span>
+
+            <h3>You are queued for Chris &amp; Muse.</h3>
+            <p>Pick your one-tap handoff below so your number &amp; brief land straight with Chris &amp; Muse. No extra typing needed.</p>
+
+            <div class="cb-summary-box" id="cb-summary-box"></div>
+
+            <div class="cb-handoff-actions">
+              <a class="cb-action-btn is-primary" id="cb-mailto-link" href="mailto:chrisluckey@muse.ai">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>Send via Email</span>
+              </a>
+              <a class="cb-action-btn" id="cb-sms-link" href="sms:+14153357529">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Send via SMS</span>
+              </a>
+            </div>
+
+            <div class="cb-secondary-actions">
+              <button type="button" class="cb-text-btn" id="cb-copy-btn">Copy brief to clipboard</button>
+              <button type="button" class="cb-text-btn" id="cb-reset-btn">Edit request</button>
+            </div>
+            <div class="cb-toast" id="cb-toast" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- EMBED END: callback-15 -->
+
+  </main>
+
+  <!-- Optional Floating Corner Trigger Pill (left side avoids WhatsApp pill on right) -->
+  <a class="mt-callback-pill mt-floating-callback" href="#callback-15" aria-label="Jump to 15-minute callback form">
+    <span class="mt-pulse-dot" aria-hidden="true"></span>
+    <span>15-min callback</span>
+  </a>
+
+  <footer class="mt-standalone-footer">
+    <div>
+      <strong style="color:#ffffff;">Model<span style="color:#7c5cff;">Tweaking</span></strong> &middot;
+      Practical AI workflows paired with Microsoft 365 &amp; Google Workspace.
+    </div>
+    <div>
+      <a href="https://modeltweaking.com">Home</a> &middot;
+      <a href="https://modeltweaking.com/pricing.html">Pricing</a> &middot;
+      <a href="https://yankee-cs.beehiiv.com/subscribe">The ModelTweaking Letter</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var HANDOFF_EMAIL = "chrisluckey@muse.ai";
+      var HANDOFF_SMS_NUMBER = "+14153357529";
+
+      var TOPICS = {
+        bi: {
+          label: "Drop a BI / Analytics tool",
+          theme: "teal",
+          title: "BI & Analytics Tool Review",
+          bullets: [
+            "Map the dashboards your team actually opens each week.",
+            "Show Muse pulling live answers straight from your existing data.",
+            "Flag which license costs stay or go without losing reporting capability."
+          ]
+        },
+        saas: {
+          label: "Drop a SaaS app",
+          theme: "violet",
+          title: "SaaS Replacement Brief",
+          bullets: [
+            "Pinpoint the one recurring SaaS tool creating copy-paste friction.",
+            "Pair Microsoft 365 or Google Workspace with an agent workflow live.",
+            "Outline the cutover checklist so your team keeps every capability."
+          ]
+        },
+        sprint: {
+          label: "Custom AI sprint",
+          theme: "teal",
+          title: "Custom AI Sprint Scoping",
+          bullets: [
+            "Pick one high-friction workflow that eats hours every week.",
+            "Define what a working 30-day replacement looks like on your stack.",
+            "List the exact permissions & handoff steps before writing code."
+          ]
+        },
+        explore: {
+          label: "Just exploring",
+          theme: "violet",
+          title: "15-Min Live Walkthrough",
+          bullets: [
+            "See Muse operate inside a real business workflow with no slide deck.",
+            "Bring one skeptical question about reliability, security or maintenance.",
+            "Leave with one practical workflow idea you can test this week."
+          ]
+        }
+      };
+
+      var state = {
+        topic: "bi",
+        window: "Today",
+        lastBriefText: ""
+      };
+
+      var section = document.getElementById("callback-15");
+      var briefTitle = document.getElementById("cb-brief-title");
+      var briefBullets = document.getElementById("cb-brief-bullets");
+      var topicButtons = document.querySelectorAll(".cb-pill-btn");
+      var windowButtons = document.querySelectorAll(".cb-window-btn");
+      var form = document.getElementById("cb-form");
+      var confirmBox = document.getElementById("cb-confirm");
+      var errorBox = document.getElementById("cb-error");
+      var nameInput = document.getElementById("cb-name");
+      var phoneInput = document.getElementById("cb-phone");
+      var noteInput = document.getElementById("cb-note");
+      var summaryBox = document.getElementById("cb-summary-box");
+      var mailtoLink = document.getElementById("cb-mailto-link");
+      var smsLink = document.getElementById("cb-sms-link");
+      var copyBtn = document.getElementById("cb-copy-btn");
+      var resetBtn = document.getElementById("cb-reset-btn");
+      var toast = document.getElementById("cb-toast");
+      var step1 = document.getElementById("cb-step-1");
+      var step2 = document.getElementById("cb-step-2");
+      var step3 = document.getElementById("cb-step-3");
+
+      function setActiveStep(stepNum) {
+        step1.classList.toggle("is-active", stepNum === 1);
+        step2.classList.toggle("is-active", stepNum === 2);
+        step3.classList.toggle("is-active", stepNum === 3);
+      }
+
+      function renderTopic() {
+        var info = TOPICS[state.topic];
+        if (!info) return;
+        section.setAttribute("data-theme", info.theme);
+        briefTitle.textContent = info.title;
+        while (briefBullets.firstChild) {
+          briefBullets.removeChild(briefBullets.firstChild);
+        }
+        info.bullets.forEach(function (item) {
+          var li = document.createElement("li");
+          li.textContent = item;
+          briefBullets.appendChild(li);
+        });
+        topicButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute("data-topic") === state.topic;
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        });
+      }
+
+      function renderWindow() {
+        windowButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute("data-window") === state.window;
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        });
+      }
+
+      function clearError() {
+        errorBox.textContent = "";
+        errorBox.classList.remove("is-visible");
+        nameInput.classList.remove("has-error");
+        phoneInput.classList.remove("has-error");
+      }
+
+      function showError(msg, focusEl) {
+        errorBox.textContent = msg;
+        errorBox.classList.add("is-visible");
+        if (focusEl) {
+          focusEl.classList.add("has-error");
+          focusEl.focus();
+        }
+      }
+
+      function appendSummaryRow(keyText, valText) {
+        var row = document.createElement("div");
+        row.className = "cb-summary-row";
+        var key = document.createElement("span");
+        key.className = "cb-summary-key";
+        key.textContent = keyText;
+        var val = document.createElement("span");
+        val.className = "cb-summary-val";
+        val.textContent = valText;
+        row.appendChild(key);
+        row.appendChild(val);
+        summaryBox.appendChild(row);
+      }
+
+      topicButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.topic = btn.getAttribute("data-topic");
+          renderTopic();
+          setActiveStep(2);
+        });
+      });
+
+      windowButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.window = btn.getAttribute("data-window");
+          renderWindow();
+        });
+      });
+
+      nameInput.addEventListener("input", clearError);
+      phoneInput.addEventListener("input", clearError);
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearError();
+
+        var name = nameInput.value.trim();
+        var phone = phoneInput.value.trim();
+        var digits = phone.replace(/\D/g, "");
+        var note = noteInput.value.trim();
+
+        if (name.length < 2) {
+          showError("Please enter your name so Chris & Muse know who to ask for.", nameInput);
+          return;
+        }
+        if (digits.length < 7) {
+          showError("Please enter a valid callback phone number (at least 7 digits).", phoneInput);
+          return;
+        }
+
+        var topicInfo = TOPICS[state.topic];
+        var briefLines = [
+          "15-Min Callback Request (ModelTweaking)",
+          "Name: " + name,
+          "Phone: " + phone,
+          "Window: " + state.window,
+          "Topic: " + topicInfo.label,
+          "Note: " + (note || "None provided"),
+          "Source: https://modeltweaking.com/callback-15min.html"
+        ];
+        state.lastBriefText = briefLines.join("\n");
+
+        while (summaryBox.firstChild) {
+          summaryBox.removeChild(summaryBox.firstChild);
+        }
+        appendSummaryRow("Name", name);
+        appendSummaryRow("Phone", phone);
+        appendSummaryRow("Window", state.window);
+        appendSummaryRow("Topic", topicInfo.label);
+        if (note) {
+          appendSummaryRow("Tool / Note", note);
+        }
+
+        var mailSubject = encodeURIComponent("15-min callback: " + name + " (" + topicInfo.label + ")");
+        var mailBody = encodeURIComponent(state.lastBriefText);
+        mailtoLink.href = "mailto:" + HANDOFF_EMAIL + "?subject=" + mailSubject + "&body=" + mailBody;
+        smsLink.href = "sms:" + HANDOFF_SMS_NUMBER + "?body=" + mailBody;
+
+        try {
+          if (typeof window.gtag === "function") {
+            window.gtag("event", "callback_15_submit", {
+              topic: state.topic,
+              window: state.window
+            });
+          }
+        } catch (err) {
+          /* ignore analytics errors */
+        }
+
+        toast.textContent = "";
+        form.style.display = "none";
+        confirmBox.classList.add("is-visible");
+        setActiveStep(3);
+      });
+
+      copyBtn.addEventListener("click", function () {
+        if (!state.lastBriefText) return;
+        function markCopied() {
+          toast.textContent = "Brief copied to clipboard.";
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(state.lastBriefText).then(markCopied).catch(function () {
+            fallbackCopy(state.lastBriefText, markCopied);
+          });
+        } else {
+          fallbackCopy(state.lastBriefText, markCopied);
+        }
+      });
+
+      function fallbackCopy(text, onDone) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          onDone();
+        } catch (err) {
+          toast.textContent = "Select the summary above to copy manually.";
+        }
+      }
+
+      resetBtn.addEventListener("click", function () {
+        confirmBox.classList.remove("is-visible");
+        form.style.display = "flex";
+        setActiveStep(1);
+        toast.textContent = "";
+      });
+
+      renderTopic();
+      renderWindow();
+    })();
+  </script>
+</body>
+</html>
