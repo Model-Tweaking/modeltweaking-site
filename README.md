@@ -23,5 +23,5 @@ This site is built & maintained with the Three-Lane AI Publishing Pipeline:
 
 No single AI researches, writes, critiques & deploys its own work. Each lane checks the one before it. A human holds the gate.
 
-- The methodology: https://modeltweaking.com/methodology
+- The methodology: https://modeltweaking.com/how-we-do-it
 - The whitepaper: https://modeltweaking.com/three-lane-ai-publishing-pipeline
