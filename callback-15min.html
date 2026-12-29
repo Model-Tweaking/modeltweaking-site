@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Call Muse + Chris | ModelTweaking</title>
-  <meta name="description" content="Leave your first name &amp; phone number for a 15-minute call with Muse &amp; Chris. Two fields, no bloat, plus a direct dial link.">
+  <title>Talk with Chris &amp; Muse | ModelTweaking</title>
+  <meta name="description" content="Pick a 15-minute callback time for Chris &amp; Muse to call you back. Includes one-tap email request, Google Calendar invite &amp; .ics download.">
   <link rel="canonical" href="https://modeltweaking.com/callback-15min.html">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ModelTweaking">
-  <meta property="og:title" content="Call Muse + Chris | ModelTweaking">
-  <meta property="og:description" content="Leave your first name &amp; phone number for a 15-minute call with Muse &amp; Chris.">
+  <meta property="og:title" content="Talk with Chris &amp; Muse | ModelTweaking">
+  <meta property="og:description" content="Leave your first name, phone number &amp; callback time. We call you back for 15 minutes with a calendar invite ready.">
   <meta property="og:url" content="https://modeltweaking.com/callback-15min.html">
   <meta property="og:image" content="https://modeltweaking.com/share-whitepapers.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Call Muse + Chris | ModelTweaking">
-  <meta name="twitter:description" content="Two fields. One click. Or dial directly right below.">
+  <meta name="twitter:title" content="Talk with Chris &amp; Muse | ModelTweaking">
+  <meta name="twitter:description" content="First name, phone number &amp; callback time. Instant email request, Google Calendar invite &amp; .ics download.">
   <meta name="twitter:image" content="https://modeltweaking.com/share-whitepapers.jpg">
 
   <link rel="icon" href="https://modeltweaking.com/favicon.ico">
@@ -53,9 +53,7 @@
       --mt-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -73,7 +71,6 @@
       padding: 0 20px;
     }
 
-    /* Cycle 3 header shell */
     .site-header {
       position: sticky;
       top: 0;
@@ -101,9 +98,7 @@
       white-space: nowrap;
     }
 
-    .wordmark span {
-      color: var(--mt-violet);
-    }
+    .wordmark span { color: var(--mt-violet); }
 
     .desk-nav {
       display: flex;
@@ -123,17 +118,10 @@
     }
 
     .desk-nav a:hover,
-    .desk-more summary:hover {
-      color: #ffffff;
-    }
+    .desk-more summary:hover { color: #ffffff; }
 
-    .desk-more {
-      position: relative;
-    }
-
-    .desk-more summary::-webkit-details-marker {
-      display: none;
-    }
+    .desk-more { position: relative; }
+    .desk-more summary::-webkit-details-marker { display: none; }
 
     .desk-more-menu {
       position: absolute;
@@ -181,10 +169,7 @@
       transform: translateY(-1px);
     }
 
-    .mob-menu {
-      display: none;
-      position: relative;
-    }
+    .mob-menu { display: none; position: relative; }
 
     .mob-menu summary {
       list-style: none;
@@ -195,9 +180,7 @@
       padding: 6px;
     }
 
-    .mob-menu summary::-webkit-details-marker {
-      display: none;
-    }
+    .mob-menu summary::-webkit-details-marker { display: none; }
 
     .mob-drawer {
       position: absolute;
@@ -243,16 +226,15 @@
       text-align: center;
     }
 
-    /* Ultra-simple 2-field callback page */
     .cb-main {
       background:
         radial-gradient(ellipse 70% 45% at 22% 0%, rgba(108, 75, 244, 0.16), transparent 65%),
         var(--mt-ground);
-      padding: 64px 0 80px;
+      padding: 58px 0 76px;
     }
 
     .cb-card {
-      max-width: 500px;
+      max-width: 520px;
       margin: 0 auto;
       background: var(--mt-surface);
       border: 1px solid var(--mt-border-strong);
@@ -277,7 +259,7 @@
 
     .cb-card h1 {
       margin: 0 0 10px;
-      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-size: clamp(1.75rem, 4vw, 2.2rem);
       line-height: 1.15;
       letter-spacing: -0.025em;
       color: #ffffff;
@@ -290,9 +272,7 @@
       line-height: 1.55;
     }
 
-    .cb-field {
-      margin-bottom: 16px;
-    }
+    .cb-field { margin-bottom: 16px; }
 
     .cb-field label {
       display: block;
@@ -304,24 +284,35 @@
 
     .cb-field input {
       width: 100%;
-      padding: 13px 14px;
+      padding: 12px 13px;
       border-radius: 10px;
       border: 1px solid var(--mt-border-strong);
       background: var(--mt-input);
       color: #ffffff;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-family: inherit;
       outline: none;
+      color-scheme: dark;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .cb-field input::placeholder {
-      color: #6b7690;
-    }
+    .cb-field input::placeholder { color: #6b7690; }
 
     .cb-field input:focus {
       border-color: var(--mt-violet);
       box-shadow: 0 0 0 3px rgba(108, 75, 244, 0.24);
+    }
+
+    .cb-slot-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 10px;
+    }
+
+    .cb-tz-note {
+      margin: 6px 0 0;
+      font-size: 0.8rem;
+      color: var(--mt-dim);
     }
 
     .cb-submit {
@@ -346,18 +337,88 @@
 
     .cb-status {
       margin: 12px 0 0;
-      min-height: 1.3em;
+      min-height: 1.2em;
       font-size: 0.88rem;
       color: var(--mt-muted);
     }
 
-    .cb-status.is-error {
-      color: var(--mt-error);
+    .cb-status.is-error { color: var(--mt-error); }
+
+    .cb-confirm {
+      display: none;
+      margin-top: 4px;
     }
 
-    .cb-status.is-ok {
-      color: var(--mt-ok);
+    .cb-confirm.is-open { display: block; }
+
+    .cb-summary {
+      background: var(--mt-input);
+      border: 1px solid rgba(108, 75, 244, 0.45);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      color: #e6ebfa;
     }
+
+    .cb-summary strong { color: #ffffff; }
+    .cb-summary p { margin: 4px 0; }
+
+    .cb-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .cb-btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--mt-border-strong);
+      background: #232a3f;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cb-btn-action:hover {
+      background: #2c3550;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .cb-btn-action.is-primary {
+      background: var(--mt-violet);
+      border-color: var(--mt-violet);
+      font-weight: 700;
+    }
+
+    .cb-btn-action.is-primary:hover {
+      background: var(--mt-violet-hover);
+      border-color: var(--mt-violet-hover);
+    }
+
+    .cb-edit-link {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--mt-muted);
+      font-size: 0.86rem;
+      font-family: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .cb-edit-link:hover { color: #ffffff; }
 
     .cb-direct {
       margin-top: 22px;
@@ -375,11 +436,8 @@
       text-underline-offset: 4px;
     }
 
-    .cb-direct a:hover {
-      color: #ffffff;
-    }
+    .cb-direct a:hover { color: #ffffff; }
 
-    /* Footer */
     .site-footer {
       background: var(--mt-deep);
       border-top: 1px solid var(--mt-border);
@@ -441,26 +499,14 @@
       text-underline-offset: 3px;
     }
 
-    .footer-newsletter a:hover {
-      color: #ffffff;
-    }
+    .footer-newsletter a:hover { color: #ffffff; }
 
     @media (max-width: 780px) {
-      .desk-nav {
-        display: none;
-      }
-
-      .mob-menu {
-        display: block;
-      }
-
-      .cb-main {
-        padding: 40px 0 56px;
-      }
-
-      .cb-card {
-        padding: 26px 20px 22px;
-      }
+      .desk-nav { display: none; }
+      .mob-menu { display: block; }
+      .cb-main { padding: 40px 0 56px; }
+      .cb-card { padding: 26px 20px 22px; }
+      .cb-slot-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -486,7 +532,7 @@
             <a href="https://modeltweaking.com/contact.html">Contact</a>
           </div>
         </details>
-        <a class="nav-call-btn" href="https://modeltweaking.com/callback-15min">Call Muse + Chris</a>
+        <a class="nav-call-btn" href="https://modeltweaking.com/callback-15min">Talk with Chris &amp; Muse</a>
       </nav>
 
       <details class="mob-menu">
@@ -509,7 +555,7 @@
           <a href="https://modeltweaking.com/reading.html">Reading</a>
           <a href="https://modeltweaking.com/pricing.html">Pricing</a>
           <a href="https://modeltweaking.com/contact.html">Contact</a>
-          <a class="nav-call-btn" href="https://modeltweaking.com/callback-15min">Call Muse + Chris</a>
+          <a class="nav-call-btn" href="https://modeltweaking.com/callback-15min">Talk with Chris &amp; Muse</a>
         </nav>
       </details>
     </div>
@@ -519,9 +565,9 @@
   <main class="cb-main">
     <div class="wrap">
       <section class="cb-card" aria-labelledby="cb-heading">
-        <p class="cb-kicker">15-minute call</p>
-        <h1 id="cb-heading">Call Muse + Chris</h1>
-        <p class="cb-sub">Leave your first name &amp; phone number. Clicking below opens a pre-filled email ready to send.</p>
+        <p class="cb-kicker">15-minute callback</p>
+        <h1 id="cb-heading">Talk with Chris &amp; Muse</h1>
+        <p class="cb-sub">Pick a time &amp; we call you back for 15 minutes. No bloated form, plus an instant calendar invite ready on the next step.</p>
 
         <form id="cb-simple-form" novalidate>
           <div class="cb-field">
@@ -534,9 +580,30 @@
             <input id="cb-phone" name="phone" type="tel" autocomplete="tel" placeholder="555-234-5678" required>
           </div>
 
-          <button class="cb-submit" type="submit">Request Call Muse + Chris</button>
+          <div class="cb-field">
+            <label for="cb-date">Preferred callback time (15 minutes)</label>
+            <div class="cb-slot-row">
+              <input id="cb-date" name="cb_date" type="date" aria-label="Callback date" required>
+              <input id="cb-time" name="cb_time" type="time" step="900" aria-label="Callback time" required>
+            </div>
+            <p class="cb-tz-note" id="cb-tz-note">Times shown in your local time zone.</p>
+          </div>
+
+          <button class="cb-submit" type="submit">Continue to Calendar Invite &amp; Request</button>
           <p class="cb-status" id="cb-status" role="status" aria-live="polite"></p>
         </form>
+
+        <div class="cb-confirm" id="cb-confirm" aria-live="polite">
+          <div class="cb-summary" id="cb-summary"></div>
+
+          <div class="cb-actions">
+            <a class="cb-btn-action is-primary" id="cb-mailto-link" href="#">Send callback request</a>
+            <a class="cb-btn-action" id="cb-gcal-link" href="#" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+            <button class="cb-btn-action" id="cb-ics-btn" type="button">Download .ics calendar invite</button>
+          </div>
+
+          <button class="cb-edit-link" id="cb-edit-btn" type="button">Change name, number or time</button>
+        </div>
 
         <div class="cb-direct">
           Prefer to dial straight away? <a href="tel:+14153357529">415-335-7529</a>
@@ -571,22 +638,125 @@
   <script>
     (function () {
       var TARGET_EMAIL = "christopherejones@gmail.com";
+      var DURATION_MIN = 15;
       var form = document.getElementById("cb-simple-form");
       var nameInput = document.getElementById("cb-first-name");
       var phoneInput = document.getElementById("cb-phone");
+      var dateInput = document.getElementById("cb-date");
+      var timeInput = document.getElementById("cb-time");
+      var tzNote = document.getElementById("cb-tz-note");
       var statusEl = document.getElementById("cb-status");
+      var confirmBox = document.getElementById("cb-confirm");
+      var summaryEl = document.getElementById("cb-summary");
+      var mailtoLink = document.getElementById("cb-mailto-link");
+      var gcalLink = document.getElementById("cb-gcal-link");
+      var icsBtn = document.getElementById("cb-ics-btn");
+      var editBtn = document.getElementById("cb-edit-btn");
 
-      if (!form || !nameInput || !phoneInput || !statusEl) {
+      if (!form || !nameInput || !phoneInput || !dateInput || !timeInput || !statusEl || !confirmBox) {
         return;
       }
+
+      var currentIcsText = "";
+      var currentIcsName = "talk-with-chris-and-muse.ics";
+
+      function pad(num) {
+        return num < 10 ? "0" + num : String(num);
+      }
+
+      function toLocalDateStr(d) {
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+      }
+
+      function toLocalTimeStr(d) {
+        return pad(d.getHours()) + ":" + pad(d.getMinutes());
+      }
+
+      function toUtcStamp(d) {
+        return (
+          d.getUTCFullYear() +
+          pad(d.getUTCMonth() + 1) +
+          pad(d.getUTCDate()) +
+          "T" +
+          pad(d.getUTCHours()) +
+          pad(d.getUTCMinutes()) +
+          pad(d.getUTCSeconds()) +
+          "Z"
+        );
+      }
+
+      function escapeIcsText(str) {
+        return String(str)
+          .replace(/\\/g, "\\\\")
+          .replace(/;/g, "\\;")
+          .replace(/,/g, "\\,")
+          .replace(/\r?\n/g, "\\n");
+      }
+
+      function getTzLabel() {
+        try {
+          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (tz) {
+            return tz;
+          }
+        } catch (err) {
+          /* fallback below */
+        }
+        return "local time";
+      }
+
+      function setDefaultSlot() {
+        var now = new Date();
+        var slot = new Date(now.getTime() + 60 * 60 * 1000);
+        var mins = slot.getMinutes();
+        var rounded = Math.ceil(mins / 15) * 15;
+        slot.setMinutes(rounded, 0, 0);
+
+        if (slot.getHours() < 9) {
+          slot.setHours(9, 0, 0, 0);
+        } else if (slot.getHours() >= 18) {
+          slot.setDate(slot.getDate() + 1);
+          slot.setHours(10, 0, 0, 0);
+        }
+
+        dateInput.value = toLocalDateStr(slot);
+        timeInput.value = toLocalTimeStr(slot);
+
+        if (tzNote) {
+          tzNote.textContent = "Shown in your local time zone (" + getTzLabel() + ").";
+        }
+      }
+
+      function buildFriendlySlot(startDate) {
+        try {
+          var datePart = startDate.toLocaleDateString(undefined, {
+            weekday: "short",
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+          });
+          var timePart = startDate.toLocaleTimeString(undefined, {
+            hour: "numeric",
+            minute: "2-digit"
+          });
+          return datePart + " at " + timePart + " (" + getTzLabel() + ")";
+        } catch (err) {
+          return toLocalDateStr(startDate) + " " + toLocalTimeStr(startDate) + " (" + getTzLabel() + ")";
+        }
+      }
+
+      setDefaultSlot();
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         var firstName = nameInput.value.trim();
         var phoneRaw = phoneInput.value.trim();
         var digits = phoneRaw.replace(/\D/g, "");
+        var dateVal = dateInput.value;
+        var timeVal = timeInput.value;
 
         statusEl.className = "cb-status";
+        statusEl.textContent = "";
 
         if (!firstName) {
           statusEl.textContent = "Please enter your first name.";
@@ -602,19 +772,134 @@
           return;
         }
 
-        var subject = encodeURIComponent("Call Muse + Chris request from " + firstName);
-        var body = encodeURIComponent(
-          "Hi Chris & Muse,\n\n" +
-          "Please give me a quick 15-minute call.\n" +
-          "First name: " + firstName + "\n" +
-          "Phone number: " + phoneRaw + "\n" +
-          "Page: https://modeltweaking.com/callback-15min"
+        if (!dateVal || !timeVal) {
+          statusEl.textContent = "Please choose a preferred callback date & time.";
+          statusEl.classList.add("is-error");
+          dateInput.focus();
+          return;
+        }
+
+        var dParts = dateVal.split("-");
+        var tParts = timeVal.split(":");
+        var startDate = new Date(
+          Number(dParts[0]),
+          Number(dParts[1]) - 1,
+          Number(dParts[2]),
+          Number(tParts[0]),
+          Number(tParts[1]),
+          0,
+          0
         );
 
-        statusEl.textContent = "Opening your email app with your request pre-filled.";
-        statusEl.classList.add("is-ok");
-        window.location.href = "mailto:" + TARGET_EMAIL + "?subject=" + subject + "&body=" + body;
+        if (isNaN(startDate.getTime())) {
+          statusEl.textContent = "Please enter a valid callback date & time.";
+          statusEl.classList.add("is-error");
+          dateInput.focus();
+          return;
+        }
+
+        var endDate = new Date(startDate.getTime() + DURATION_MIN * 60 * 1000);
+        var friendly = buildFriendlySlot(startDate);
+        var eventTitle = "Talk with Chris & Muse: 15-min callback";
+        var eventDetails =
+          "15-minute callback with Chris & Muse.\n" +
+          "Caller: " + firstName + "\n" +
+          "We will call: " + phoneRaw + "\n" +
+          "Direct line: 415-335-7529\n" +
+          "Page: https://modeltweaking.com/callback-15min";
+
+        var mailSubject = encodeURIComponent("Talk with Chris & Muse callback request: " + firstName);
+        var mailBody = encodeURIComponent(
+          "Hi Chris & Muse,\n\n" +
+          "Please call me back for 15 minutes.\n" +
+          "First name: " + firstName + "\n" +
+          "Phone number: " + phoneRaw + "\n" +
+          "Preferred time: " + friendly + "\n" +
+          "Page: https://modeltweaking.com/callback-15min"
+        );
+        mailtoLink.href = "mailto:" + TARGET_EMAIL + "?subject=" + mailSubject + "&body=" + mailBody;
+
+        var gcalParams =
+          "action=TEMPLATE" +
+          "&text=" + encodeURIComponent(eventTitle) +
+          "&dates=" + toUtcStamp(startDate) + "/" + toUtcStamp(endDate) +
+          "&details=" + encodeURIComponent(eventDetails) +
+          "&location=" + encodeURIComponent("Phone call to " + phoneRaw);
+        gcalLink.href = "https://calendar.google.com/calendar/render?" + gcalParams;
+
+        var uid = "cb-" + startDate.getTime() + "-" + digits.slice(-4) + "@modeltweaking.com";
+        var icsLines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//ModelTweaking//Callback 15 Min//EN",
+          "CALSCALE:GREGORIAN",
+          "METHOD:PUBLISH",
+          "BEGIN:VEVENT",
+          "UID:" + uid,
+          "DTSTAMP:" + toUtcStamp(new Date()),
+          "DTSTART:" + toUtcStamp(startDate),
+          "DTEND:" + toUtcStamp(endDate),
+          "SUMMARY:" + escapeIcsText(eventTitle),
+          "DESCRIPTION:" + escapeIcsText(eventDetails),
+          "LOCATION:" + escapeIcsText("Phone call to " + phoneRaw),
+          "BEGIN:VALARM",
+          "TRIGGER:-PT10M",
+          "ACTION:DISPLAY",
+          "DESCRIPTION:" + escapeIcsText("Callback reminder: Talk with Chris & Muse in 10 minutes"),
+          "END:VALARM",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ];
+        currentIcsText = icsLines.join("\r\n");
+        currentIcsName = "talk-with-chris-and-muse-" + dateVal + ".ics";
+
+        summaryEl.innerHTML = "";
+        var p1 = document.createElement("p");
+        p1.innerHTML = "<strong>Ready for " + escapeHtml(firstName) + "</strong>";
+        var p2 = document.createElement("p");
+        p2.textContent = "We will call: " + phoneRaw;
+        var p3 = document.createElement("p");
+        p3.textContent = "When: " + friendly;
+        summaryEl.appendChild(p1);
+        summaryEl.appendChild(p2);
+        summaryEl.appendChild(p3);
+
+        form.style.display = "none";
+        confirmBox.classList.add("is-open");
       });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      if (icsBtn) {
+        icsBtn.addEventListener("click", function () {
+          if (!currentIcsText) {
+            return;
+          }
+          var blob = new Blob([currentIcsText], { type: "text/calendar;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement("a");
+          link.href = url;
+          link.download = currentIcsName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+      }
+
+      if (editBtn) {
+        editBtn.addEventListener("click", function () {
+          confirmBox.classList.remove("is-open");
+          form.style.display = "block";
+          nameInput.focus();
+        });
+      }
     })();
   </script>
 
