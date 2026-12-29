@@ -1,1 +1,24 @@
-{"booking":"https://modeltweaking.com/#contact","capabilities":["enterprise deployment","SaaS deprecation audit","M365 field guide"],"contact":"chrisluckey@muse.ai","description":"Muse enterprise deployment help. Human quarterback keeps expectations grounded.","independent":true,"name":"ModelTweaking","url":"https://modeltweaking.com"}
+{
+  "booking": "https://modeltweaking.com/callback-15min",
+  "capabilities": [
+    "AI agents for 5-to-75-person Microsoft 365 & Google Workspace shops",
+    "Human quarterback method",
+    "Muse deployment & agents",
+    "Claude writing & analysis",
+    "Website migrations",
+    "SaaS deprecation audit",
+    "Analytics layer deprecation"
+  ],
+  "contact": "chrisluckey@muse.ai",
+  "description": "AI agents for 5-to-75-person Microsoft 365 & Google Workspace shops. Human quarterback method across two disciplines: Muse deployment & agents, plus Claude writing & analysis. Any website, moved anywhere: managed end to end & built on after.",
+  "independent": true,
+  "links": {
+    "analytics_deprecator": "https://modeltweaking.com/analytics-deprecator",
+    "methodology": "https://modeltweaking.com/methodology",
+    "migrations": "https://modeltweaking.com/migrations",
+    "saas_deprecator": "https://modeltweaking.com/saas-deprecator",
+    "whitepaper": "https://modeltweaking.com/three-lane-ai-publishing-pipeline"
+  },
+  "name": "ModelTweaking",
+  "url": "https://modeltweaking.com"
+}

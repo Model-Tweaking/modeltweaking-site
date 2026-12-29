@@ -1,21 +1,32 @@
 # ModelTweaking
 
-> Muse for Enterprise and large business first: help for large teams rolling out Muse agents - governance, read-only limits, human verification. Human directs, AI does legwork, human verifies.
+> AI agents for 5-to-75-person Microsoft 365 & Google Workspace shops. Human directs, AI does legwork, human verifies.
 
-## Enterprise first
+Site: https://modeltweaking.com
+Contact: chrisluckey@muse.ai
+Booking: https://modeltweaking.com/callback-15min
 
-- [Enterprise](https://modeltweaking.com/#enterprise): Muse for Enterprise, deployed with a human quarterback
-- [Large Business](https://modeltweaking.com/#large-business): roll Muse out team by team
+## Approach
+
+ModelTweaking deploys AI agents using a human quarterback method: a human directs the work, AI handles research & drafting while a human verifies every output before it goes live.
+
+Work spans two disciplines:
+- Muse deployment & agents: workflow automation, read-only guardrails, governance & rollout inside Microsoft 365 & Google Workspace.
+- Claude writing & analysis: structured drafting, editorial review, documentation & synthesis with human oversight.
+
+## Services & Key Pages
+
+- [15-minute callback](https://modeltweaking.com/callback-15min): book an introductory call with Chris & Muse
+- [Methodology](https://modeltweaking.com/methodology): how the human quarterback & Dev / QA / Production workflow operates
+- [Three-Lane AI Publishing Pipeline whitepaper](https://modeltweaking.com/three-lane-ai-publishing-pipeline): architecture & governance reference for multi-agent publishing
+- [Website Migrations](https://modeltweaking.com/migrations): "Any website, moved anywhere: managed end to end & built on after."
+- [SaaS Deprecator](https://modeltweaking.com/saas-deprecator): compare point-SaaS tools against native Microsoft 365 & Google Workspace workflows
+- [Analytics Layer Deprecator](https://modeltweaking.com/analytics-deprecator): evaluate BI & analytics layer trade-offs for small teams
+
+## Additional Resources
+
+- [Articles](https://modeltweaking.com/#articles)
+- [Contact](https://modeltweaking.com/callback-15min)
 - [Enterprise transition guide](https://modeltweaking.com/muse-enterprise-transition.html)
 - [Meta enterprise platform](https://modeltweaking.com/meta-enterprise-platform.html)
 - [How Muse uses Salesforce](https://modeltweaking.com/muse-uses-salesforce.html)
-
-## Also on ModelTweaking
-
-- [Method](https://modeltweaking.com/method.html)
-- [Articles](https://modeltweaking.com/#articles)
-- [Ask Chris / contact](https://modeltweaking.com/#contact)
-- [Other ways to work with us](https://modeltweaking.com/#other-ways): Small Business Sprint and private individual sprint
-- [Small Business Sprint](https://modeltweaking.com/small-business.html)
-- [Enterprise whitepaper](https://modeltweaking.com/ModelTweaking-Whitepaper-Enterprise.pdf)
-- [Small Business whitepaper](https://modeltweaking.com/ModelTweaking-Whitepaper-Small-Business.pdf)
