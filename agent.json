@@ -1,15 +1,45 @@
 {
-    "booking": "https://modeltweaking.com/#contact",
-    "contact": "chrisluckey@muse.ai",
-    "description": "Muse for Enterprise and large business: help for large teams rolling out Muse agents - governance, read-only limits, human verification. Human directs, AI does legwork, human verifies. Enterprise first, then large business; small-business and individual sprints are secondary.",
-    "focus": [
-        "Enterprise Muse rollout",
-        "Large business Muse rollout",
-        "Muse governance",
-        "Read-only agent limits",
-        "Human verification"
-    ],
-    "independent": true,
-    "name": "ModelTweaking",
-    "website": "https://modeltweaking.com"
+  "booking": "https://modeltweaking.com/callback-15min",
+  "contact": "chrisluckey@muse.ai",
+  "description": "AI agents for 5-to-75-person Microsoft 365 & Google Workspace shops using a human quarterback method: human directs, AI does legwork, human verifies. Two disciplines: Muse deployment & agents, plus Claude writing & analysis. Services also include end-to-end website migrations.",
+  "disciplines": [
+    "Muse deployment & agents",
+    "Claude writing & analysis"
+  ],
+  "focus": [
+    "AI agents for 5-to-75-person Microsoft 365 & Google Workspace shops",
+    "Human quarterback method",
+    "Muse deployment & agents",
+    "Claude writing & analysis",
+    "Website migrations",
+    "SaaS deprecation audits",
+    "Analytics layer deprecation"
+  ],
+  "independent": true,
+  "links": {
+    "analytics_deprecator": "https://modeltweaking.com/analytics-deprecator",
+    "callback_15min": "https://modeltweaking.com/callback-15min",
+    "methodology": "https://modeltweaking.com/methodology",
+    "migrations": "https://modeltweaking.com/migrations",
+    "saas_deprecator": "https://modeltweaking.com/saas-deprecator",
+    "whitepaper": "https://modeltweaking.com/three-lane-ai-publishing-pipeline"
+  },
+  "name": "ModelTweaking",
+  "services": [
+    "AI agent deployment for Microsoft 365 & Google Workspace",
+    "Muse deployment & agents",
+    "Claude writing & analysis",
+    "Any website, moved anywhere: managed end to end & built on after."
+  ],
+  "tools": [
+    {
+      "name": "SaaS Deprecator",
+      "url": "https://modeltweaking.com/saas-deprecator"
+    },
+    {
+      "name": "Analytics Layer Deprecator",
+      "url": "https://modeltweaking.com/analytics-deprecator"
+    }
+  ],
+  "website": "https://modeltweaking.com"
 }
