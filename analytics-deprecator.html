@@ -2791,7 +2791,7 @@
     <!-- EMBED END: callback-15 -->
 <a class="mt-callback-pill mt-floating-callback" href="#callback-15" aria-label="Jump to 15-minute callback form">
     <span class="mt-pulse-dot" aria-hidden="true"></span>
-    <span>15-min callback</span>
+    <span>Call Muse + Chris</span>
   </a>
 <script>
     (function () {
@@ -3099,7 +3099,6 @@
         return TOOL_LOGOS[name] || '';
       }
 
-      const WHATSAPP_NUMBER = "14153357529";
       const PRICING_URL = "https://modeltweaking.com/pricing.html";
 
       const REPORT_TYPES = [
@@ -3443,10 +3442,10 @@
         if (metaEl) metaEl.textContent = est.lowPct + "%-" + est.highPct + "% replaceable share (" + formatUsd(est.perSeat) + "/seat)";
       }
 
-      function buildWhatsAppUrl(catName) {
+      function buildCallbackUrl(catName) {
         const modeText = activeMode === "project" ? "custom IT / ModelTweaking project" : "Muse out of the box";
         const msg = "Hi Chris, looking at Analytics Layer Deprecator for " + catName + " (" + modeText + ")";
-        return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+        return "https://modeltweaking.com/callback-15min";
       }
 
       function renderCategoryTabs() {
@@ -3497,7 +3496,7 @@
         const activeReport = REPORT_TYPES.find((r) => r.id === activeReportId) || REPORT_TYPES[0];
         const est = computeEstimate(cat, activeReport);
         const starterPromptText = activeReport.promptTemplate.replace("{tool}", selectedTool.name);
-        const waUrl = buildWhatsAppUrl(cat.name);
+        const waUrl = buildCallbackUrl(cat.name);
         const isOutOfBox = activeMode === "outofbox";
 
         const toolPillsHtml = cat.tools.map((tool, idx) => {

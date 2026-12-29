@@ -1664,7 +1664,7 @@ gtag('config', 'G-2FP2TWNP2H');
     <!-- EMBED END: callback-15 -->
 <a class="mt-callback-pill mt-floating-callback" href="#callback-15" aria-label="Jump to 15-minute callback form">
     <span class="mt-pulse-dot" aria-hidden="true"></span>
-    <span>15-min callback</span>
+    <span>Call Muse + Chris</span>
   </a>
 <script>
     (function () {
@@ -1948,8 +1948,6 @@ gtag('config', 'G-2FP2TWNP2H');
 
  <script>
  (function () {
- const WHATSAPP_NUMBER = "14153357529";
-
  const TOOLS = [
  {
  id: "surveymonkey",
@@ -2326,9 +2324,9 @@ const SUITE_META = {
  });
  }
 
- function buildWhatsAppUrl(toolName) {
+ function buildCallbackUrl(toolName) {
  const msg = "Hi Chris, looking at SaaS Deprecator vs " + toolName;
- return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+ return "https://modeltweaking.com/callback-15min";
  }
 
  function renderTabs() {
@@ -2361,7 +2359,7 @@ const SUITE_META = {
  }
 
  function renderCard(tool) {
- const waUrl = buildWhatsAppUrl(tool.name);
+ const waUrl = buildCallbackUrl(tool.name);
  const suiteData = tool.suites[activeSuite] || tool.suites.m365;
  cardEl.setAttribute("aria-labelledby", "tab-" + tool.id);
  cardEl.innerHTML =
