@@ -17,7 +17,7 @@ Work spans two disciplines:
 ## Services & Key Pages
 
 - [15-minute callback](https://modeltweaking.com/callback-15min): book an introductory call with Chris & Muse
-- [Methodology](https://modeltweaking.com/methodology): how the human quarterback & Dev / QA / Production workflow operates
+- [How We Do It](https://modeltweaking.com/how-we-do-it): how the human quarterback & Dev / QA / Production workflow operates
 - [Three-Lane AI Publishing Pipeline whitepaper](https://modeltweaking.com/three-lane-ai-publishing-pipeline): architecture & governance reference for multi-agent publishing
 - [Website Migrations](https://modeltweaking.com/migrations): "Any website, moved anywhere: managed end to end & built on after."
 - [SaaS Deprecator](https://modeltweaking.com/saas-deprecator): compare point-SaaS tools against native Microsoft 365 & Google Workspace workflows

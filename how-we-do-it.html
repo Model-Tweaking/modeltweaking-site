@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How We Do It | ModelTweaking</title>
+<meta name="description" content="Dev, QA &amp; Production across Gem, Muse &amp; free web models. A field-tested playbook for running multi-agent web publishing with real guardrails &amp; zero extra API spend.">
+<link rel="canonical" href="https://modeltweaking.com/how-we-do-it">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How We Do It">
+<meta property="og:description" content="Dev, QA &amp; Production across Gem, Muse &amp; free web models.">
+<meta property="og:url" content="https://modeltweaking.com/how-we-do-it">
+<meta property="og:image" content="https://modeltweaking.com/hero-three-lane-pipeline.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How We Do It">
+<meta name="twitter:description" content="Dev, QA &amp; Production across Gem, Muse &amp; free web models.">
+<meta name="twitter:image" content="https://modeltweaking.com/hero-three-lane-pipeline.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --ff-mono: "Google Sans Code", "Google Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+  --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 32px; --r-pill: 9999px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  /* ModelTweaking Cycle 3 tuned onto Carbon Luminous Light */
+  --ink-slate: #131722;
+  --violet: #6c4bf4;
+  --violet-bg: #f3f0fe;
+  --teal: #0ea5a4;
+  --teal-bg: #eaf7f7;
+  --surface: #faf9f9;
+  --surface-bright: #ffffff;
+  --surface-dim: #f2f1f4;
+  --surface-high: #e5e7eb;
+  --on-surface: #131722;
+  --on-surface-variant: rgba(19, 23, 34, 0.64);
+  --on-surface-low: rgba(19, 23, 34, 0.09);
+  --stroke: rgba(19, 23, 34, 0.14);
+  --accent: #6c4bf4;
+  --accent-bg: #f3f0fe;
+  --positive: #00756e;
+  --positive-bg: #eaf7f7;
+  --warning: #7a5200;
+  --warning-bg: #f8f4e8;
+  --error: #b42318;
+  --error-bg: #fdf1f0;
+  --data-1: #131722;
+  --data-2: #6c4bf4;
+  --data-3: #0ea5a4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink-slate: #0b0e16;
+    --violet: #9b85ff;
+    --violet-bg: #1e1933;
+    --teal: #2dd4bf;
+    --teal-bg: #122829;
+    --surface: #0f1219;
+    --surface-bright: #171c28;
+    --surface-dim: #1d2332;
+    --surface-high: #262d3f;
+    --on-surface: #edf0f5;
+    --on-surface-variant: rgba(237, 240, 245, 0.68);
+    --on-surface-low: rgba(237, 240, 245, 0.12);
+    --stroke: rgba(237, 240, 245, 0.16);
+    --accent: #9b85ff;
+    --accent-bg: #1e1933;
+    --positive: #2dd4bf;
+    --positive-bg: #122829;
+    --warning: #e2bd6c;
+    --warning-bg: #262115;
+    --error: #ff8a80;
+    --error-bg: #2c1819;
+    --data-1: #edf0f5;
+    --data-2: #9b85ff;
+    --data-3: #2dd4bf;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 400 17px/25px var(--ff-sans);
+  -webkit-font-smoothing: antialiased;
+}
+main.lumi-root {
+  --page-px: 16px;
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 64px var(--page-px) 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp-2xl);
+  container-type: inline-size;
+  container-name: lumi;
+}
+@media (min-width: 560px) {
+  main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 64px; }
+}
+main.lumi-root > section,
+main.lumi-root > header { width: 100%; }
+main.lumi-root > :not(.pan-container),
+.lumi-card > *,
+.item > * { min-width: 0; max-width: 100%; }
+
+/* Header Band */
+.wp-header {
+  background: #131722;
+  color: #f8fafc;
+  border-radius: var(--r-card);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wp-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+.wp-wordmark {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 540;
+  color: #ffffff;
+}
+.wp-wordmark span { color: #9b85ff; }
+.wp-date {
+  font-size: 13px;
+  color: rgba(248, 250, 252, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+h1 {
+  font-size: 28px;
+  line-height: 35px;
+  font-weight: 380;
+  font-variation-settings: "wght" 380, "ROND" 20;
+  margin: 0;
+  color: #ffffff;
+  text-wrap: balance;
+}
+.intro {
+  font-size: 16px;
+  line-height: 23px;
+  color: rgba(248, 250, 252, 0.8);
+  margin: 0;
+}
+.wp-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+.wp-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f5f9;
+}
+.wp-pill--violet { background: rgba(108, 75, 244, 0.34); color: #ece8ff; }
+.wp-pill--teal { background: rgba(14, 165, 164, 0.32); color: #d8faf8; }
+
+/* Section Typography & Markers */
+h2 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 420;
+  font-variation-settings: "wght" 420, "ROND" 20;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-wrap: balance;
+}
+.sec-dot {
+  width: 8px;
+  height: 20px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  background: var(--violet);
+}
+.sec-dot--teal { background: var(--teal); }
+.sec-dot--slate { background: var(--data-1); }
+
+h3 {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 540;
+  margin: 0 0 4px;
+}
+p, ul, ol { margin: 0 0 12px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+li { margin: 0 0 6px; }
+strong, b { font-weight: 540; font-variation-settings: "wght" 540; }
+.tnum { font-variant-numeric: tabular-nums; }
+code {
+  font-family: var(--ff-mono);
+  font-size: 13.5px;
+  background: var(--surface-dim);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.08em;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.23em;
+}
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Full-Width Cards & Stacks */
+.lumi-card {
+  width: 100%;
+  margin: 0;
+  background: var(--surface-bright);
+  border-radius: var(--r-card);
+  padding: 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@container lumi (max-width: 420px) {
+  .wp-header { padding: 22px 18px; border-radius: 26px; }
+  .lumi-card { border-radius: 26px; padding: 18px 16px; gap: 14px; }
+}
+.item-stack {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.item {
+  width: 100%;
+  margin: 0;
+  background: var(--surface-bright);
+  border-radius: var(--r-l);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.item h3 { font-size: 19px; line-height: 25px; font-weight: 460; margin: 0; }
+.meta { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); margin-top: 2px; }
+
+/* Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 540;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-dim);
+  color: var(--on-surface);
+}
+.tag--violet { background: var(--violet-bg); color: var(--violet); }
+.tag--teal { background: var(--teal-bg); color: var(--positive); }
+.tag--warn { background: var(--warning-bg); color: var(--warning); }
+
+/* Balanced KPI Facts Strip */
+.facts {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@container lumi (max-width: 440px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts > :last-child { grid-column: span 2; }
+}
+.fact {
+  background: var(--surface-bright);
+  border-radius: var(--r-l);
+  padding: 14px 16px;
+  min-width: 0;
+}
+.fact b {
+  display: block;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 380;
+  font-variation-settings: "wght" 380, "ROND" 100;
+  font-variant-numeric: tabular-nums;
+}
+.fact span { font-size: 13px; line-height: 17px; color: var(--on-surface-variant); }
+
+/* Callout */
+.callout {
+  width: 100%;
+  margin: 0;
+  background: var(--violet-bg);
+  border-radius: var(--r-well);
+  padding: 14px 18px;
+  font-size: 14.5px;
+  line-height: 21px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.callout--teal { background: var(--teal-bg); }
+.callout--warn { background: var(--warning-bg); }
+.callout-title { font-size: 14px; line-height: 20px; font-weight: 540; color: var(--on-surface); }
+.callout--warn .callout-title { color: var(--warning); }
+.callout--teal .callout-title { color: var(--positive); }
+
+/* Right-Bleed Uncontained Tables */
+.pan-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-inline-start: 0;
+  margin-inline-end: calc(-1 * var(--page-px));
+  width: calc(100% + var(--page-px));
+  max-width: calc(100% + var(--page-px));
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+th {
+  font-size: 13px;
+  font-weight: 540;
+  color: var(--on-surface-variant);
+  border-bottom: 1px solid var(--stroke);
+}
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 540; }
+@container lumi (max-width: 460px) {
+  th:first-child, td:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); }
+}
+
+/* Preformatted Handoff Card */
+pre.handoff {
+  margin: 0;
+  padding: 16px 18px;
+  background: #131722;
+  color: #f1f5f9;
+  border-radius: var(--r-well);
+  font: 400 13.5px/22px var(--ff-mono);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre.handoff .hk { color: #2dd4bf; font-weight: 600; }
+
+/* Checklist & Timeline */
+.check { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+.check li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; margin: 0; }
+.check li + li { border-top: 1px solid var(--on-surface-low); }
+.check-box {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid var(--teal);
+}
+.check-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.check-title { font-size: 15px; line-height: 21px; font-weight: 540; }
+.check-sub { font-size: 13.5px; line-height: 19px; color: var(--on-surface-variant); }
+
+.timeline .slot { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 12px 0; }
+.timeline .slot + .slot { border-top: 1px solid var(--on-surface-low); }
+.timeline time { font-size: 13.5px; font-weight: 540; color: var(--violet); font-variant-numeric: tabular-nums; }
+
+/* Zero-JS Native Disclosure */
+details.lumi-fold { border-top: 1px solid var(--on-surface-low); }
+details.lumi-fold:first-child { border-top: 0; }
+details.lumi-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: 15px;
+  font-weight: 540;
+}
+details.lumi-fold > summary::-webkit-details-marker { display: none; }
+details.lumi-fold .chev { color: var(--on-surface-variant); transition: transform 150ms var(--ease); flex-shrink: 0; font-size: 13px; }
+details.lumi-fold[open] > summary .chev { transform: rotate(180deg); }
+.fold-body { padding: 0 0 12px; font-size: 14.5px; line-height: 21px; color: var(--on-surface-variant); }
+
+/* SVG Diagram Container */
+svg.arch-svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); }
+
+.sources { padding-left: 20px; font-size: 13px; line-height: 20px; color: var(--on-surface-variant); }
+.sources li { margin-bottom: 4px; }
+.doc-footer { font-size: 13px; line-height: 19px; color: var(--on-surface-variant); padding-top: 8px; }
+
+.wp-hero-media {
+  width: 100%;
+  margin: 0;
+}
+.wp-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-l);
+}
+.wp-hero-media figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--on-surface-variant);
+}
+.wp-nav-link {
+  color: rgba(248, 250, 252, 0.85);
+  font-size: 13px;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+}
+</style>
+</head>
+<body>
+<main class="lumi-root">
+
+  <header class="wp-header">
+    <div class="wp-brand">
+      <div class="wp-wordmark"><a href="https://modeltweaking.com" style="text-decoration:none;color:#ffffff;">Model<span>Tweaking</span></a> &middot; How We Do It</div>
+      <div class="wp-date"><a class="wp-nav-link" href="https://modeltweaking.com">modeltweaking.com</a> &middot; December 2026</div>
+    </div>
+    <h1>How We Do It</h1>
+    <p class="intro">Dev, QA &amp; Production across Gem, Muse &amp; free web models</p>
+    <div class="wp-meta-bar">
+      <span class="wp-pill wp-pill--violet">Audience: 5-to-75 Person Teams</span>
+      <span class="wp-pill wp-pill--teal">$0 Extra QA API Spend</span>
+      <span class="wp-pill">3 Live Domains</span>
+    </div>
+  </header>
+
+  <figure class="wp-hero-media">
+    <img src="hero-three-lane-pipeline.jpg" alt="How We Do It: The Three-Lane AI Publishing Pipeline across Dev, QA &amp; Production" width="1376" height="768">
+  </figure>
+
+  <section aria-labelledby="s-exec">
+    <h2 id="s-exec"><span class="sec-dot"></span>Why one chat window fails in production</h2>
+    <p>Asking a single AI chat thread to research, write, design, self-critique &amp; deploy creates silent drift. Stale edits overwrite live pages, backups disappear inside thread history, unverified claims slip through unchecked &amp; hurried patch pushes stack up on top of each other.</p>
+    <p>Separating work into <strong>Dev</strong>, <strong>QA &amp; Production</strong> &amp; a <strong>Human Gate</strong> gives a 5-to-75 person team real release discipline using tools it already owns. This pipeline runs daily across <a href="https://modeltweaking.com" target="_blank" rel="noopener noreferrer">modeltweaking.com</a>, <a href="https://tonyharkins.net" target="_blank" rel="noopener noreferrer">tonyharkins.net</a> &amp; <a href="https://yankeecommonsense.com" target="_blank" rel="noopener noreferrer">yankeecommonsense.com</a> at zero incremental AI subscription cost.</p>
+  </section>
+
+  <div class="facts" aria-label="Pipeline snapshot">
+    <div class="fact"><b>3 lanes</b><span>Dev, QA &amp; Production separation</span></div>
+    <div class="fact"><b>$0</b><span>Extra QA &amp; drafting tier spend</span></div>
+    <div class="fact"><b>3 sites</b><span>Live on GitHub &amp; Cloudflare Pages</span></div>
+  </div>
+
+  <section aria-labelledby="s-arch">
+    <h2 id="s-arch"><span class="sec-dot sec-dot--teal"></span>Ownership architecture &amp; handoff gates</h2>
+    <figure class="lumi-card">
+      <svg class="arch-svg" viewBox="0 0 600 210" role="img" aria-label="Three-lane publishing pipeline diagram showing Dev owned by Gem with free ChatGPT text drafting, QA and Production owned by Muse using authorized browser control with free ChatGPT and Grok for red-team QA before GitHub and Cloudflare Pages deploys, and the Human Gate owned by Chris.">
+        <rect x="6" y="18" width="174" height="152" rx="18" fill="#f3f0fe" stroke="#6c4bf4" stroke-width="1.5"/>
+        <text x="20" y="42" font-family="Google Sans Flex, Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#4f35c2">DEV: GEM</text>
+        <text x="20" y="64" font-family="Google Sans Flex, Roboto, sans-serif" font-size="15" font-weight="500" fill="#131722">Content &amp; Apps</text>
+        <text x="20" y="88" font-family="Google Sans Flex, Roboto, sans-serif" font-size="13" fill="#323846">Research &amp; HTML/JS</text>
+        <text x="20" y="108" font-family="Google Sans Flex, Roboto, sans-serif" font-size="13" fill="#323846">Free ChatGPT text drafts</text>
+        <text x="20" y="128" font-family="Google Sans Flex, Roboto, sans-serif" font-size="13" fill="#323846">node --check validation</text>
+        <text x="20" y="148" font-family="Google Sans Flex, Roboto, sans-serif" font-size="13" fill="#323846">Raw Drive staging</text>
+
+        <line x1="184" y1="94" x2="210" y2="94" stroke="#131722" stroke-width="2"/>
+        <polygon points="210,89 219,94 210,99" fill="#131722"/>
+        <rect x="180" y="180" width="42" height="22" rx="11" fill="#131722"/>
+        <text x="201" y="195" text-anchor="middle" font-family="Google Sans Flex, Roboto, sans-serif" font-size="11.5" font-weight="500" fill="#ffffff">Gate 1</text>
+
+        <rect x="222" y="18" width="174" height="152" rx="18" fill="#eaf7f7" stroke="#0ea5a4" stroke-width="1.5"/>
+        <text x="236" y="42" font-family="Google Sans Flex, Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#006b65">QA &amp; PROD: MUSE</text>
+        <text x="236" y="64" font-family="Google Sans Flex, Roboto, sans-serif" font-size="15" font-weight="500" fill="#131722">Verify &amp; Ship</text>
+        <text x="236" y="88" font-family="Google Sans Flex, Roboto, sans-serif" font-size="13" fill="#323846">Browser QA: ChatGPT</text>
+        <text x="236" y="108" font-family="Google Sans Flex, Roboto, sans-serif" font-size="13" fill="#323846">&amp; Grok red-team passes</text>
+        <text x="236" y="128" font-family="Google Sans Flex, Roboto, sans-serif" font-size="13" fill="#323846">GitHub &amp; Cloudflare</text>
+        <text x="236" y="148" font-family="Google Sans Flex, Roboto, sans-serif" font-size="13" fill="#323846">Live HTTP header check</text>
+
+        <line x1="400" y1="94" x2="426" y2="94" stroke="#131722" stroke-width="2"/>
+        <polygon points="426,89 435,94 426,99" fill="#131722"/>
+        <rect x="396" y="180" width="42" height="22" rx="11" fill="#0ea5a4"/>
+        <text x="417" y="195" text-anchor="middle" font-family="Google Sans Flex, Roboto, sans-serif" font-size="11.5" font-weight="500" fill="#ffffff">Gate 2</text>
+
+        <rect x="438" y="18" width="156" height="152" rx="18" fill="#131722" stroke="#131722" stroke-width="1.5"/>
+        <text x="452" y="42" font-family="Google Sans Flex, Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#2dd4bf">HUMAN GATE</text>
+        <text x="452" y="64" font-family="Google Sans Flex, Roboto, sans-serif" font-size="15.5" font-weight="500" fill="#ffffff">Chris</text>
+        <text x="452" y="88" font-family="Google Sans Flex, Roboto, sans-serif" font-size="13" fill="#e2e8f0">Authorizes accounts</text>
+        <text x="452" y="108" font-family="Google Sans Flex, Roboto, sans-serif" font-size="13" fill="#e2e8f0">&amp; browser access</text>
+        <text x="452" y="128" font-family="Google Sans Flex, Roboto, sans-serif" font-size="13" fill="#e2e8f0">Approves DNS, billing</text>
+        <text x="452" y="148" font-family="Google Sans Flex, Roboto, sans-serif" font-size="13" fill="#e2e8f0">&amp; public releases</text>
+      </svg>
+      <figcaption>Gate 1 freezes raw files, manifest &amp; previews in Google Drive. Gate 2 pauses irreversible production moves until Chris grants explicit sign-off.</figcaption>
+    </figure>
+
+    <figure class="lumi-card wp-hero-media" style="margin-top: 12px; padding: 14px;">
+      <img src="diagram-three-lane-pipeline.jpg" alt="ModelTweaking Operating Pipeline: Dev (Gem) to QA &amp; Production (Muse) with Human Gate approval" width="1376" height="768">
+      <figcaption>ModelTweaking Operating Pipeline: Gem handles Dev (content &amp; applications plus free ChatGPT text drafting), Muse handles QA &amp; Production (authorized browser control over free ChatGPT &amp; Grok, then GitHub &amp; Cloudflare Pages deploys) &amp; Chris holds final sign-off.</figcaption>
+    </figure>
+
+    <div class="item-stack" style="margin-top: 12px;">
+      <article class="item">
+        <div class="item-head">
+          <h3>Dev (Gem): Content &amp; Applications</h3>
+          <span class="tag tag--violet">Build &amp; Stage</span>
+        </div>
+        <p>Owns research, drafting, HTML/CSS/JS tools, hero artwork, inline validation (<code>node --check</code>), staging raw files plus <code>DEPLOY-READY-FOR-MUSE.md</code> in Google Drive &amp; rendering previews. Also leverages <strong>free ChatGPT text chat</strong> as a high-headroom drafting tool since text chat rarely runs out of quota.</p>
+      </article>
+      <article class="item">
+        <div class="item-head">
+          <h3>QA &amp; Production (Muse): Verify &amp; Ship</h3>
+          <span class="tag tag--teal">Browser QA &amp; Deploy</span>
+        </div>
+        <p>Owns <strong>both QA &amp; Production</strong>. Uses authorized browser control to drive <strong>free ChatGPT &amp; free Grok</strong> for red-team Q/A passes (checking claims, blind spots, framing &amp; live social pulse), then commits approved files to the <code>Model-Tweaking</code> GitHub organization repos, deploys to Cloudflare Pages &amp; verifies live HTTP/header responses.</p>
+      </article>
+      <article class="item">
+        <div class="item-head">
+          <h3>Human Gate (Chris): Final Authority</h3>
+          <span class="tag">Authorize &amp; Sign Off</span>
+        </div>
+        <p>Authorizes accounts &amp; browser access, resolves trade-offs flagged by QA &amp; holds final sign-off on irreversible moves: DNS flips, outward emails, billing &amp; public releases.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-lessons">
+    <h2 id="s-lessons"><span class="sec-dot"></span>Field notes from December 2026</h2>
+    <div class="lumi-card">
+      <details class="lumi-fold" open>
+        <summary>The email cosplay trap <span class="chev">&#9662;</span></summary>
+        <div class="fold-body">
+          Sending automated handoffs from a founder's personal Gmail signed with their name blurs agent instructions with real personal email. Keep roles unmistakable with explicit <code>[Gem -&gt; Muse]</code> subject tagging, a shared Drive <code>QUEUE.md</code> status log, or GitHub Issues &amp; Pull Requests.
+        </div>
+      </details>
+      <details class="lumi-fold" open>
+        <summary>Raw bytes over auto-converted Docs <span class="chev">&#9662;</span></summary>
+        <div class="fold-body">
+          Google Docs conversion silently rewrites HTML, introduces double-escaped JavaScript quotes (such as <code>\"</code> &amp; <code>\!</code>) &amp; leaves leftover runtime bloat. Stage only raw MIME-typed bytes alongside a structured <code>DEPLOY-READY-FOR-MUSE.md</code> manifest listing exact file IDs, byte counts &amp; active paths (ignoring superseded files).
+        </div>
+      </details>
+      <details class="lumi-fold">
+        <summary>Hosting &amp; social-preview reality <span class="chev">&#9662;</span></summary>
+        <div class="fold-body">
+          Free-tier shared hosts routinely block social scrapers. During migration testing, InfinityFree returned HTTP <code>418</code> to Facebook &amp; blocked LinkedIn link previews. Moving static sites to GitHub &amp; Cloudflare Pages fixed edge delivery, clean redirects &amp; fast cache-free updates (<code>cf-cache-status: DYNAMIC</code>).
+        </div>
+      </details>
+      <details class="lumi-fold">
+        <summary>Batching before pushing <span class="chev">&#9662;</span></summary>
+        <div class="fold-body">
+          Hold Production notifications until Dev previews &amp; assets are complete. Batching copy tweaks, hero crops &amp; link checks turns a noisy chain of rapid v1 to v2 patch emails into one clean, reversible commit.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-stack">
+    <h2 id="s-stack"><span class="sec-dot sec-dot--teal"></span>The $0 multi-model stack</h2>
+    <p>Every model plays one clear position without adding paid API tiers. Free consumer web tiers cannot poll email or webhooks on their own, so Muse drives them interactively via authorized browser control during QA while Gem taps free ChatGPT text chat for high-headroom drafting.</p>
+
+    <div class="pan-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Owner / Lane</th>
+            <th>Best Use</th>
+            <th>Boundary</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gem</td>
+            <td>Dev</td>
+            <td>Content, HTML/CSS/JS apps, hero art, previews &amp; Drive staging</td>
+            <td>Never pushes straight to live DNS</td>
+          </tr>
+          <tr>
+            <td>Free ChatGPT</td>
+            <td>Dev &amp; QA</td>
+            <td>High-headroom text drafting in Dev; red-team Q/A via Muse browser</td>
+            <td>No paid API or webhook polling</td>
+          </tr>
+          <tr>
+            <td>Free Grok</td>
+            <td>QA (via Muse)</td>
+            <td>Blind spots, framing critique &amp; live social pulse checks</td>
+            <td>Driven via authorized browser session</td>
+          </tr>
+          <tr>
+            <td>Muse</td>
+            <td>QA &amp; Production</td>
+            <td>Browser red-team QA, GitHub commits, Cloudflare deploys &amp; HTTP checks</td>
+            <td>Waits for Chris on irreversible moves</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lumi-card" style="margin-top: 14px;">
+      <h3>Shared 5-line Handoff Card</h3>
+      <p style="font-size: 14.5px; color: var(--on-surface-variant);">Copy this exact card between Dev, browser QA sessions &amp; Production so context never drifts across threads.</p>
+      <pre class="handoff"><span class="hk">FROM:</span>    [Gem | Muse | Free ChatGPT | Free Grok | Human Gate]
+<span class="hk">TO:</span>      [Target lane or reviewer]
+<span class="hk">GOAL:</span>    [One-sentence outcome required]
+<span class="hk">CONTEXT:</span> [Drive folder, manifest ID, preview URL &amp; constraints]
+<span class="hk">RETURN:</span>  [Exact format: go/no-go, diff list, or live HTTP check]</pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-gates">
+    <h2 id="s-gates"><span class="sec-dot sec-dot--slate"></span>Non-negotiable human sign-off gates</h2>
+    <div class="callout callout--warn">
+      <div class="callout-title">Always gated by Chris, never auto-approved</div>
+      <span>Account &amp; browser authorizations, DNS flips, outward emails, billing &amp; financial commitments, plus public releases &amp; unverified claims stay strictly behind explicit human approval.</span>
+    </div>
+
+    <div class="lumi-card" style="margin-top: 12px;">
+      <h3>6-item Pre-Push Release Checklist</h3>
+      <ul class="check">
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-main">
+            <span class="check-title">Raw MIME files verified in Drive</span>
+            <span class="check-sub">Confirm HTML, CSS, Markdown &amp; images are stored raw with zero Google Docs conversion.</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-main">
+            <span class="check-title">Manifest lists active files only</span>
+            <span class="check-sub"><code>DEPLOY-READY-FOR-MUSE.md</code> records exact file IDs &amp; byte counts; superseded drafts excluded.</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-main">
+            <span class="check-title">Syntax &amp; escape pass complete</span>
+            <span class="check-sub">Inline scripts pass <code>node --check</code> with no double-escaped quotes or leftover debug code.</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-main">
+            <span class="check-title">Muse browser QA pass cleared</span>
+            <span class="check-sub">Free ChatGPT &amp; Grok red-team checks confirm claims, blind spots, framing, links &amp; social pulse.</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-main">
+            <span class="check-title">Single batched release handoff</span>
+            <span class="check-sub">Handoff clearly tagged (<code>[Gem -&gt; Muse]</code> or PR) so Production ships one clean commit.</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-main">
+            <span class="check-title">Post-deploy live HTTP &amp; header check</span>
+            <span class="check-sub">Verify HTTP <code>200</code>, clean redirects, SSL &amp; Cloudflare edge delivery after push.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-plan">
+    <h2 id="s-plan"><span class="sec-dot"></span>30-day adoption playbook</h2>
+    <div class="timeline">
+      <div class="slot">
+        <time>Week 1</time>
+        <div><strong>Drive taxonomy &amp; raw-file rules.</strong> Create one folder per property with dated release subfolders. Ban auto-converted Google Docs for web code &amp; standardize a one-page deployment manifest listing exact file IDs &amp; byte counts.</div>
+      </div>
+      <div class="slot">
+        <time>Week 2</time>
+        <div><strong>GitHub &amp; Cloudflare Pages baseline.</strong> Move static sites off restrictive shared hosting into version-controlled GitHub repos wired to Cloudflare Pages. Confirm HTTPS, redirects &amp; social preview scrapers return clean responses.</div>
+      </div>
+      <div class="slot">
+        <time>Week 3</time>
+        <div><strong>Wire browser QA &amp; Handoff Card.</strong> Pair free ChatGPT text drafting in Dev with Muse-driven browser QA passes across free ChatGPT &amp; Grok using the 5-line Handoff Card. Hold irreversible moves behind explicit human approval.</div>
+      </div>
+      <div class="slot">
+        <time>Week 4</time>
+        <div><strong>One clean release gate &amp; weekly retro.</strong> Enforce explicit agent tagging (<code>[Gem -&gt; Muse]</code>, <code>QUEUE.md</code>, or GitHub PRs), batch changes into single commits &amp; run a 15-minute retro recording friction points inside your playbook.</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-sources">
+    <h2 id="s-sources"><span class="sec-dot sec-dot--teal"></span>Live production properties &amp; repos</h2>
+    <ul class="sources">
+      <li><a href="https://modeltweaking.com" target="_blank" rel="noopener noreferrer">ModelTweaking live site</a> &middot; <a href="https://github.com/Model-Tweaking/modeltweaking-site" target="_blank" rel="noopener noreferrer">GitHub repository</a> (includes <a href="https://modeltweaking.com/analytics-deprecator" target="_blank" rel="noopener noreferrer">Analytics Layer Deprecator</a> &amp; <a href="https://modeltweaking.com/callback-15min" target="_blank" rel="noopener noreferrer">15-min callback</a>)</li>
+      <li><a href="https://tonyharkins.net" target="_blank" rel="noopener noreferrer">Tony Harkins live site</a> &middot; <a href="https://github.com/Model-Tweaking/tonyharkins-site" target="_blank" rel="noopener noreferrer">GitHub repository</a> (84 deployable static files, zero JavaScript bloat)</li>
+      <li><a href="https://yankeecommonsense.com" target="_blank" rel="noopener noreferrer">Yankee Common Sense</a> &middot; <a href="https://yankeecommonsense-site.pages.dev" target="_blank" rel="noopener noreferrer">Cloudflare Pages preview</a> &middot; <a href="https://github.com/Model-Tweaking/yankeecommonsense-site" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+    </ul>
+    <p class="doc-footer">Published December 29, 2026 by <a href="https://modeltweaking.com">ModelTweaking</a>. Questions or implementation inquiries: <a href="https://modeltweaking.com/callback-15min">https://modeltweaking.com/callback-15min</a></p>
+  </section>
+
+</main>
+</body>
+</html>
