@@ -1,6 +1,6 @@
 # ModelTweaking
 
-> AI agents for 5-to-75-person Microsoft 365 & Google Workspace shops. Human directs, AI does legwork, human verifies.
+> Practical AI agent playbooks, BS-checked industry news, software deprecation guides & human-verified rollouts for businesses ready to move faster. Human directs, AI does legwork, human verifies.
 
 Site: https://modeltweaking.com
 Contact: chrisluckey@muse.ai
