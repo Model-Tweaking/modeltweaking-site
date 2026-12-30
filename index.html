@@ -167,11 +167,11 @@
       <a href="articles.html">Articles</a>
       <a href="developers.html">Developers</a>
       <a href="method.html">Method</a>
+      <a href="https://modeltweaking.com/migrations">Migrations</a>
       <details class="desk-more">
         <summary>More ▾</summary>
         <div class="desk-more-menu">
           <a href="/#large-business">Large Business</a>
-          <a href="https://modeltweaking.com/migrations">Migrations</a>
           <a href="https://modeltweaking.com/how-we-do-it">How We Do It</a>
           <a href="fake-news.html">Fake News</a>
           <a href="reading.html">Reading</a>
@@ -195,9 +195,9 @@
         <a href="articles.html">Articles</a>
         <a href="developers.html">Developers</a>
         <a href="method.html">Method</a>
+        <a href="https://modeltweaking.com/migrations">Migrations</a>
         <p class="mob-group-label">More</p>
         <a href="/#large-business">Large Business</a>
-        <a href="https://modeltweaking.com/migrations">Migrations</a>
           <a href="https://modeltweaking.com/how-we-do-it">How We Do It</a>
         <a href="fake-news.html">Fake News</a>
         <a href="reading.html">Reading</a>
@@ -210,18 +210,46 @@
 <!-- TEMPLATE:HEADER:END -->
 
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="wrap hero-grid mt-hero-single">
     <div class="hero-copy">
       <p class="article-kicker">Microsoft 365 + Google Workspace + AI agents</p>
       <h1>Put AI agents to work inside the stack you already pay for</h1>
       <p class="lede">Built for 5 to 75 person companies running Microsoft 365 or Google Workspace: practical playbooks, real business spotlights, BS-checked industry news &amp; human-verified rollouts with Muse.</p>
       <p class="hero-cta">
-        <a href="/saas-deprecator.html" class="btn">Open SaaS Deprecator →</a>
-        <a href="https://modeltweaking.com/callback-15min" class="btn btn-ghost">Talk with Chris &amp; Muse</a>
+        <a href="https://modeltweaking.com/callback-15min" class="btn">Talk with Chris &amp; Muse</a>
+        <a href="https://modeltweaking.com/migrations" class="btn btn-ghost">See website migrations</a>
       </p>
     </div>
 
-    <aside class="hero-articles" aria-label="Latest articles">
+
+  </div>
+</section>
+
+<style>
+.mt-hero-single{grid-template-columns:1fr!important}
+.mt-under-hero{background:#eef1f7;padding:28px 0 8px}
+.mt-under-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+.mt-mig{background:#fff;border:1px solid #d9dfea;border-radius:16px;padding:24px}
+.mt-mig h2{margin:0 0 10px;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em}
+.mt-mig-copy{margin:0 0 16px;font-size:1.02rem;line-height:1.55;color:#3c465c}
+.mt-move{padding:10px 0;border-top:1px solid #e4e8f1}
+.mt-move a{font-weight:700;color:#5a3ee0;text-decoration:none}
+.mt-move span{display:block;margin-top:2px;font-size:.92rem;color:#5b6579;line-height:1.45}
+.mt-mig-link{display:inline-block;margin-top:16px;font-weight:700;color:#5a3ee0}
+.mt-latest{background:#131722}
+@media(min-width:900px){.mt-under-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+</style>
+<section class="mt-under-hero" aria-labelledby="mt-mig-heading">
+  <div class="wrap mt-under-grid">
+    <div class="mt-mig">
+      <h2 id="mt-mig-heading">Website migrations</h2>
+      <p class="mt-mig-copy">Any website, moved anywhere: managed end to end &amp; built on after.</p>
+      <div class="mt-move"><a href="https://modeltweaking.com" target="_blank" rel="noopener noreferrer">https://modeltweaking.com</a><span>Live with fast previews &amp; zero hosting bloat.</span></div>
+      <div class="mt-move"><a href="https://tonyharkins.net" target="_blank" rel="noopener noreferrer">https://tonyharkins.net</a><span>Moved cleanly with every page &amp; route intact.</span></div>
+      <div class="mt-move"><a href="https://yankeecommonsense.com" target="_blank" rel="noopener noreferrer">https://yankeecommonsense.com</a><span>Moved off slow shared hosting so social previews work reliably.</span></div>
+      <a class="mt-mig-link" href="https://modeltweaking.com/migrations">See how a move works &rarr;</a>
+    </div>
+    <aside class="hero-articles mt-latest" aria-label="Latest articles">
       <h2>Latest articles</h2>
       <a class="hero-art-item" href="migrations.html"> <img src="hero-website-migrations.jpg" alt="Website Migrations" width="72" height="52"> <span> <span class="hero-art-date">Services &middot; Dec 29, 2026</span> <strong>Website Migrations</strong> <p>Any website, moved anywhere: managed end to end &amp; built on after.</p> </span> </a> <a class="hero-art-item" href="three-lane-ai-publishing-pipeline.html"> <img src="hero-three-lane-pipeline.jpg" alt="The Three-Lane AI Publishing Pipeline: How ModelTweaking Ships Across Dev, QA & Production" width="72" height="52"> <span> <span class="hero-art-date">Whitepaper · Dec 29, 2026</span> <strong>The Three-Lane AI Publishing Pipeline: How ModelTweaking Ships Across Dev, QA & Production</strong> <p>A field-tested playbook for running multi-agent web publishing with real guardrails &amp; zero extra API spend.</p> </span> </a> <a class="hero-art-item" href="selective-truth-economy.html">
         <img src="hero-selective-truth-economy.jpg" alt="The Selective-Truth Economy: How Commercial FUD Shapes the AI Narrative" width="72" height="52">
@@ -1029,7 +1057,7 @@
             <button type="button" class="cb-pill-btn" data-topic="bi" aria-pressed="true">Drop a BI / Analytics tool</button>
             <button type="button" class="cb-pill-btn" data-topic="saas" aria-pressed="false">Drop a SaaS app</button>
             <button type="button" class="cb-pill-btn" data-topic="sprint" aria-pressed="false">Custom AI sprint</button>
-            <button type="button" class="cb-pill-btn" data-topic="explore" aria-pressed="false">Just exploring</button>
+            <button type="button" class="cb-pill-btn" data-topic="explore" aria-pressed="false">Just exploring</button>             <button type="button" class="cb-pill-btn" data-topic="migration" aria-pressed="false">Website migration</button>
           </div>
 
           <div class="cb-preview-card" aria-live="polite">
@@ -1169,6 +1197,16 @@
             "Pick one high-friction workflow that eats hours every week.",
             "Define what a working 30-day replacement looks like on your stack.",
             "List the exact permissions & handoff steps before writing code."
+          ]
+        },
+        migration: {
+          label: "Website migration",
+          theme: "violet",
+          title: "Website Migration Scoping",
+          bullets: [
+            "Name the site, its current host & where it needs to land.",
+            "Map every page, route & redirect before anything moves.",
+            "Leave with the move plan, the risks & the first step."
           ]
         },
         explore: {
