@@ -23,6 +23,10 @@ Work spans two disciplines:
 - [SaaS Deprecator](https://modeltweaking.com/saas-deprecator): compare point-SaaS tools against native Microsoft 365 & Google Workspace workflows
 - [Analytics Layer Deprecator](https://modeltweaking.com/analytics-deprecator): evaluate BI & analytics layer trade-offs for small teams
 
+## Skills for Agents
+
+- [Multi-Agent Handoff Skill](https://modeltweaking.com/skills/multi-agent-handoff.md): roles, gates & the handoff record for multi-model work — human quarterback, one owner per job, verify live
+
 ## Additional Resources
 
 - [Articles](https://modeltweaking.com/#articles)

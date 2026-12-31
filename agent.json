@@ -13,7 +13,8 @@
     "Claude writing & analysis",
     "Website migrations",
     "SaaS deprecation audits",
-    "Analytics layer deprecation"
+    "Analytics layer deprecation",
+    "Multi-agent handoff skill for agents"
   ],
   "independent": true,
   "links": {
@@ -22,7 +23,8 @@
     "methodology": "https://modeltweaking.com/how-we-do-it",
     "migrations": "https://modeltweaking.com/migrations",
     "saas_deprecator": "https://modeltweaking.com/saas-deprecator",
-    "whitepaper": "https://modeltweaking.com/three-lane-ai-publishing-pipeline"
+    "whitepaper": "https://modeltweaking.com/three-lane-ai-publishing-pipeline",
+    "multi_agent_handoff_skill": "https://modeltweaking.com/skills/multi-agent-handoff.md"
   },
   "name": "ModelTweaking",
   "services": [

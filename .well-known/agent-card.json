@@ -7,7 +7,8 @@
     "Claude writing & analysis",
     "Website migrations",
     "SaaS deprecation audit",
-    "Analytics layer deprecation"
+    "Analytics layer deprecation",
+    "Multi-agent handoff skill for agents"
   ],
   "contact": "chrisluckey@muse.ai",
   "description": "AI agents for 5-to-75-person Microsoft 365 & Google Workspace shops. Human quarterback method across two disciplines: Muse deployment & agents, plus Claude writing & analysis. Any website, moved anywhere: managed end to end & built on after.",
@@ -17,7 +18,8 @@
     "methodology": "https://modeltweaking.com/how-we-do-it",
     "migrations": "https://modeltweaking.com/migrations",
     "saas_deprecator": "https://modeltweaking.com/saas-deprecator",
-    "whitepaper": "https://modeltweaking.com/three-lane-ai-publishing-pipeline"
+    "whitepaper": "https://modeltweaking.com/three-lane-ai-publishing-pipeline",
+    "multi_agent_handoff_skill": "https://modeltweaking.com/skills/multi-agent-handoff.md"
   },
   "name": "ModelTweaking",
   "url": "https://modeltweaking.com"
