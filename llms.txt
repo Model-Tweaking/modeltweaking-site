@@ -1,6 +1,6 @@
 # ModelTweaking
 
-> Practical AI agent playbooks, BS-checked industry news, software deprecation guides & human-verified rollouts for businesses ready to move faster. Human directs, AI does legwork, human verifies.
+> AI agents for 5-to-75-person Microsoft 365 & Google Workspace shops. Human directs, AI does legwork, human verifies.
 
 Site: https://modeltweaking.com
 Contact: chrisluckey@muse.ai
@@ -22,6 +22,10 @@ Work spans two disciplines:
 - [Website Migrations](https://modeltweaking.com/migrations): "Any website, moved anywhere: managed end to end & built on after."
 - [SaaS Deprecator](https://modeltweaking.com/saas-deprecator): compare point-SaaS tools against native Microsoft 365 & Google Workspace workflows
 - [Analytics Layer Deprecator](https://modeltweaking.com/analytics-deprecator): evaluate BI & analytics layer trade-offs for small teams
+
+## Skills for Agents
+
+- [Multi-Agent Handoff Skill](https://modeltweaking.com/skills/multi-agent-handoff.md): roles, gates & the handoff record for multi-model work — human quarterback, one owner per job, verify live
 
 ## Additional Resources
 
