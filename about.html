@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Chris Jones | ModelTweaking</title>
+  <meta name="description" content="Chris Jones has spent three decades building, selling and adopting enterprise technology. ModelTweaking helps 5-to-75-person Microsoft 365 and Google Workspace shops put AI agents to work inside the stack they already pay for.">
+  <link rel="canonical" href="https://modeltweaking.com/about">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="ModelTweaking">
+  <meta property="og:title" content="About Chris Jones | ModelTweaking">
+  <meta property="og:description" content="Three decades across product management, enterprise software and AI — and why the next shift is agents working the stack you already own.">
+  <meta property="og:url" content="https://modeltweaking.com/about">
+  <meta property="og:image" content="https://modeltweaking.com/share-whitepapers.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About Chris Jones | ModelTweaking">
+  <meta name="twitter:description" content="Three decades across product management, enterprise software and AI — and why the next shift is agents working the stack you already own.">
+  <meta name="twitter:image" content="https://modeltweaking.com/share-whitepapers.jpg">
+
+  <link rel="icon" href="https://modeltweaking.com/favicon.ico">
+  <link rel="stylesheet" href="https://modeltweaking.com/styles.css?v=20261224v3">
+
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FP2TWNP2H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-2FP2TWNP2H");
+  </script>
+
+  <!-- Cloudflare Web Analytics Beacon (confirm production token before push) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"41d44d6abef64201b4d9bd29026b1710"}'></script>
+
+  <style>
+    :root {
+      --mt-ground: #131722;
+      --mt-deep: #0e111a;
+      --mt-surface: #1b2131;
+      --mt-border: rgba(255, 255, 255, 0.1);
+      --mt-border-strong: rgba(255, 255, 255, 0.18);
+      --mt-violet: #6c4bf4;
+      --mt-violet-hover: #7c5cff;
+      --mt-violet-soft: rgba(108, 75, 244, 0.16);
+      --mt-text: #f3f5fa;
+      --mt-muted: #b0bacf;
+      --mt-dim: #8491ab;
+      --mt-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--mt-ground);
+      color: var(--mt-text);
+      font-family: var(--mt-font);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(19, 23, 34, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--mt-border);
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .wordmark {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .wordmark span { color: var(--mt-violet); }
+
+    .desk-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .desk-nav a,
+    .desk-more summary {
+      color: var(--mt-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+      white-space: nowrap;
+    }
+
+    .desk-nav a:hover,
+    .desk-more summary:hover { color: #ffffff; }
+
+    .desk-more { position: relative; }
+    .desk-more summary::-webkit-details-marker { display: none; }
+
+    .desk-more-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 180px;
+      background: var(--mt-surface);
+      border: 1px solid var(--mt-border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 50;
+    }
+
+    .desk-more-menu a {
+      padding: 8px 10px;
+      border-radius: 7px;
+      color: var(--mt-muted);
+    }
+
+    .desk-more-menu a:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .nav-call-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--mt-violet);
+      color: #ffffff !important;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav-call-btn:hover {
+      background: var(--mt-violet-hover);
+      transform: translateY(-1px);
+    }
+
+    .mob-menu { display: none; position: relative; }
+
+    .mob-menu summary {
+      list-style: none;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px;
+    }
+
+    .mob-menu summary::-webkit-details-marker { display: none; }
+
+    .mob-drawer {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: 240px;
+      background: var(--mt-surface);
+      border: 1px solid var(--mt-border-strong);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 50;
+    }
+
+    .mob-group-label {
+      margin: 8px 8px 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mt-dim);
+    }
+
+    .mob-drawer a {
+      color: var(--mt-muted);
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .mob-drawer a:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .mob-drawer a.nav-call-btn {
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .contact-main {
+      background:
+        radial-gradient(ellipse 70% 45% at 20% 0%, rgba(108, 75, 244, 0.16), transparent 65%),
+        var(--mt-ground);
+      padding: 64px 0 76px;
+    }
+
+    .contact-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .contact-kicker {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--mt-violet-soft);
+      border: 1px solid rgba(108, 75, 244, 0.42);
+      color: #d6ccff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .contact-inner h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+
+    .contact-lede {
+      margin: 0 0 36px;
+      font-size: 1.08rem;
+      line-height: 1.62;
+      color: var(--mt-muted);
+      max-width: 58ch;
+    }
+
+    .lane-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .lane-card {
+      background: var(--mt-surface);
+      border: 1px solid var(--mt-border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .lane-card.is-primary {
+      border-color: rgba(108, 75, 244, 0.55);
+      background: linear-gradient(145deg, rgba(108, 75, 244, 0.14), var(--mt-surface) 60%);
+    }
+
+    .lane-copy { flex: 1 1 320px; }
+
+    .lane-step {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mt-dim);
+    }
+
+    .lane-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.24rem;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+    }
+
+    .lane-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--mt-muted);
+      line-height: 1.55;
+    }
+
+    .lane-action { flex: 0 0 auto; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 10px;
+      background: var(--mt-violet);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--mt-violet-hover);
+      transform: translateY(-1px);
+    }
+
+    .tel-link {
+      display: inline-flex;
+      align-items: center;
+      color: #e6ebfa;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .tel-link:hover { color: #ffffff; }
+
+    .quiet-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--mt-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .quiet-link:hover { color: #ffffff; }
+
+    .site-footer {
+      background: var(--mt-deep);
+      border-top: 1px solid var(--mt-border);
+      padding: 32px 0 40px;
+      color: var(--mt-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-brand p {
+      margin: 6px 0 0;
+      color: var(--mt-dim);
+      font-size: 0.86rem;
+      max-width: 38ch;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--mt-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-newsletter {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--mt-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--mt-dim);
+    }
+
+    .footer-newsletter a {
+      color: #d6ccff;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-newsletter a:hover { color: #ffffff; }
+
+    .about-prose { margin-top: 40px; }
+    .about-prose h2 {
+      margin: 38px 0 12px;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .about-prose h2:first-child { margin-top: 0; }
+    .about-prose p {
+      margin: 0 0 16px;
+      font-size: 1.02rem;
+      line-height: 1.68;
+      color: var(--mt-muted);
+      max-width: 65ch;
+    }
+    .about-prose p strong { color: var(--mt-text); }
+    .about-objective {
+      margin: 28px 0 4px;
+      padding: 20px 24px;
+      background: var(--mt-violet-soft);
+      border: 1px solid rgba(108, 75, 244, 0.42);
+      border-radius: 14px;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--mt-text);
+    }
+    .about-cta { margin-top: 44px; }
+
+    @media (max-width: 780px) {
+      .desk-nav { display: none; }
+      .mob-menu { display: block; }
+      .contact-main { padding: 44px 0 56px; }
+      .lane-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TEMPLATE:HEADER:START -->
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="wordmark" href="https://modeltweaking.com/" aria-label="ModelTweaking home">Model<span>Tweaking</span></a>
+
+      <nav class="desk-nav" aria-label="Primary navigation">
+        <a href="https://modeltweaking.com/#enterprise">Enterprise</a>
+        <a href="https://modeltweaking.com/articles.html">Articles</a>
+        <a href="https://modeltweaking.com/developers.html">Developers</a>
+        <a href="https://modeltweaking.com/method.html">Method</a>
+        <details class="desk-more">
+          <summary>More &#9662;</summary>
+          <div class="desk-more-menu">
+            <a href="https://modeltweaking.com/#large-business">Large Business</a>
+            <a href="https://modeltweaking.com/fake-news.html">Fake News</a>
+            <a href="https://modeltweaking.com/reading.html">Reading</a>
+          <a href="how-we-do-it.html">How We Do It</a>
+            <a href="https://modeltweaking.com/pricing.html">Pricing</a>
+            <a href="https://modeltweaking.com/contact.html">Contact</a>
+          </div>
+        </details>
+        <a class="nav-call-btn" href="https://modeltweaking.com/callback-15min">Talk with Chris &amp; Muse</a>
+      </nav>
+
+      <details class="mob-menu">
+        <summary aria-label="Open navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </summary>
+        <nav class="mob-drawer" aria-label="Mobile navigation">
+          <p class="mob-group-label">Primary</p>
+          <a href="https://modeltweaking.com/#enterprise">Enterprise</a>
+          <a href="https://modeltweaking.com/articles.html">Articles</a>
+          <a href="https://modeltweaking.com/developers.html">Developers</a>
+          <a href="https://modeltweaking.com/method.html">Method</a>
+          <p class="mob-group-label">More</p>
+          <a href="https://modeltweaking.com/#large-business">Large Business</a>
+          <a href="https://modeltweaking.com/fake-news.html">Fake News</a>
+          <a href="https://modeltweaking.com/reading.html">Reading</a>
+<a href="how-we-do-it.html">How We Do It</a>           <a href="https://modeltweaking.com/pricing.html">Pricing</a>
+          <a href="https://modeltweaking.com/contact.html">Contact</a>
+          <a class="nav-call-btn" href="https://modeltweaking.com/callback-15min">Talk with Chris &amp; Muse</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <!-- TEMPLATE:HEADER:END -->
+  <main class="contact-main">
+    <div class="wrap">
+      <div class="contact-inner">
+        <p class="contact-kicker">About</p>
+        <h1>About Chris Jones</h1>
+        <p class="contact-lede">Chris Jones has spent more than three decades working across the technology industry — building products, bringing them to market, selling them into large organizations, and figuring out where new technology creates practical business value. That perspective is behind <strong>ModelTweaking</strong>: helping 5-to-75-person Microsoft 365 and Google Workspace shops put AI agents to work inside the stack they already pay for, and retire the applications they no longer need.</p>
+        <p class="about-objective"><strong>The objective is straightforward:</strong> help businesses get better outcomes from the technology they already own, before they spend money buying more.</p>
+
+        <div class="about-prose">
+          <h2>From software products to enterprise technology</h2>
+          <p>Chris began his career at Logitech as a Customer Success Manager, supporting customers using MouseWare software and Logitech products. It was an early introduction to the relationship between software, hardware, customer adoption, and the practical problems people were trying to solve with technology.</p>
+          <p>He moved into product management at Foundry, working on IDG's PC gaming magazine publishing business. The magazine included a CD in a plastic sleeve, and Chris developed an advertising model that gave game publishers opportunities to promote their products through the bundled CD and its digital content — an early example of finding new commercial opportunities around an existing technology platform.</p>
+          <p>At Oracle, Chris became Group Product Manager, working on Oracle Technology Network. His responsibilities included developing the network's content and advertising programs, deploying Oracle's first ecommerce system, and managing the distribution of free Oracle database software for Linux. Oracle Technology Network grew from a relatively small developer community into a major online destination for developers using Oracle technologies.</p>
+          <p>At IBM, he worked as a Product Manager at Rational Software on Catapulse.com, a hosted software development platform that allowed teams to access development tools and collaborate over the web. He was selected to lead the product through its production release, with IBM Global Services choosing it as a preferred development platform.</p>
+
+          <h2>A decade in enterprise software</h2>
+          <p>Chris spent the next decade at HP Autonomy as an Account Executive, selling enterprise software across search, information management, archiving, e-discovery, records management, and content management.</p>
+          <p>The technology addressed a problem that remains relevant today: organizations had enormous amounts of information spread across email, documents, systems, and records — but finding, organizing, analyzing, and governing that information was increasingly difficult.</p>
+          <p>Working with enterprise customers gave Chris firsthand exposure to the complexity of corporate technology environments. Companies were not short of software. They were dealing with disconnected systems, overlapping capabilities, difficult integrations, and the challenge of getting useful outcomes from the information they already owned. That experience would become increasingly relevant as AI began changing what software could do.</p>
+
+          <h2>AI, enterprise sales and go-to-market</h2>
+          <p>After HP, Chris moved into companies developing and commercializing newer forms of technology.</p>
+          <p>At Ople, he worked on AI-driven automation of machine learning model selection and hyperparameter tuning. The company's ambition was to use AI to make building AI models more accessible, reducing work that could otherwise take months to a matter of days. Chris worked on strategic partnerships and go-to-market frameworks aimed at making predictive analytics useful to business leaders, not just specialist data scientists.</p>
+          <p>At Aniline, later SalesAssistIQ, he worked between an AI sales-automation product and insurance industry customers — understanding the needs of insurance carriers, identifying valuable use cases, and bringing customer feedback back into the company as the product and its target market evolved.</p>
+          <p>At SurveyMonkey, Chris focused on enterprise sales, including companies where employees were already using the platform without a coordinated corporate agreement. He mapped existing usage, developed relationships across buying groups, and helped turn fragmented adoption into formal enterprise relationships. He earned President's Club recognition and exceeded quota.</p>
+          <p>His subsequent roles at TigerGraph and MariaDB expanded his work across demand generation and channel business development in the data and database technology markets.</p>
+          <p>Across these companies, the common thread was not simply selling software. It was understanding the technology, identifying where it could solve a real business problem, and connecting the people, processes, and commercial models required to make adoption happen.</p>
+
+          <h2>Why ModelTweaking</h2>
+          <p>Chris sees AI agents as another major shift in how businesses use technology. For years, companies have responded to operational problems by buying another application: another dashboard, another reporting tool, another workflow product, another specialized SaaS subscription. The result is often a growing collection of software licenses, disconnected systems, and overlapping functionality.</p>
+          <p>But many companies already have the underlying platforms and data they need. The opportunity is to make better use of what is already there.</p>
+          <p>ModelTweaking explores how smaller companies can combine the platforms they already operate — particularly Microsoft 365 and Google Workspace — with AI agents that work across their information, applications, and processes. Rather than automatically purchasing another point solution, businesses can increasingly use agents to retrieve existing data, connect workflows, perform analysis, and produce useful outcomes.</p>
+          <p>This doesn't mean every application disappears. It means businesses should question whether they need to buy another one before understanding what their existing technology can do when agents are introduced. The focus is practical adoption, not enterprise AI theater.</p>
+
+          <h2>How the work gets done: Chris and Muse</h2>
+          <p>ModelTweaking is run the way it tells clients to work. Chris is the human quarterback: he directs the work, makes the calls, and verifies what ships. Muse, his AI agent, does the legwork — research, drafting, building, and publishing — inside the same tools this site recommends to clients.</p>
+          <p>Nothing goes out on an agent's say-so. Every engagement runs on that discipline: the human directs, the AI does the legwork, the human verifies. It is the method behind the articles, the tools, and this website — and it is the same method ModelTweaking installs for clients, inside the stack they already pay for.</p>
+        </div>
+
+        <section class="lane-grid about-cta" aria-label="Work with ModelTweaking">
+          <article class="lane-card is-primary">
+            <div class="lane-copy">
+              <span class="lane-step">Start here</span>
+              <h2>Talk with Chris &amp; Muse</h2>
+              <p>Pick a 15-minute callback time. Bring the stack you already pay for; leave with a straight answer on what agents can take off your plate.</p>
+            </div>
+            <div class="lane-action">
+              <a class="btn-primary" href="https://modeltweaking.com/callback-15min">Talk with Chris &amp; Muse</a>
+            </div>
+          </article>
+
+          <article class="lane-card">
+            <div class="lane-copy">
+              <span class="lane-step">Keep reading</span>
+              <h2>The ModelTweaking Letter</h2>
+              <p>Practical AI workflows for Microsoft 365 and Google Workspace shops, by email. No theater, no hype cycles.</p>
+            </div>
+            <div class="lane-action">
+              <a class="quiet-link" href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe to the Letter</a>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="wordmark" href="https://modeltweaking.com/">Model<span>Tweaking</span></a>
+          <p>Practical AI workflows paired with Microsoft 365 &amp; Google Workspace. Human directs, AI does legwork, human verifies.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="https://modeltweaking.com/">Home</a>
+          <a href="https://modeltweaking.com/articles.html">Articles</a>
+          <a href="https://modeltweaking.com/pricing.html">Pricing</a>
+          <a href="https://modeltweaking.com/method.html">Method</a>
+          <a href="https://modeltweaking.com/contact.html">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer-newsletter" id="newsletter">
+        <span><strong>The ModelTweaking Letter</strong> (email only, separate from contact)</span>
+        <a href="https://yankee-cs.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe at https://yankee-cs.beehiiv.com/subscribe</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
